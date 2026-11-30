@@ -64,6 +64,7 @@ const enrichedItems = allItems.map((item) => {
     description: item.data.description,
     classLevel: item.data.classLevel,
     chapter: item.data.chapter,
+    cover: item.data.cover || '',
     watchUrl: yt.watchUrl,
     embedUrl: yt.embedUrl,
     thumbnail: yt.thumbnail,
