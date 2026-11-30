@@ -69,6 +69,7 @@ const videos = defineCollection({
     title: z.string(),                        // Playlist or video title
     description: z.string(),                  // Short 1–2 sentence summary
     youtubeUrl: z.string(),                   // Full YouTube playlist or video URL
+    cover: z.string().optional(),             // Optional custom image path, e.g. "/images/videos/class-8-cubes.jpg"
     classLevel: z.enum(['Class 8', 'Class 9', 'Class 10']),
     chapter: z.string(),                      // e.g., "Squares and Square Roots"
     pubDate: z.coerce.date().default(() => new Date('2026-11-01')),
