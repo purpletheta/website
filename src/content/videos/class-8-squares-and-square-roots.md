@@ -1,9 +1,10 @@
 ---
-title: "Squares and Square Roots"
-description: "Chapter playlist covering square numbers, patterns, estimation, and square roots."
-youtubeUrl: "https://www.youtube.com/playlist?list=PL_REPLACE_WITH_YOUR_PLAYLIST_ID"
+title: "Exponents and Powers"
+description: "Chapter playlist covering Exponents and Powers with examples."
+youtubeUrl: "https://www.youtube.com/playlist?list=PLba3oblf-Q7I"
+cover: "/images/videos/class_8_exponents_and_powers.jpg"
 classLevel: "Class 8"
-chapter: "Squares and Square Roots"
+chapter: "Exponents and Powers"
 pubDate: 2026-11-10
 order: 1
 draft: false
