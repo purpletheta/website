@@ -155,7 +155,13 @@ function parseYouTubeItem(rawUrl: string) {
                 data-playlist={yt.isPlaylist ? 'Playlist' : 'Video'}
               >
                 <div class="video-thumb" role="button" tabindex="0" aria-label={`Play ${item.data.title}`}>
-                  {yt.thumbnail ? (
+                  {item.data.cover ? (
+                    <img
+                      src={item.data.cover}
+                      alt={`${item.data.classLevel} ${item.data.chapter} thumbnail`}
+                      loading="lazy"
+                    />
+                  ) : yt.thumbnail ? (
                     <img
                       src={yt.thumbnail}
                       alt={`${item.data.classLevel} ${item.data.chapter} thumbnail`}
