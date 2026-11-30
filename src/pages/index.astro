@@ -16,21 +16,42 @@ const blogs = (await getCollection('blog', ({ data }) => !data.draft))
 
 const books = (await getCollection('books', ({ data }) => !data.draft)).slice(0, 3);
 
-function getVideoThumbnail(rawUrl: string) {
+function parseYouTubeItem(rawUrl: string) {
+  let playlistId = '';
+  let videoId = '';
+
   try {
     const url = new URL(rawUrl);
-    let videoId = '';
+    playlistId = url.searchParams.get('list') || '';
+
     if (url.hostname.includes('youtu.be')) {
       videoId = url.pathname.replace('/', '').trim();
     } else if (url.pathname.includes('/embed/')) {
       videoId = url.pathname.split('/embed/')[1]?.split('/')[0] || '';
+    } else if (url.pathname.includes('/shorts/')) {
+      videoId = url.pathname.split('/shorts/')[1]?.split('/')[0] || '';
     } else {
       videoId = url.searchParams.get('v') || '';
     }
-    return videoId ? `https://img.youtube.com/vi/${videoId}/hqdefault.jpg` : '';
   } catch {
-    return '';
+    // Fall back cleanly if URL cannot be parsed
   }
+
+  let embedUrl = '';
+  if (playlistId && videoId) {
+    embedUrl = `https://www.youtube.com/embed/${videoId}?list=${encodeURIComponent(playlistId)}`;
+  } else if (playlistId) {
+    embedUrl = `https://www.youtube.com/embed/videoseries?list=${encodeURIComponent(playlistId)}`;
+  } else if (videoId) {
+    embedUrl = `https://www.youtube.com/embed/${encodeURIComponent(videoId)}`;
+  }
+
+  return {
+    watchUrl: rawUrl,
+    embedUrl,
+    thumbnail: videoId ? `https://img.youtube.com/vi/${videoId}/hqdefault.jpg` : '',
+    isPlaylist: Boolean(playlistId),
+  };
 }
 ---
 
@@ -106,7 +127,7 @@ function getVideoThumbnail(rawUrl: string) {
   </section>
 
   <!-- ======================================================================
-       3. VIDEOS SECTION (Most recent 3 videos/playlists + link to /videos/)
+       3. VIDEOS SECTION (Most recent 3 videos/playlists + pop-up modal player)
        ====================================================================== -->
   {recentVideos.length > 0 && (
     <section class="section section-soft">
@@ -121,27 +142,38 @@ function getVideoThumbnail(rawUrl: string) {
 
         <div class="video-grid">
           {recentVideos.map((item) => {
-            const thumb = getVideoThumbnail(item.data.youtubeUrl);
+            const yt = parseYouTubeItem(item.data.youtubeUrl);
             return (
-              <article class="video-card">
-                <a class="video-thumb" href="/videos/" aria-label={`Watch ${item.data.title} on Videos page`}>
-                  {thumb ? (
+              <article
+                class="video-card home-video-card"
+                data-title={item.data.title}
+                data-chapter={item.data.chapter}
+                data-class={item.data.classLevel}
+                data-embed={yt.embedUrl}
+                data-watch={yt.watchUrl}
+                data-desc={item.data.description}
+                data-playlist={yt.isPlaylist ? 'Playlist' : 'Video'}
+              >
+                <div class="video-thumb" role="button" tabindex="0" aria-label={`Play ${item.data.title}`}>
+                  {yt.thumbnail ? (
                     <img
-                      src={thumb}
+                      src={yt.thumbnail}
                       alt={`${item.data.classLevel} ${item.data.chapter} thumbnail`}
                       loading="lazy"
                     />
                   ) : (
                     <span>▶</span>
                   )}
-                </a>
+                </div>
                 <div class="video-info">
                   <div class="article-meta">
                     {item.data.classLevel} · {item.data.chapter}
                   </div>
                   <h3>{item.data.title}</h3>
                   <p>{item.data.description}</p>
-                  <a class="card-link" href="/videos/">Watch in video library →</a>
+                  <button type="button" class="card-link home-open-modal-btn">
+                    Watch here →
+                  </button>
                 </div>
               </article>
             );
@@ -234,4 +266,238 @@ function getVideoThumbnail(rawUrl: string) {
       <a class="button" href="/math/">Start exploring <span>↗</span></a>
     </div>
   </section>
+
+  <!-- POP-UP MODAL PLAYER FOR HOMEPAGE RECENT VIDEOS -->
+  <div class="video-modal" id="homeVideoModal" role="dialog" aria-modal="true" aria-labelledby="homeModalTitle" hidden>
+    <div class="video-modal-backdrop" id="homeModalBackdrop"></div>
+    <div class="video-modal-dialog">
+      <div class="video-modal-header">
+        <div>
+          <div class="article-meta" id="homeModalMeta">Class 8 · Chapter</div>
+          <h3 id="homeModalTitle">Playlist Title</h3>
+        </div>
+        <button type="button" class="modal-close-btn" id="homeCloseModalBtn" aria-label="Close player">
+          ✕
+        </button>
+      </div>
+
+      <div class="video-modal-player">
+        <iframe
+          id="homeModalIframe"
+          src=""
+          title="YouTube video player"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          allowfullscreen
+        ></iframe>
+        <div class="modal-fallback" id="homeModalFallback" hidden>
+          <p>Couldn't load an embedded preview for this link. You can open it directly on YouTube.</p>
+        </div>
+      </div>
+
+      <div class="video-modal-footer">
+        <p id="homeModalDesc"></p>
+        <a
+          id="homeModalYoutubeLink"
+          href="https://www.youtube.com"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="button"
+        >
+          Open on YouTube ↗
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <style>
+    .home-video-card .video-thumb,
+    .home-open-modal-btn {
+      cursor: pointer;
+    }
+
+    .home-open-modal-btn {
+      background: none;
+      border: none;
+      padding: 0;
+      font: inherit;
+      font-weight: 600;
+    }
+
+    .video-modal[hidden] {
+      display: none;
+    }
+
+    .video-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 999;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .video-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(12, 9, 24, 0.72);
+      backdrop-filter: blur(6px);
+    }
+
+    .video-modal-dialog {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 820px;
+      background: #ffffff;
+      color: #18181b;
+      border-radius: 18px;
+      padding: 22px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+    }
+
+    .video-modal-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 14px;
+    }
+
+    .video-modal-header h3 {
+      margin: 4px 0 0;
+    }
+
+    .modal-close-btn {
+      appearance: none;
+      border: 1px solid rgba(0, 0, 0, 0.14);
+      background: #f4f4f5;
+      color: #18181b;
+      width: 36px;
+      height: 36px;
+      border-radius: 999px;
+      font-size: 1rem;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .video-modal-player {
+      position: relative;
+      aspect-ratio: 16 / 9;
+      background: #09090b;
+      border-radius: 12px;
+      overflow: hidden;
+    }
+
+    .video-modal-player iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      display: block;
+    }
+
+    .modal-fallback {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      color: #ffffff;
+      text-align: center;
+    }
+
+    .modal-fallback[hidden],
+    .video-modal-player iframe[hidden] {
+      display: none;
+    }
+
+    .video-modal-footer {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-top: 16px;
+    }
+
+    .video-modal-footer p {
+      margin: 0;
+      max-width: 520px;
+      font-size: 0.95rem;
+    }
+  </style>
+
+  <script>
+    const homeModal = document.getElementById('homeVideoModal');
+    const homeModalBackdrop = document.getElementById('homeModalBackdrop');
+    const homeCloseModalBtn = document.getElementById('homeCloseModalBtn');
+    const homeModalIframe = document.getElementById('homeModalIframe');
+    const homeModalFallback = document.getElementById('homeModalFallback');
+    const homeModalTitle = document.getElementById('homeModalTitle');
+    const homeModalMeta = document.getElementById('homeModalMeta');
+    const homeModalDesc = document.getElementById('homeModalDesc');
+    const homeModalYoutubeLink = document.getElementById('homeModalYoutubeLink');
+
+    function openHomeVideoModal(card) {
+      const title = card.getAttribute('data-title') || 'Video Playlist';
+      const chapter = card.getAttribute('data-chapter') || '';
+      const cls = card.getAttribute('data-class') || '';
+      const typeLabel = card.getAttribute('data-playlist') || 'Playlist';
+      const embed = card.getAttribute('data-embed') || '';
+      const watch = card.getAttribute('data-watch') || 'https://www.youtube.com';
+      const desc = card.getAttribute('data-desc') || '';
+
+      if (homeModalTitle) homeModalTitle.textContent = title;
+      if (homeModalMeta) homeModalMeta.textContent = `${cls} · ${chapter} · ${typeLabel}`;
+      if (homeModalDesc) homeModalDesc.textContent = desc;
+      if (homeModalYoutubeLink) homeModalYoutubeLink.setAttribute('href', watch);
+
+      if (embed && homeModalIframe instanceof HTMLIFrameElement) {
+        homeModalFallback?.setAttribute('hidden', '');
+        homeModalIframe.removeAttribute('hidden');
+        homeModalIframe.src = embed;
+      } else {
+        homeModalIframe?.setAttribute('hidden', '');
+        if (homeModalIframe instanceof HTMLIFrameElement) {
+          homeModalIframe.src = '';
+        }
+        homeModalFallback?.removeAttribute('hidden');
+      }
+
+      homeModal?.removeAttribute('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeHomeVideoModal() {
+      homeModal?.setAttribute('hidden', '');
+      document.body.style.overflow = '';
+      if (homeModalIframe instanceof HTMLIFrameElement) {
+        homeModalIframe.src = '';
+      }
+    }
+
+    document.querySelectorAll('.home-video-card').forEach((card) => {
+      const thumb = card.querySelector('.video-thumb');
+      const openBtn = card.querySelector('.home-open-modal-btn');
+
+      thumb?.addEventListener('click', () => openHomeVideoModal(card));
+      thumb?.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          openHomeVideoModal(card);
+        }
+      });
+      openBtn?.addEventListener('click', () => openHomeVideoModal(card));
+    });
+
+    homeCloseModalBtn?.addEventListener('click', closeHomeVideoModal);
+    homeModalBackdrop?.addEventListener('click', closeHomeVideoModal);
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && homeModal && !homeModal.hasAttribute('hidden')) {
+        closeHomeVideoModal();
+      }
+    });
+  </script>
 </BaseLayout>
