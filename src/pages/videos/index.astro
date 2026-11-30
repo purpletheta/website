@@ -148,7 +148,13 @@ const itemsByClass = {
                     data-playlist={video.isPlaylist ? 'Playlist' : 'Video'}
                   >
                     <div class="video-thumb">
-                      {video.thumbnail ? (
+                      {video.cover ? (
+                        <img
+                          src={video.cover}
+                          alt={`${video.classLevel} ${video.chapter} thumbnail`}
+                          loading="lazy"
+                        />
+                      ) : video.thumbnail ? (
                         <img
                           src={video.thumbnail}
                           alt={`${video.classLevel} ${video.chapter} thumbnail`}
@@ -222,20 +228,26 @@ const itemsByClass = {
             data-playlist={video.isPlaylist ? 'Playlist' : 'Video'}
           >
             <div class="video-thumb">
-              {video.thumbnail ? (
-                <img
-                  src={video.thumbnail}
-                  alt={`${video.classLevel} ${video.chapter} thumbnail`}
-                  loading="lazy"
-                />
-              ) : (
-                <div class="thumb-fallback">
-                  <span class="thumb-theta">θ</span>
-                  <span>{video.isPlaylist ? 'CHAPTER PLAYLIST' : 'VIDEO LESSON'}</span>
-                </div>
-              )}
-              <span class="play-badge">▶ Watch</span>
-            </div>
+                      {video.cover ? (
+                        <img
+                          src={video.cover}
+                          alt={`${video.classLevel} ${video.chapter} thumbnail`}
+                          loading="lazy"
+                        />
+                      ) : video.thumbnail ? (
+                        <img
+                          src={video.thumbnail}
+                          alt={`${video.classLevel} ${video.chapter} thumbnail`}
+                          loading="lazy"
+                        />
+                      ) : (
+                        <div class="thumb-fallback">
+                          <span class="thumb-theta">θ</span>
+                          <span>{video.isPlaylist ? 'CHAPTER PLAYLIST' : 'VIDEO LESSON'}</span>
+                        </div>
+                      )}
+                      <span class="play-badge">▶ Watch</span>
+                    </div>
 
             <div class="video-info">
               <div class="article-meta">
