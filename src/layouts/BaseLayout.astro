@@ -7,6 +7,7 @@ const {
   title = 'PurpleTheta',
   description = 'Mathematics, made meaningful. Learn mathematics, explore ideas and discover useful knowledge with PurpleTheta.',
   canonical = '',
+  ogImage = '', // Optional social preview image for blog posts & books
 } = Astro.props;
 
 const currentPath = Astro.url.pathname;
@@ -20,6 +21,7 @@ const nav = [
 ];
 
 const canonicalUrl = canonical || new URL(currentPath, Astro.site).toString();
+const socialImageUrl = ogImage ? new URL(ogImage, Astro.site).toString() : '';
 ---
 
 <!doctype html>
@@ -39,7 +41,9 @@ const canonicalUrl = canonical || new URL(currentPath, Astro.site).toString();
     <meta property="og:title" content={`${title} | PurpleTheta`} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonicalUrl} />
+    {socialImageUrl && <meta property="og:image" content={socialImageUrl} />}
     <meta name="twitter:card" content="summary_large_image" />
+    {socialImageUrl && <meta name="twitter:image" content={socialImageUrl} />}
 
     <!-- Favicon & Main Stylesheet -->
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
