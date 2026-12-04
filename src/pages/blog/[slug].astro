@@ -2,15 +2,311 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { getCollection, render } from 'astro:content';
 
+// 1. Generate static routes for every published blog post
 export async function getStaticPaths() {
   const posts = await getCollection('blog', ({ data }) => !data.draft);
-  return posts.map(post => ({
+  return posts.map((post) => ({
     params: { slug: post.id },
-    props: { post },
+    props: { post, allPosts: posts },
   }));
 }
 
-const { post } = Astro.props;
+const { post, allPosts } = Astro.props;
 const { Content } = await render(post);
+
+// 2. Calculate estimated reading time
+const wordCount = post.body ? post.body.trim().split(/\s+/).length : 400;
+const readingTime = `${Math.max(1, Math.round(wordCount / 200))} min read`;
+
+// 3. Parse optional YouTube URL (supports regular watch links, youtu.be, and YouTube Shorts)
+function getYouTubeEmbedUrl(rawUrl?: string): { embedUrl: string; isShort: boolean } {
+  if (!rawUrl) return { embedUrl: '', isShort: false };
+  try {
+    const url = new URL(rawUrl);
+    let videoId = '';
+    let isShort = false;
+
+    if (url.pathname.includes('/shorts/')) {
+      videoId = url.pathname.split('/shorts/')[1]?.split('/')[0] || '';
+      isShort = true;
+    } else if (url.hostname.includes('youtu.be')) {
+      videoId = url.pathname.replace('/', '').trim();
+    } else if (url.pathname.includes('/embed/')) {
+      videoId = url.pathname.split('/embed/')[1]?.split('/')[0] || '';
+    } else {
+      videoId = url.searchParams.get('v') || '';
+    }
+
+    return {
+      embedUrl: videoId ? `https://www.youtube.com/embed/${encodeURIComponent(videoId)}` : '',
+      isShort,
+    };
+  } catch {
+    return { embedUrl: '', isShort: false };
+  }
+}
+
+const videoInfo = getYouTubeEmbedUrl(post.data.youtubeUrl);
+
+// 4. Find up to 3 related articles (prioritizing same topic, then newest posts)
+const sameTopic = allPosts.filter(
+  (p) => p.id !== post.id && p.data.category === post.data.category
+);
+const otherTopic = allPosts.filter(
+  (p) => p.id !== post.id && p.data.category !== post.data.category
+);
+const relatedPosts = [...sameTopic, ...otherTopic]
+  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
+  .slice(0, 3);
+
+// 5. Build share URLs for WhatsApp, X, and LinkedIn
+const pageUrl = new URL(`/blog/${post.id}/`, Astro.site).toString();
+const encodedUrl = encodeURIComponent(pageUrl);
+const encodedTitle = encodeURIComponent(post.data.title);
+
+const whatsappShareUrl = `https://api.whatsapp.com/send?text=${encodedTitle}%20-%20${encodedUrl}`;
+const xShareUrl = `https://twitter.com/intent/tweet?text=${encodedTitle}&url=${encodedUrl}`;
+const linkedinShareUrl = `https://www.linkedin.com/sharing/share-offsite/?url=${encodedUrl}`;
+
+// ==========================================================================
+// GOOGLE ADSENSE CONFIGURATION (Fill these in once your AdSense is approved)
+// Leave ADSENSE_CLIENT empty ('') until approved so no empty box appears.
+// ==========================================================================
+const ADSENSE_CLIENT = ''; // e.g., 'ca-pub-1234567890123456'
+const ADSENSE_SLOT = '';   // e.g., '9876543210'
 ---
-<BaseLayout title={post.data.title} description={post.data.description}><section class="page-hero"><div class="wrap content-wrap"><div class="breadcrumbs"><a href="/blog/">Blog</a> / {post.data.category}</div><div class="prose"><p class="eyebrow">{post.data.category}</p><h1>{post.data.title}</h1><p class="blog-meta">Published {post.data.pubDate.toLocaleDateString('en',{dateStyle:'long'})}</p><p>{post.data.description}</p></div></div></section><section class="section"><div class="wrap content-wrap prose"><Content/><div class="related-links"><a href="/blog/">← Browse all articles</a></div></div></section></BaseLayout>
+
+<BaseLayout
+  title={post.data.title}
+  description={post.data.description}
+  ogImage={post.data.heroImage || ''}
+>
+  <!-- ======================================================================
+       ARTICLE HEADER (Breadcrumb, Topic Pill, Title, Author & Share Buttons)
+       ====================================================================== -->
+  <section class="page-hero blog-post-hero">
+    <div class="wrap content-wrap">
+      <!-- Breadcrumb Navigation -->
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <a href="/blog/">Blogs</a> / <span>{post.data.category}</span>
+      </nav>
+
+      <!-- Topic Classification Badge -->
+      <p class="eyebrow">{post.data.category}</p>
+
+      <!-- Article Title & Lead Summary -->
+      <h1 class="post-title">{post.data.title}</h1>
+      <p class="post-lead">{post.data.description}</p>
+
+      <!-- Author Card + Date + Share Bar -->
+      <div class="post-meta-bar">
+        <div class="author-chip">
+          {/* Author Avatar with automatic θ fallback if image file is missing */}
+          <div class="author-avatar">
+            <img
+              src={post.data.authorImage}
+              alt={post.data.author}
+              onerror="this.style.display='none'; this.nextElementSibling.style.display='grid';"
+            />
+            <span class="author-avatar-fallback" style="display: none;">θ</span>
+          </div>
+
+          <div class="author-details">
+            <strong class="author-name">{post.data.author}</strong>
+            <span class="post-date-line">
+              {post.data.pubDate.toLocaleDateString('en-US', {
+                month: 'long',
+                day: 'numeric',
+                year: 'numeric',
+              })}
+              {' · '}
+              {readingTime}
+            </span>
+          </div>
+        </div>
+
+        <!-- Share Buttons -->
+        <div class="share-group" aria-label="Share this article">
+          <span class="share-label">Share:</span>
+          <button
+            type="button"
+            class="share-btn"
+            id="copyLinkBtn"
+            data-url={pageUrl}
+            title="Copy article link"
+          >
+            🔗 Copy Link
+          </button>
+          <a
+            href={whatsappShareUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="share-btn"
+            aria-label="Share on WhatsApp"
+          >
+            WhatsApp
+          </a>
+          <a
+            href={xShareUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="share-btn"
+            aria-label="Share on X"
+          >
+            X
+          </a>
+          <a
+            href={linkedinShareUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="share-btn"
+            aria-label="Share on LinkedIn"
+          >
+            LinkedIn
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       MAIN ARTICLE BODY (Video, Cover Image, Prose, Ad Frame & Related Reads)
+       ====================================================================== -->
+  <section class="section blog-body-section">
+    <div class="wrap content-wrap">
+      {/* 1. OPTIONAL SHORT VIDEO PLAYER (Placed right below title as requested) */}
+      {videoInfo.embedUrl && (
+        <figure class="glass-media-frame post-video-box">
+          <div class:list={['responsive-video-wrap', videoInfo.isShort && 'is-short-video']}>
+            <iframe
+              src={videoInfo.embedUrl}
+              title={`Video summary: ${post.data.title}`}
+              loading="lazy"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              allowfullscreen
+            ></iframe>
+          </div>
+          <figcaption class="media-caption">
+            ▶ Quick video summary of this article
+          </figcaption>
+        </figure>
+      )}
+
+      {/* 2. OPTIONAL FEATURED COVER IMAGE */}
+      {post.data.heroImage && (
+        <figure class="glass-media-frame post-cover-box">
+          <img
+            src={post.data.heroImage}
+            alt={post.data.heroAlt || post.data.title}
+            loading="eager"
+          />
+          {post.data.heroAlt && <figcaption class="media-caption">{post.data.heroAlt}</figcaption>}
+        </figure>
+      )}
+
+      {/* 3. MARKDOWN ARTICLE CONTENT (Blockquotes render as highlight boxes) */}
+      <article class="prose blog-prose">
+        <Content />
+      </article>
+
+      {/* 4. OPTIONAL TAGS PILLS */}
+      {post.data.tags && post.data.tags.length > 0 && (
+        <div class="post-tags-row">
+          <span class="tags-title">Topics:</span>
+          {post.data.tags.map((tag) => (
+            <span class="tag-pill">#{tag}</span>
+          ))}
+        </div>
+      )}
+
+      {/* 5. SINGLE GOOGLE ADSENSE SLOT (Styled to match your glassmorphic image frame) */}
+      {ADSENSE_CLIENT && ADSENSE_SLOT && (
+        <aside class="glass-media-frame blog-ad-frame" aria-label="Advertisement">
+          <span class="ad-disclosure-label">Advertisement</span>
+          <ins
+            class="adsbygoogle"
+            style="display:block; text-align:center;"
+            data-ad-layout="in-article"
+            data-ad-format="fluid"
+            data-ad-client={ADSENSE_CLIENT}
+            data-ad-slot={ADSENSE_SLOT}
+          ></ins>
+          <script is:inline>
+            (adsbygoogle = window.adsbygoogle || []).push({});
+          </script>
+        </aside>
+      )}
+
+      {/* 6. BOTTOM SHARE & BACK LINK BAR */}
+      <div class="post-bottom-nav">
+        <a href="/blog/" class="text-link">← Browse all articles</a>
+        <button type="button" class="share-btn" id="copyLinkBottomBtn" data-url={pageUrl}>
+          🔗 Copy Link to Share
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       RELATED READS SECTION (Keeps readers exploring more PurpleTheta posts)
+       ====================================================================== -->
+  {relatedPosts.length > 0 && (
+    <section class="section section-soft">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <h2>Keep Exploring</h2>
+            <p>More articles curated for curious minds.</p>
+          </div>
+          <a href="/blog/" class="text-link">View all blogs →</a>
+        </div>
+
+        <div class="blog-grid">
+          {relatedPosts.map((rel) => (
+            <article class="article-card glass-blog-card">
+              <div class="article-body">
+                <div class="article-top-row">
+                  <span class="topic-pill">{rel.data.category}</span>
+                </div>
+                <h3>
+                  <a href={`/blog/${rel.id}/`}>{rel.data.title}</a>
+                </h3>
+                <p>{rel.data.description}</p>
+                <a class="card-link" href={`/blog/${rel.id}/`}>
+                  Read article →
+                </a>
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+
+  <!-- ======================================================================
+       COPY-LINK BUTTON SCRIPT
+       ====================================================================== -->
+  <script>
+    function attachCopyHandler(buttonId: string, defaultLabel: string) {
+      const btn = document.getElementById(buttonId);
+      btn?.addEventListener('click', async () => {
+        const url = btn.getAttribute('data-url') || window.location.href;
+        try {
+          await navigator.clipboard.writeText(url);
+          btn.textContent = '✓ Link Copied!';
+          btn.classList.add('copied');
+          setTimeout(() => {
+            btn.textContent = defaultLabel;
+            btn.classList.remove('copied');
+          }, 2200);
+        } catch {
+          // Fallback prompt if clipboard permissions are blocked
+          window.prompt('Copy this link:', url);
+        }
+      });
+    }
+
+    attachCopyHandler('copyLinkBtn', '🔗 Copy Link');
+    attachCopyHandler('copyLinkBottomBtn', '🔗 Copy Link to Share');
+  </script>
+</BaseLayout>
