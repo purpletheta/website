@@ -7,7 +7,7 @@ author: "PurpleTheta"
 # Optional: Uncomment the lines below once you upload an image or short video!
 heroImage: "/images/blog/everyday-math-and-puzzles/Why-0.999-equals-1-cover.jpg"
 heroAlt: "Illustration comparing 0.999 repeating forever and the number 1"
-youtubeUrl: "https://youtu.be/wdPjNdQSPlU?si=qjjLUwy07JAfX1MG"
+youtubeUrl: "https://youtu.be/zwvhzBd_zoM?si=J6Orpv17cFWVV_1t"
 tags: ["Number Sense", "Infinity", "Math Puzzles"]
 ---
 
