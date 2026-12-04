@@ -1455,3 +1455,42 @@ a:hover {
   padding-top: 22px;
   border-top: 1px solid var(--line);
 }
+
+/* ==========================================================================
+14. CROPPED ARTICLE BANNER & 50% LEFT-FLOATED VIDEO
+   ========================================================================== */
+
+/* Shows only the top half of the 16:9 image on individual blog pages */
+.post-banner-cropped img {
+  width: 100%;
+  aspect-ratio: 16 / 4.5;
+  object-fit: cover;
+  object-position: top center;
+}
+
+/* Floats the video to the left 50% on desktop so reading text wraps beside & below it */
+.post-video-float {
+  float: left;
+  width: 48%;
+  margin: 6px 26px 18px 0;
+}
+
+/* Ensures the article container clears the floated video cleanly before tags/ads */
+.clearfix::after {
+  content: '';
+  display: table;
+  clear: both;
+}
+
+/* On mobile screens, stack the video full-width so text stays readable */
+@media (max-width: 720px) {
+  .post-banner-cropped img {
+    aspect-ratio: 16 / 6.5;
+  }
+
+  .post-video-float {
+    float: none;
+    width: 100%;
+    margin: 0 0 24px 0;
+  }
+}
