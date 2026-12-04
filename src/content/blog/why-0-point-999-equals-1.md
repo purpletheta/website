@@ -5,8 +5,8 @@ category: "Everyday Math & Puzzles"
 pubDate: 2026-12-03
 author: "PurpleTheta"
 # Optional: Uncomment the lines below once you upload an image or short video!
-# heroImage: "/images/blog/why-0-point-999-equals-1/cover.jpg"
-# heroAlt: "Illustration comparing 0.999 repeating forever and the number 1"
+heroImage: "/images/blog/everyday-math-and-puzzles/Why-0.999-equals-1-cover.jpg"
+heroAlt: "Illustration comparing 0.999 repeating forever and the number 1"
 # youtubeUrl: "https://www.youtube.com/shorts/YOUR_VIDEO_ID"
 tags: ["Number Sense", "Infinity", "Math Puzzles"]
 ---
