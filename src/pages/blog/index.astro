@@ -1,6 +1,258 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { getCollection } from 'astro:content';
-const posts = (await getCollection('blog', ({data}) => !data.draft)).sort((a,b)=>b.data.pubDate.valueOf()-a.data.pubDate.valueOf());
+
+// 1. Fetch all published (non-draft) blog posts, sorted newest first
+const allPosts = (await getCollection('blog', ({ data }) => !data.draft)).sort(
+  (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()
+);
+
+// 2. Helper to estimate reading time from raw Markdown text (~200 words/min)
+function getReadingTime(rawBody?: string): string {
+  if (!rawBody) return '3 min read';
+  const words = rawBody.trim().split(/\s+/).length;
+  const minutes = Math.max(1, Math.round(words / 200));
+  return `${minutes} min read`;
+}
+
+// 3. Helper to format month/year consistently for the Date dropdown (e.g., "December 2026")
+function formatMonthYear(date: Date): string {
+  return date.toLocaleDateString('en-US', { month: 'long', year: 'numeric' });
+}
+
+// 4. Enrich each post with formatted dates, reading time, and filter attributes
+const posts = allPosts.map((post) => {
+  const monthLabel = formatMonthYear(post.data.pubDate);
+  const monthKey = `${post.data.pubDate.getFullYear()}-${String(
+    post.data.pubDate.getMonth() + 1
+  ).padStart(2, '0')}`;
+
+  return {
+    id: post.id,
+    title: post.data.title,
+    description: post.data.description,
+    category: post.data.category,
+    author: post.data.author,
+    pubDate: post.data.pubDate,
+    formattedDate: post.data.pubDate.toLocaleDateString('en-US', {
+      month: 'short',
+      day: 'numeric',
+      year: 'numeric',
+    }),
+    monthLabel,
+    monthKey,
+    heroImage: post.data.heroImage || '',
+    heroAlt: post.data.heroAlt || post.data.title,
+    hasVideo: Boolean(post.data.youtubeUrl),
+    readingTime: getReadingTime(post.body),
+  };
+});
+
+// 5. Build dynamic dropdown options directly from your published posts
+const categories = [...new Set(posts.map((p) => p.category))].sort();
+const authors = [...new Set(posts.map((p) => p.author))].sort();
+
+// Keep unique months sorted newest to oldest
+const monthMap = new Map<string, string>();
+posts.forEach((p) => {
+  if (!monthMap.has(p.monthKey)) {
+    monthMap.set(p.monthKey, p.monthLabel);
+  }
+});
+const months = Array.from(monthMap.entries()).map(([key, label]) => ({ key, label }));
 ---
-<BaseLayout title="Blogs & Articles" description="Explore PurpleTheta articles on mathematics, science, technology, interesting facts and other ideas worth reading."><section class="page-hero"><div class="wrap page-heading"><p class="eyebrow">Read · Think · Discover</p><h1>Ideas worth<br />exploring.</h1><p>Articles on mathematics, science, interesting facts and topics that spark curiosity.</p></div></section><section class="section"><div class="wrap"><div class="blog-grid">{posts.map(post=><article class="article-card"><div class="article-body"><div class="article-meta">{post.data.category} · {post.data.pubDate.toLocaleDateString('en',{dateStyle:'medium'})}</div><h3>{post.data.title}</h3><p>{post.data.description}</p><a class="card-link" href={`/blog/${post.id}/`}>Read article →</a></div></article>)}</div>{posts.length===0&&<p>No articles have been published yet.</p>}</div></section></BaseLayout>
+
+<BaseLayout
+  title="Blogs & Articles"
+  description="Explore PurpleTheta articles on everyday math, technology & AI, money & economics, science, space, and civics."
+>
+  <!-- ======================================================================
+       HERO HEADER & MULTI-FILTER BAR
+       ====================================================================== -->
+  <section class="page-hero">
+    <div class="wrap page-heading">
+      <p class="eyebrow">Read · Think · Discover</p>
+      <h1>Ideas worth<br />exploring.</h1>
+      <p>
+        Clear, curiosity-driven articles on everyday math, AI, money, space, and how the world
+        works. Filter by topic, author, or month below.
+      </p>
+
+      <!-- Filter Controls: Topic Dropdown, Author Dropdown, Month Dropdown & Reset -->
+      <div class="blog-filter-bar" role="region" aria-label="Filter blog articles">
+        <!-- Topic / Category Filter -->
+        <div class="filter-field">
+          <label for="topicFilter">Topic</label>
+          <select id="topicFilter" class="glass-select">
+            <option value="all">All Topics ({posts.length})</option>
+            {categories.map((cat) => (
+              <option value={cat}>
+                {cat} ({posts.filter((p) => p.category === cat).length})
+              </option>
+            ))}
+          </select>
+        </div>
+
+        <!-- Author Filter -->
+        <div class="filter-field">
+          <label for="authorFilter">Author</label>
+          <select id="authorFilter" class="glass-select">
+            <option value="all">All Authors</option>
+            {authors.map((auth) => (
+              <option value={auth}>{auth}</option>
+            ))}
+          </select>
+        </div>
+
+        <!-- Month / Date Filter -->
+        <div class="filter-field">
+          <label for="monthFilter">Month</label>
+          <select id="monthFilter" class="glass-select">
+            <option value="all">All Dates</option>
+            {months.map((m) => (
+              <option value={m.key}>{m.label}</option>
+            ))}
+          </select>
+        </div>
+
+        <!-- Reset Button (Appears automatically when any filter is active) -->
+        <button type="button" class="filter-reset-pill" id="resetBlogFilters" hidden>
+          Reset Filters ✕
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       BLOG CARDS GRID
+       ====================================================================== -->
+  <section class="section">
+    <div class="wrap">
+      <!-- Live Results Counter -->
+      <div class="results-bar">
+        <span id="resultsCountText">
+          Showing <strong>{posts.length}</strong> {posts.length === 1 ? 'article' : 'articles'}
+        </span>
+      </div>
+
+      {posts.length > 0 ? (
+        <div class="blog-grid" id="blogCardsGrid">
+          {posts.map((post) => (
+            <article
+              class="article-card glass-blog-card blog-filter-item"
+              data-category={post.category}
+              data-author={post.author}
+              data-month={post.monthKey}
+            >
+              {/* Cover Image (or clean branded fallback banner if no cover image is set yet) */}
+              <a href={`/blog/${post.id}/`} class="blog-card-thumb" aria-label={post.title}>
+                {post.heroImage ? (
+                  <img src={post.heroImage} alt={post.heroAlt} loading="lazy" />
+                ) : (
+                  <div class="blog-thumb-fallback">
+                    <span class="thumb-theta">θ</span>
+                    <span>{post.category}</span>
+                  </div>
+                )}
+
+                {/* Video Badge if the blog includes a short video */}
+                {post.hasVideo && <span class="video-indicator-badge">▶ Video Included</span>}
+              </a>
+
+              <div class="article-body">
+                {/* Topic Pill & Reading Time */}
+                <div class="article-top-row">
+                  <span class="topic-pill">{post.category}</span>
+                  <span class="read-time-text">{post.readingTime}</span>
+                </div>
+
+                {/* Title & Summary */}
+                <h3>
+                  <a href={`/blog/${post.id}/`}>{post.title}</a>
+                </h3>
+                <p>{post.description}</p>
+
+                {/* Footer: Author · Date & Read Link */}
+                <div class="article-card-footer">
+                  <span class="card-author-date">
+                    By {post.author} · {post.formattedDate}
+                  </span>
+                  <a class="card-link" href={`/blog/${post.id}/`}>
+                    Read →
+                  </a>
+                </div>
+              </div>
+            </article>
+          ))}
+        </div>
+      ) : (
+        <p class="empty-note">No articles have been published yet.</p>
+      )}
+
+      <!-- Empty State Message when filter combination has 0 matches -->
+      <div class="empty-note" id="noMatchingBlogs" hidden style="margin-top: 24px;">
+        No articles match this filter combination. Try selecting another topic or click
+        <strong>Reset Filters</strong>.
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       CLIENT-SIDE FILTERING SCRIPT (Works seamlessly on static GitHub Pages)
+       ====================================================================== -->
+  <script>
+    const topicSelect = document.getElementById('topicFilter') as HTMLSelectElement | null;
+    const authorSelect = document.getElementById('authorFilter') as HTMLSelectElement | null;
+    const monthSelect = document.getElementById('monthFilter') as HTMLSelectElement | null;
+    const resetBtn = document.getElementById('resetBlogFilters');
+    const cards = document.querySelectorAll('.blog-filter-item');
+    const resultsText = document.getElementById('resultsCountText');
+    const emptyState = document.getElementById('noMatchingBlogs');
+
+    function filterBlogs() {
+      const selectedTopic = topicSelect?.value || 'all';
+      const selectedAuthor = authorSelect?.value || 'all';
+      const selectedMonth = monthSelect?.value || 'all';
+
+      const isFiltered =
+        selectedTopic !== 'all' || selectedAuthor !== 'all' || selectedMonth !== 'all';
+
+      // Show or hide the Reset button
+      resetBtn?.toggleAttribute('hidden', !isFiltered);
+
+      let visibleCount = 0;
+
+      cards.forEach((card) => {
+        const matchesTopic =
+          selectedTopic === 'all' || card.getAttribute('data-category') === selectedTopic;
+        const matchesAuthor =
+          selectedAuthor === 'all' || card.getAttribute('data-author') === selectedAuthor;
+        const matchesMonth =
+          selectedMonth === 'all' || card.getAttribute('data-month') === selectedMonth;
+
+        const isVisible = matchesTopic && matchesAuthor && matchesMonth;
+        card.toggleAttribute('hidden', !isVisible);
+        if (isVisible) visibleCount++;
+      });
+
+      if (resultsText) {
+        resultsText.innerHTML = `Showing <strong>${visibleCount}</strong> ${
+          visibleCount === 1 ? 'article' : 'articles'
+        }`;
+      }
+
+      emptyState?.toggleAttribute('hidden', visibleCount > 0);
+    }
+
+    topicSelect?.addEventListener('change', filterBlogs);
+    authorSelect?.addEventListener('change', filterBlogs);
+    monthSelect?.addEventListener('change', filterBlogs);
+
+    resetBtn?.addEventListener('click', () => {
+      if (topicSelect) topicSelect.value = 'all';
+      if (authorSelect) authorSelect.value = 'all';
+      if (monthSelect) monthSelect.value = 'all';
+      filterBlogs();
+    });
+  </script>
+</BaseLayout>
