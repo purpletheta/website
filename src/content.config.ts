@@ -4,18 +4,44 @@ import { defineCollection, z } from 'astro:content';
 import { glob } from 'astro/loaders';
 
 // ==========================================================================
-// 1. BLOG COLLECTION (Unchanged)
+// 1. BLOG COLLECTION (Enhanced with Categories, Author, Short Video & Tags)
 // ==========================================================================
 const blog = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/blog' }),
   schema: z.object({
+    // Main article headline & SEO summary
     title: z.string(),
     description: z.string(),
-    category: z.string().default('General'),
+
+    // Consolidated topic categories (keeps 'Mathematics' so existing posts keep working)
+    category: z
+      .enum([
+        'Everyday Math & Puzzles',
+        'Technology & AI',
+        'Money & Economics',
+        'Science, Space & Earth',
+        'India & Civics',
+        'Mathematics',
+      ])
+      .default('Everyday Math & Puzzles'),
+
+    // Publication & optional update dates (Format: YYYY-MM-DD)
     pubDate: z.coerce.date(),
     updatedDate: z.coerce.date().optional(),
+
+    // Author details (defaults automatically to PurpleTheta so you don't have to type it)
+    author: z.string().default('PurpleTheta'),
+    authorImage: z.string().default('/images/authors/purpletheta.png'),
+
+    // Optional cover image (e.g. "/images/blog/mars/cover.jpg") & description for accessibility
     heroImage: z.string().optional(),
     heroAlt: z.string().optional(),
+
+    // Optional YouTube short/video URL shown near the top of the article
+    youtubeUrl: z.string().optional(),
+
+    // Optional keywords & draft toggle
+    tags: z.array(z.string()).default([]),
     draft: z.boolean().default(false),
   }),
 });
