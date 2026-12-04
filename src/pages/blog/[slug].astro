@@ -170,31 +170,13 @@ const ADSENSE_SLOT = '';   // e.g., '9876543210'
   </section>
 
   <!-- ======================================================================
-       MAIN ARTICLE BODY (Video, Cover Image, Prose, Ad Frame & Related Reads)
+       MAIN ARTICLE BODY (Cropped Banner, Floated Video + Prose, Fixed Ad)
        ====================================================================== -->
   <section class="section blog-body-section">
     <div class="wrap content-wrap">
-      {/* 1. OPTIONAL SHORT VIDEO PLAYER (Placed right below title as requested) */}
-      {videoInfo.embedUrl && (
-        <figure class="glass-media-frame post-video-box">
-          <div class:list={['responsive-video-wrap', videoInfo.isShort && 'is-short-video']}>
-            <iframe
-              src={videoInfo.embedUrl}
-              title={`Video summary: ${post.data.title}`}
-              loading="lazy"
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-              allowfullscreen
-            ></iframe>
-          </div>
-          <figcaption class="media-caption">
-            ▶ Quick video summary of this article
-          </figcaption>
-        </figure>
-      )}
-
-      {/* 2. OPTIONAL FEATURED COVER IMAGE */}
+      {/* 1. FEATURED COVER IMAGE (Shows top half of your 16:9 image on article page) */}
       {post.data.heroImage && (
-        <figure class="glass-media-frame post-cover-box">
+        <figure class="glass-media-frame post-cover-box post-banner-cropped">
           <img
             src={post.data.heroImage}
             alt={post.data.heroAlt || post.data.title}
@@ -204,12 +186,29 @@ const ADSENSE_SLOT = '';   // e.g., '9876543210'
         </figure>
       )}
 
-      {/* 3. MARKDOWN ARTICLE CONTENT (Blockquotes render as highlight boxes) */}
-      <article class="prose blog-prose">
+      {/* 2. ARTICLE CONTENT + OPTIONAL 50% LEFT VIDEO (Text wraps beside & below video) */}
+      <article class="prose blog-prose clearfix">
+        {videoInfo.embedUrl && (
+          <figure class="glass-media-frame post-video-float">
+            <div class:list={['responsive-video-wrap', videoInfo.isShort && 'is-short-video']}>
+              <iframe
+                src={videoInfo.embedUrl}
+                title={`Video summary: ${post.data.title}`}
+                loading="lazy"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                allowfullscreen
+              ></iframe>
+            </div>
+            <figcaption class="media-caption">
+              ▶ Quick video summary
+            </figcaption>
+          </figure>
+        )}
+
         <Content />
       </article>
 
-      {/* 4. OPTIONAL TAGS PILLS */}
+      {/* 3. OPTIONAL TAGS PILLS */}
       {post.data.tags && post.data.tags.length > 0 && (
         <div class="post-tags-row">
           <span class="tags-title">Topics:</span>
@@ -219,7 +218,7 @@ const ADSENSE_SLOT = '';   // e.g., '9876543210'
         </div>
       )}
 
-      {/* 5. SINGLE GOOGLE ADSENSE SLOT (Styled to match your glassmorphic image frame) */}
+      {/* 4. SINGLE FIXED GOOGLE ADSENSE SLOT (Appears ONLY here after the article) */}
       {ADSENSE_CLIENT && ADSENSE_SLOT && (
         <aside class="glass-media-frame blog-ad-frame" aria-label="Advertisement">
           <span class="ad-disclosure-label">Advertisement</span>
@@ -237,7 +236,7 @@ const ADSENSE_SLOT = '';   // e.g., '9876543210'
         </aside>
       )}
 
-      {/* 6. BOTTOM SHARE & BACK LINK BAR */}
+      {/* 5. BOTTOM SHARE & BACK LINK BAR */}
       <div class="post-bottom-nav">
         <a href="/blog/" class="text-link">← Browse all articles</a>
         <button type="button" class="share-btn" id="copyLinkBottomBtn" data-url={pageUrl}>
