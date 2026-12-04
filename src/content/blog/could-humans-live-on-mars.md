@@ -5,8 +5,8 @@ category: "Science, Space & Earth"
 pubDate: 2026-12-03
 author: "PurpleTheta"
 # Optional: Uncomment the lines below once you upload an image or short video!
-# heroImage: "/images/blog/could-humans-live-on-mars/cover.jpg"
-# heroAlt: "Concept view of a protected habitat dome on the red surface of Mars"
+heroImage: "/images/blog/science-space-and-earth/could-humans-live-on-mars-cover.jpg"
+heroAlt: "Concept view of a protected habitat dome on the red surface of Mars"
 # youtubeUrl: "https://www.youtube.com/shorts/YOUR_VIDEO_ID"
 tags: ["Space Exploration", "Mars", "Astronomy"]
 ---
