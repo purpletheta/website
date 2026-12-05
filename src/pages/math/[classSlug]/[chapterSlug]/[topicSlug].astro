@@ -1,1 +1,480 @@
+---
+/* ==========================================================================
+   TOPIC LESSON PAGE (src/pages/math/[classSlug]/[chapterSlug]/[topicSlug].astro)
+   Generates: /math/class-8/squares-and-square-roots/what-is-a-square-number/
+   Includes: Author/Date/Reading Time, Share Bar, Cropped Banner, Key Concepts
+             Box, YouTube Lesson, LaTeX Math Prose, 8-Question Topic Quiz,
+             Related Book/Blog, AdSense Slot, Prev/Next & Chapter Navigation
+   ========================================================================== */
+import BaseLayout from '../../../../layouts/BaseLayout.astro';
+import MathQuiz from '../../../../components/MathQuiz.astro';
+import { getCollection, render } from 'astro:content';
 
+const CLASS_LABELS: Record<string, string> = {
+  'class-8': 'Class 8',
+  'class-9': 'Class 9',
+  'class-10': 'Class 10',
+};
+
+function getShortSlug(id: string) {
+  return id.split('/').pop() || id;
+}
+
+export async function getStaticPaths() {
+  const chapters = await getCollection('mathChapters', ({ data }) => !data.draft);
+  const topics = await getCollection('mathTopics', ({ data }) => !data.draft);
+  const books = await getCollection('books', ({ data }) => !data.draft);
+  const blogs = await getCollection('blog', ({ data }) => !data.draft);
+  const quizModules = import.meta.glob('../../../../data/quizzes/**/*.json', { eager: true });
+
+  return topics.map((topic) => {
+    const topicSlug = topic.id.split('/').pop() || topic.id;
+    const classSlug = topic.data.classSlug;
+    const chapterSlug = topic.data.chapterSlug;
+
+    // Find parent chapter
+    const chapter = chapters.find(
+      (c) => c.data.classSlug === classSlug && (c.id.split('/').pop() || c.id) === chapterSlug
+    );
+
+    // All topics in this chapter sorted in order
+    const siblingTopics = topics
+      .filter((t) => t.data.classSlug === classSlug && t.data.chapterSlug === chapterSlug)
+      .sort((a, b) => a.data.topicOrder - b.data.topicOrder);
+
+    const currentIndex = siblingTopics.findIndex((t) => t.id === topic.id);
+    const prevTopic = currentIndex > 0 ? siblingTopics[currentIndex - 1] : null;
+    const nextTopic =
+      currentIndex >= 0 && currentIndex < siblingTopics.length - 1
+        ? siblingTopics[currentIndex + 1]
+        : null;
+
+    // Other chapters in the same class
+    const otherChapters = chapters
+      .filter((c) => c.data.classSlug === classSlug && (c.id.split('/').pop() || c.id) !== chapterSlug)
+      .sort((a, b) => a.data.chapterNumber - b.data.chapterNumber);
+
+    // Related book (topic-level overrides chapter-level if provided)
+    const bookSlug = topic.data.relatedBookSlug || chapter?.data.relatedBookSlug;
+    const relatedBook = bookSlug ? books.find((b) => b.id === bookSlug) : undefined;
+
+    // Related blog (shown ONLY when populated on the topic)
+    const relatedBlog = topic.data.relatedBlogSlug
+      ? blogs.find((b) => b.id === topic.data.relatedBlogSlug)
+      : undefined;
+
+    // Filter chapter quiz questions down to this specific topic
+    const quizKey = chapter?.data.quizFile || `${classSlug}/${chapterSlug}`;
+    const matchedQuizEntry = Object.entries(quizModules).find(([path]) =>
+      path.endsWith(`/${quizKey}.json`)
+    );
+    const quizData = matchedQuizEntry
+      ? (matchedQuizEntry[1] as any).default || matchedQuizEntry[1]
+      : null;
+
+    const topicQuestions = (quizData?.questions || []).filter(
+      (q: any) => q.topicSlug === topicSlug
+    );
+
+    return {
+      params: { classSlug, chapterSlug, topicSlug },
+      props: {
+        topic,
+        topicSlug,
+        chapter,
+        chapterSlug,
+        siblingTopics,
+        prevTopic,
+        nextTopic,
+        otherChapters,
+        relatedBook,
+        relatedBlog,
+        topicQuestions,
+      },
+    };
+  });
+}
+
+const {
+  topic,
+  topicSlug,
+  chapter,
+  chapterSlug,
+  siblingTopics,
+  prevTopic,
+  nextTopic,
+  otherChapters,
+  relatedBook,
+  relatedBlog,
+  topicQuestions,
+} = Astro.props;
+
+const { Content } = await render(topic);
+const classLabel = CLASS_LABELS[topic.data.classSlug] || topic.data.classSlug;
+const chapterTitle = chapter?.data.title || chapterSlug;
+
+// Auto-calculate reading time from Markdown word count
+const wordCount = topic.body ? topic.body.trim().split(/\s+/).length : 300;
+const readingTime = `${Math.max(1, Math.round(wordCount / 200))} min read`;
+
+// Parse optional YouTube URL
+function getYouTubeEmbedUrl(rawUrl?: string): { embedUrl: string; isShort: boolean } {
+  if (!rawUrl) return { embedUrl: '', isShort: false };
+  try {
+    const url = new URL(rawUrl);
+    let videoId = '';
+    let isShort = false;
+
+    if (url.pathname.includes('/shorts/')) {
+      videoId = url.pathname.split('/shorts/')[1]?.split('/')[0] || '';
+      isShort = true;
+    } else if (url.hostname.includes('youtu.be')) {
+      videoId = url.pathname.replace('/', '').trim();
+    } else if (url.pathname.includes('/embed/')) {
+      videoId = url.pathname.split('/embed/')[1]?.split('/')[0] || '';
+    } else {
+      videoId = url.searchParams.get('v') || '';
+    }
+
+    return {
+      embedUrl: videoId ? `https://www.youtube.com/embed/${encodeURIComponent(videoId)}` : '',
+      isShort,
+    };
+  } catch {
+    return { embedUrl: '', isShort: false };
+  }
+}
+
+const videoInfo = getYouTubeEmbedUrl(topic.data.youtubeUrl);
+
+// Share URLs
+const pageUrl = new URL(
+  `/math/${topic.data.classSlug}/${chapterSlug}/${topicSlug}/`,
+  Astro.site
+).toString();
+const encodedUrl = encodeURIComponent(pageUrl);
+const encodedTitle = encodeURIComponent(`${topic.data.title} (${classLabel} Math)`);
+
+const whatsappShareUrl = `https://api.whatsapp.com/send?text=${encodedTitle}%20-%20${encodedUrl}`;
+const xShareUrl = `https://twitter.com/intent/tweet?text=${encodedTitle}&url=${encodedUrl}`;
+const linkedinShareUrl = `https://www.linkedin.com/sharing/share-offsite/?url=${encodedUrl}`;
+
+// ==========================================================================
+// GOOGLE ADSENSE CONFIGURATION (Matches blog/[slug].astro)
+// ==========================================================================
+const ADSENSE_CLIENT = ''; // e.g., 'ca-pub-1234567890123456'
+const ADSENSE_SLOT = '';   // e.g., '9876543210'
+---
+
+<BaseLayout
+  title={`${topic.data.title} — ${chapterTitle}`}
+  description={topic.data.description}
+  ogImage={topic.data.heroImage || ''}
+>
+  {/* ======================================================================
+       TOPIC HEADER (Breadcrumb, Title, Author Avatar, Date, Reading Time & Share)
+       ====================================================================== */}
+  <section class="page-hero blog-post-hero">
+    <div class="wrap content-wrap">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <a href="/math/">Mathematics</a> /{' '}
+        <a href={`/math/${topic.data.classSlug}/`}>{classLabel}</a> /{' '}
+        <a href={`/math/${topic.data.classSlug}/${chapterSlug}/`}>{chapterTitle}</a> /{' '}
+        <span>{topic.data.title}</span>
+      </nav>
+
+      <p class="eyebrow">
+        {classLabel} · {chapterTitle}
+      </p>
+      <h1 class="post-title">{topic.data.title}</h1>
+      <p class="post-lead">{topic.data.description}</p>
+
+      {/* Author Card + Date + Auto Reading Time + Share Bar */}
+      <div class="post-meta-bar">
+        <div class="author-chip">
+          <div class="author-avatar">
+            <img
+              src={topic.data.authorImage}
+              alt={topic.data.author}
+              onerror="this.style.display='none'; this.nextElementSibling.style.display='grid';"
+            />
+            <span class="author-avatar-fallback" style="display: none;">θ</span>
+          </div>
+
+          <div class="author-details">
+            <strong class="author-name">{topic.data.author}</strong>
+            <span class="post-date-line">
+              {topic.data.pubDate.toLocaleDateString('en-US', {
+                month: 'long',
+                day: 'numeric',
+                year: 'numeric',
+              })}
+              {' · '}
+              {readingTime}
+            </span>
+          </div>
+        </div>
+
+        <div class="share-group" aria-label="Share this lesson">
+          <span class="share-label">Share:</span>
+          <button
+            type="button"
+            class="share-btn"
+            id="copyTopicLinkBtn"
+            data-url={pageUrl}
+            title="Copy lesson link"
+          >
+            🔗 Copy Link
+          </button>
+          <a
+            href={whatsappShareUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="share-btn"
+            aria-label="Share on WhatsApp"
+          >
+            WhatsApp
+          </a>
+          <a
+            href={xShareUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="share-btn"
+            aria-label="Share on X"
+          >
+            X
+          </a>
+          <a
+            href={linkedinShareUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="share-btn"
+            aria-label="Share on LinkedIn"
+          >
+            LinkedIn
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {/* ======================================================================
+       MAIN TOPIC LESSON BODY
+       ====================================================================== */}
+  <section class="section blog-body-section">
+    <div class="wrap content-wrap">
+      {/* 1. Optional Cropped Banner Image (Same style as Blog page) */}
+      {topic.data.heroImage && (
+        <figure class="glass-media-frame post-cover-box post-banner-cropped">
+          <img
+            src={topic.data.heroImage}
+            alt={topic.data.heroAlt || topic.data.title}
+            loading="eager"
+          />
+          {topic.data.heroAlt && <figcaption class="media-caption">{topic.data.heroAlt}</figcaption>}
+        </figure>
+      )}
+
+      {/* 2. Key Concepts Summary Box */}
+      {topic.data.keyConcepts && topic.data.keyConcepts.length > 0 && (
+        <aside class="key-concepts-box" aria-label="Key Concepts">
+          <div class="key-concepts-head">
+            <span class="pill">Key Concepts</span>
+            <strong>What you will learn in this topic</strong>
+          </div>
+          <ul>
+            {topic.data.keyConcepts.map((concept) => (
+              <li set:html={concept} />
+            ))}
+          </ul>
+        </aside>
+      )}
+
+      {/* 3. Lesson Content + Optional 50% Floated Video Lesson */}
+      <article class="prose blog-prose clearfix">
+        {videoInfo.embedUrl && (
+          <figure class="glass-media-frame post-video-float">
+            <div class:list={['responsive-video-wrap', videoInfo.isShort && 'is-short-video']}>
+              <iframe
+                src={videoInfo.embedUrl}
+                title={`Video lesson: ${topic.data.title}`}
+                loading="lazy"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                allowfullscreen
+              ></iframe>
+            </div>
+            <figcaption class="media-caption">▶ Video lesson</figcaption>
+          </figure>
+        )}
+
+        <Content />
+      </article>
+
+      {/* 4. Topic Practice Quiz (8 Questions for This Topic) */}
+      {topicQuestions.length > 0 && (
+        <MathQuiz
+          title={`Practice Quiz: ${topic.data.title}`}
+          subtitle="Answer all 8 questions and click Check Answers to see your score and explanations."
+          questions={topicQuestions}
+          mode="topic"
+          maxQuestions={8}
+        />
+      )}
+
+      {/* 5. Related Book & Optional Related Blog */}
+      {(relatedBook || relatedBlog) && (
+        <div class="math-related-grid">
+          {relatedBook && (
+            <div class="glass-media-frame math-related-card">
+              <span class="mini-label">Related Book</span>
+              <h3>
+                <a href={`/books/${relatedBook.id}/`}>{relatedBook.data.title}</a>
+              </h3>
+              <p>{relatedBook.data.description}</p>
+              <a class="card-link" href={`/books/${relatedBook.id}/`}>
+                Explore book →
+              </a>
+            </div>
+          )}
+
+          {relatedBlog && (
+            <div class="glass-media-frame math-related-card">
+              <span class="mini-label">Related Article</span>
+              <h3>
+                <a href={`/blog/${relatedBlog.id}/`}>{relatedBlog.data.title}</a>
+              </h3>
+              <p>{relatedBlog.data.description}</p>
+              <a class="card-link" href={`/blog/${relatedBlog.id}/`}>
+                Read article →
+              </a>
+            </div>
+          )}
+        </div>
+      )}
+
+      {/* 6. Single Google AdSense Slot */}
+      {ADSENSE_CLIENT && ADSENSE_SLOT && (
+        <aside class="glass-media-frame blog-ad-frame" aria-label="Advertisement">
+          <span class="ad-disclosure-label">Advertisement</span>
+          <ins
+            class="adsbygoogle"
+            style="display:block; text-align:center;"
+            data-ad-layout="in-article"
+            data-ad-format="fluid"
+            data-ad-client={ADSENSE_CLIENT}
+            data-ad-slot={ADSENSE_SLOT}
+          ></ins>
+          <script is:inline>
+            (adsbygoogle = window.adsbygoogle || []).push({});
+          </script>
+        </aside>
+      )}
+
+      {/* 7. Previous / Next Topic Navigation Bar */}
+      <nav class="prev-next-bar" aria-label="Topic navigation">
+        {prevTopic ? (
+          <a
+            href={`/math/${topic.data.classSlug}/${chapterSlug}/${getShortSlug(prevTopic.id)}/`}
+            class="prev-next-card"
+          >
+            <span class="prev-next-dir">← Previous Topic</span>
+            <strong>{prevTopic.data.title}</strong>
+          </a>
+        ) : (
+          <a href={`/math/${topic.data.classSlug}/${chapterSlug}/`} class="prev-next-card">
+            <span class="prev-next-dir">← Chapter Overview</span>
+            <strong>{chapterTitle}</strong>
+          </a>
+        )}
+
+        {nextTopic ? (
+          <a
+            href={`/math/${topic.data.classSlug}/${chapterSlug}/${getShortSlug(nextTopic.id)}/`}
+            class="prev-next-card is-next"
+          >
+            <span class="prev-next-dir">Next Topic →</span>
+            <strong>{nextTopic.data.title}</strong>
+          </a>
+        ) : (
+          <a href={`/math/${topic.data.classSlug}/${chapterSlug}/`} class="prev-next-card is-next">
+            <span class="prev-next-dir">Finished Topics · Take Master Quiz →</span>
+            <strong>{chapterTitle} Overview</strong>
+          </a>
+        )}
+      </nav>
+    </div>
+  </section>
+
+  {/* ======================================================================
+       MORE TOPICS IN THIS CHAPTER & OTHER CHAPTERS DIRECTORY
+       ====================================================================== */}
+  <section class="section section-soft">
+    <div class="wrap content-wrap">
+      <div class="section-head" style="margin-bottom: 20px;">
+        <div>
+          <h2>More Topics in {chapterTitle}</h2>
+          <p>Jump directly to any lesson in this chapter.</p>
+        </div>
+        <a href={`/math/${topic.data.classSlug}/${chapterSlug}/`} class="text-link">
+          Chapter overview →
+        </a>
+      </div>
+
+      <ul class="chapter-list" style="background: #fff; border-radius: 12px; border: 1px solid var(--line); padding: 4px 16px;">
+        {siblingTopics.map((sib, idx) => {
+          const sibSlug = getShortSlug(sib.id);
+          const isCurrent = sib.id === topic.id;
+          return (
+            <li>
+              <a
+                href={`/math/${topic.data.classSlug}/${chapterSlug}/${sibSlug}/`}
+                style={isCurrent ? 'color: var(--purple); font-weight: 700;' : ''}
+              >
+                {String(idx + 1).padStart(2, '0')}. {sib.data.title}
+                {isCurrent && ' (Current)'}
+              </a>
+              <span>{isCurrent ? 'Reading now' : 'Read lesson →'}</span>
+            </li>
+          );
+        })}
+      </ul>
+
+      {otherChapters.length > 0 && (
+        <div style="margin-top: 32px;">
+          <strong style="display: block; font-family: 'Manrope', sans-serif; margin-bottom: 12px;">
+            Explore Other {classLabel} Chapters
+          </strong>
+          <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+            {otherChapters.map((other) => (
+              <a
+                href={`/math/${topic.data.classSlug}/${getShortSlug(other.id)}/`}
+                class="share-btn"
+              >
+                Chapter {String(other.data.chapterNumber).padStart(2, '0')}: {other.data.title}
+              </a>
+            ))}
+          </div>
+        </div>
+      )}
+    </div>
+  </section>
+
+  {/* Copy Link Script */}
+  <script>
+    const copyBtn = document.getElementById('copyTopicLinkBtn');
+    copyBtn?.addEventListener('click', async () => {
+      const url = copyBtn.getAttribute('data-url') || window.location.href;
+      try {
+        await navigator.clipboard.writeText(url);
+        copyBtn.textContent = '✓ Link Copied!';
+        copyBtn.classList.add('copied');
+        setTimeout(() => {
+          copyBtn.textContent = '🔗 Copy Link';
+          copyBtn.classList.remove('copied');
+        }, 2200);
+      } catch {
+        window.prompt('Copy this link:', url);
+      }
+    });
+  </script>
+</BaseLayout>
