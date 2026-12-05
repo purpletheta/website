@@ -1,1 +1,317 @@
+---
+/* ==========================================================================
+   CHAPTER OVERVIEW PAGE (src/pages/math/[classSlug]/[chapterSlug]/index.astro)
+   Generates: /math/class-8/squares-and-square-roots/
+   Includes: Chapter Intro, Video Summary, Topics List, Related Book/Blog,
+             8-Question Random Chapter Master Quiz, and Google Ad Slot
+   ========================================================================== */
+import BaseLayout from '../../../../layouts/BaseLayout.astro';
+import MathQuiz from '../../../../components/MathQuiz.astro';
+import { getCollection, render } from 'astro:content';
 
+const CLASS_LABELS: Record<string, string> = {
+  'class-8': 'Class 8',
+  'class-9': 'Class 9',
+  'class-10': 'Class 10',
+};
+
+function getShortSlug(id: string) {
+  return id.split('/').pop() || id;
+}
+
+export async function getStaticPaths() {
+  const chapters = await getCollection('mathChapters', ({ data }) => !data.draft);
+  const topics = await getCollection('mathTopics', ({ data }) => !data.draft);
+  const books = await getCollection('books', ({ data }) => !data.draft);
+  const blogs = await getCollection('blog', ({ data }) => !data.draft);
+
+  // Load all quiz JSON files from src/data/quizzes/
+  const quizModules = import.meta.glob('../../../../data/quizzes/**/*.json', { eager: true });
+
+  return chapters.map((chapter) => {
+    const chapterSlug = chapter.id.split('/').pop() || chapter.id;
+    const classSlug = chapter.data.classSlug;
+
+    // All topics inside this chapter, ordered by topicOrder
+    const chapterTopics = topics
+      .filter((t) => t.data.classSlug === classSlug && t.data.chapterSlug === chapterSlug)
+      .sort((a, b) => a.data.topicOrder - b.data.topicOrder);
+
+    // Other chapters in the same class for quick navigation
+    const otherChapters = chapters
+      .filter((c) => c.data.classSlug === classSlug && c.id !== chapter.id)
+      .sort((a, b) => a.data.chapterNumber - b.data.chapterNumber);
+
+    // Match optional Related Book & Blog
+    const relatedBook = chapter.data.relatedBookSlug
+      ? books.find((b) => b.id === chapter.data.relatedBookSlug)
+      : undefined;
+    const relatedBlog = chapter.data.relatedBlogSlug
+      ? blogs.find((b) => b.id === chapter.data.relatedBlogSlug)
+      : undefined;
+
+    // Match optional Quiz JSON (defaults to "<classSlug>/<chapterSlug>")
+    const quizKey = chapter.data.quizFile || `${classSlug}/${chapterSlug}`;
+    const matchedQuizEntry = Object.entries(quizModules).find(([path]) =>
+      path.endsWith(`/${quizKey}.json`)
+    );
+    const quizData = matchedQuizEntry ? (matchedQuizEntry[1] as any).default || matchedQuizEntry[1] : null;
+
+    return {
+      params: { classSlug, chapterSlug },
+      props: {
+        chapter,
+        chapterSlug,
+        chapterTopics,
+        otherChapters,
+        relatedBook,
+        relatedBlog,
+        quizData,
+      },
+    };
+  });
+}
+
+const {
+  chapter,
+  chapterSlug,
+  chapterTopics,
+  otherChapters,
+  relatedBook,
+  relatedBlog,
+  quizData,
+} = Astro.props;
+
+const { Content } = await render(chapter);
+const classLabel = CLASS_LABELS[chapter.data.classSlug] || chapter.data.classSlug;
+
+// Parse optional YouTube URL (same helper as blog/[slug].astro)
+function getYouTubeEmbedUrl(rawUrl?: string): { embedUrl: string; isShort: boolean } {
+  if (!rawUrl) return { embedUrl: '', isShort: false };
+  try {
+    const url = new URL(rawUrl);
+    let videoId = '';
+    let isShort = false;
+
+    if (url.pathname.includes('/shorts/')) {
+      videoId = url.pathname.split('/shorts/')[1]?.split('/')[0] || '';
+      isShort = true;
+    } else if (url.hostname.includes('youtu.be')) {
+      videoId = url.pathname.replace('/', '').trim();
+    } else if (url.pathname.includes('/embed/')) {
+      videoId = url.pathname.split('/embed/')[1]?.split('/')[0] || '';
+    } else {
+      videoId = url.searchParams.get('v') || '';
+    }
+
+    return {
+      embedUrl: videoId ? `https://www.youtube.com/embed/${encodeURIComponent(videoId)}` : '',
+      isShort,
+    };
+  } catch {
+    return { embedUrl: '', isShort: false };
+  }
+}
+
+const videoInfo = getYouTubeEmbedUrl(chapter.data.youtubeUrl);
+
+// Attach topic titles to each quiz question so the Master Quiz shows which topic a question came from
+const topicTitleMap = new Map(
+  chapterTopics.map((t) => [getShortSlug(t.id), t.data.title])
+);
+const chapterQuestions = (quizData?.questions || []).map((q: any) => ({
+  ...q,
+  topicTitle: topicTitleMap.get(q.topicSlug) || '',
+}));
+
+// ==========================================================================
+// GOOGLE ADSENSE CONFIGURATION (Matches blog/[slug].astro)
+// ==========================================================================
+const ADSENSE_CLIENT = ''; // e.g., 'ca-pub-1234567890123456'
+const ADSENSE_SLOT = '';   // e.g., '9876543210'
+---
+
+<BaseLayout
+  title={`${chapter.data.title} — ${classLabel} Math`}
+  description={chapter.data.description}
+  ogImage={chapter.data.heroImage || ''}
+>
+  {/* ======================================================================
+       CHAPTER HEADER
+       ====================================================================== */}
+  <section class="page-hero blog-post-hero">
+    <div class="wrap content-wrap">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <a href="/math/">Mathematics</a> /{' '}
+        <a href={`/math/${chapter.data.classSlug}/`}>{classLabel}</a> /{' '}
+        <span>{chapter.data.title}</span>
+      </nav>
+
+      <p class="eyebrow">
+        {classLabel} · Chapter {String(chapter.data.chapterNumber).padStart(2, '0')}
+      </p>
+      <h1 class="post-title">{chapter.data.title}</h1>
+      <p class="post-lead">{chapter.data.description}</p>
+    </div>
+  </section>
+
+  {/* ======================================================================
+       CHAPTER CONTENT, VIDEO SUMMARY, TOPICS LIST & MASTER QUIZ
+       ====================================================================== */}
+  <section class="section blog-body-section">
+    <div class="wrap content-wrap">
+      {/* 1. Optional Cropped Banner Image */}
+      {chapter.data.heroImage && (
+        <figure class="glass-media-frame post-cover-box post-banner-cropped">
+          <img
+            src={chapter.data.heroImage}
+            alt={chapter.data.heroAlt || chapter.data.title}
+            loading="eager"
+          />
+        </figure>
+      )}
+
+      {/* 2. Chapter Introduction + Optional Video Summary */}
+      <article class="prose blog-prose clearfix">
+        {videoInfo.embedUrl && (
+          <figure class="glass-media-frame post-video-float">
+            <div class:list={['responsive-video-wrap', videoInfo.isShort && 'is-short-video']}>
+              <iframe
+                src={videoInfo.embedUrl}
+                title={`Chapter summary: ${chapter.data.title}`}
+                loading="lazy"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                allowfullscreen
+              ></iframe>
+            </div>
+            <figcaption class="media-caption">▶ Chapter video summary</figcaption>
+          </figure>
+        )}
+
+        <Content />
+      </article>
+
+      {/* 3. Topics in This Chapter */}
+      <div class="math-topics-directory">
+        <div class="section-head" style="margin-bottom: 20px;">
+          <div>
+            <h2>Topics in This Chapter</h2>
+            <p>Work through each topic step by step, then take the Chapter Master Quiz below.</p>
+          </div>
+        </div>
+
+        {chapterTopics.length > 0 ? (
+          <div class="topic-list-cards">
+            {chapterTopics.map((topic, index) => {
+              const topicSlug = getShortSlug(topic.id);
+              const words = topic.body ? topic.body.trim().split(/\s+/).length : 300;
+              const mins = Math.max(1, Math.round(words / 200));
+
+              return (
+                <a
+                  href={`/math/${chapter.data.classSlug}/${chapterSlug}/${topicSlug}/`}
+                  class="topic-row-card"
+                >
+                  <span class="topic-step-num">{String(index + 1).padStart(2, '0')}</span>
+                  <div class="topic-row-body">
+                    <h3>{topic.data.title}</h3>
+                    <p>{topic.data.description}</p>
+                  </div>
+                  <div class="topic-row-meta">
+                    <span>{mins} min read</span>
+                    <strong class="card-link">Start lesson →</strong>
+                  </div>
+                </a>
+              );
+            })}
+          </div>
+        ) : (
+          <div class="empty-note">Topics for this chapter are coming soon.</div>
+        )}
+      </div>
+
+      {/* 4. Related Book & Related Blog (Shown only when linked in frontmatter) */}
+      {(relatedBook || relatedBlog) && (
+        <div class="math-related-grid">
+          {relatedBook && (
+            <div class="glass-media-frame math-related-card">
+              <span class="mini-label">Related Book</span>
+              <h3>
+                <a href={`/books/${relatedBook.id}/`}>{relatedBook.data.title}</a>
+              </h3>
+              <p>{relatedBook.data.description}</p>
+              <a class="card-link" href={`/books/${relatedBook.id}/`}>
+                Explore book →
+              </a>
+            </div>
+          )}
+
+          {relatedBlog && (
+            <div class="glass-media-frame math-related-card">
+              <span class="mini-label">Related Article</span>
+              <h3>
+                <a href={`/blog/${relatedBlog.id}/`}>{relatedBlog.data.title}</a>
+              </h3>
+              <p>{relatedBlog.data.description}</p>
+              <a class="card-link" href={`/blog/${relatedBlog.id}/`}>
+                Read article →
+              </a>
+            </div>
+          )}
+        </div>
+      )}
+
+      {/* 5. Chapter Master Quiz (8 Random Questions Across All Chapter Topics) */}
+      {chapterQuestions.length > 0 && (
+        <MathQuiz
+          title={`${chapter.data.title} — Master Quiz`}
+          subtitle="8 questions randomly drawn from across all topics in this chapter."
+          questions={chapterQuestions}
+          mode="chapter"
+          maxQuestions={8}
+        />
+      )}
+
+      {/* 6. Single Google AdSense Slot (Matches blog/[slug].astro) */}
+      {ADSENSE_CLIENT && ADSENSE_SLOT && (
+        <aside class="glass-media-frame blog-ad-frame" aria-label="Advertisement">
+          <span class="ad-disclosure-label">Advertisement</span>
+          <ins
+            class="adsbygoogle"
+            style="display:block; text-align:center;"
+            data-ad-layout="in-article"
+            data-ad-format="fluid"
+            data-ad-client={ADSENSE_CLIENT}
+            data-ad-slot={ADSENSE_SLOT}
+          ></ins>
+          <script is:inline>
+            (adsbygoogle = window.adsbygoogle || []).push({});
+          </script>
+        </aside>
+      )}
+
+      {/* 7. Explore Other Chapters in This Class */}
+      <div class="post-bottom-nav">
+        <a href={`/math/${chapter.data.classSlug}/`} class="text-link">
+          ← All {classLabel} Chapters
+        </a>
+        {otherChapters.length > 0 && (
+          <div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center;">
+            <span class="share-label">Other chapters:</span>
+            {otherChapters.slice(0, 3).map((other) => {
+              const otherSlug = getShortSlug(other.id);
+              return (
+                <a
+                  href={`/math/${chapter.data.classSlug}/${otherSlug}/`}
+                  class="share-btn"
+                >
+                  {other.data.title}
+                </a>
+              );
+            })}
+          </div>
+        )}
+      </div>
+    </div>
+  </section>
+</BaseLayout>
