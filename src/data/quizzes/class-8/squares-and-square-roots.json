@@ -1,1 +1,133 @@
-
+{
+  "chapterSlug": "squares-and-square-roots",
+  "questions": [
+    {
+      "id": "sq-t1-q1",
+      "topicSlug": "what-is-a-square-number",
+      "question": "Which of the following numbers is a perfect square?",
+      "options": ["32", "49", "50", "72"],
+      "correctIndex": 1,
+      "explanation": "49 is a perfect square because 7 × 7 = 49."
+    },
+    {
+      "id": "sq-t1-q2",
+      "topicSlug": "what-is-a-square-number",
+      "question": "What is the value of 12<sup>2</sup>?",
+      "options": ["24", "122", "144", "169"],
+      "correctIndex": 2,
+      "explanation": "12<sup>2</sup> means 12 × 12, which equals 144."
+    },
+    {
+      "id": "sq-t1-q3",
+      "topicSlug": "what-is-a-square-number",
+      "question": "A square garden has a side length of 9 meters. What is its area?",
+      "options": ["18 sq. m", "36 sq. m", "81 sq. m", "90 sq. m"],
+      "correctIndex": 2,
+      "explanation": "Area of a square = side<sup>2</sup> = 9 × 9 = 81 sq. m."
+    },
+    {
+      "id": "sq-t1-q4",
+      "topicSlug": "what-is-a-square-number",
+      "question": "Which square number lies strictly between 60 and 70?",
+      "options": ["62", "64", "65", "68"],
+      "correctIndex": 1,
+      "explanation": "8<sup>2</sup> = 64, which is the only perfect square between 60 and 70."
+    },
+    {
+      "id": "sq-t1-q5",
+      "topicSlug": "what-is-a-square-number",
+      "question": "How is 15 × 15 written in exponential form?",
+      "options": ["15<sup>2</sup>", "2<sup>15</sup>", "15 × 2", "30<sup>2</sup>"],
+      "correctIndex": 0,
+      "explanation": "Multiplying a base by itself twice is written with an exponent of 2: 15<sup>2</sup>."
+    },
+    {
+      "id": "sq-t1-q6",
+      "topicSlug": "what-is-a-square-number",
+      "question": "What is the square of 11?",
+      "options": ["111", "121", "131", "141"],
+      "correctIndex": 1,
+      "explanation": "11 × 11 = 121."
+    },
+    {
+      "id": "sq-t1-q7",
+      "topicSlug": "what-is-a-square-number",
+      "question": "How many square tiles are needed to build a solid 6 × 6 square grid?",
+      "options": ["12", "24", "36", "42"],
+      "correctIndex": 2,
+      "explanation": "A 6 × 6 grid contains 6<sup>2</sup> = 36 tiles."
+    },
+    {
+      "id": "sq-t1-q8",
+      "topicSlug": "what-is-a-square-number",
+      "question": "Which two consecutive whole numbers does 40 lie between when squared?",
+      "options": ["5 and 6", "6 and 7", "7 and 8", "8 and 9"],
+      "correctIndex": 1,
+      "explanation": "6<sup>2</sup> = 36 and 7<sup>2</sup> = 49, so 40 lies between 6<sup>2</sup> and 7<sup>2</sup>."
+    },
+    {
+      "id": "sq-t2-q1",
+      "topicSlug": "properties-of-square-numbers",
+      "question": "Which digit can NEVER appear in the units place of a perfect square?",
+      "options": ["1", "4", "6", "7"],
+      "correctIndex": 3,
+      "explanation": "Perfect squares only end in 0, 1, 4, 5, 6, or 9—never in 2, 3, 7, or 8."
+    },
+    {
+      "id": "sq-t2-q2",
+      "topicSlug": "properties-of-square-numbers",
+      "question": "What will be the units digit of the square of 239?",
+      "options": ["1", "3", "6", "9"],
+      "correctIndex": 0,
+      "explanation": "Since 239 ends in 9 and 9<sup>2</sup> = 81, the square of 239 ends in 1."
+    },
+    {
+      "id": "sq-t2-q3",
+      "topicSlug": "properties-of-square-numbers",
+      "question": "Without calculating, which of these is definitely NOT a perfect square?",
+      "options": ["1,024", "2,401", "5,483", "6,561"],
+      "correctIndex": 2,
+      "explanation": "5,483 ends in 3, and no perfect square can end in 3."
+    },
+    {
+      "id": "sq-t2-q4",
+      "topicSlug": "properties-of-square-numbers",
+      "question": "How many trailing zeros does 400<sup>2</sup> have?",
+      "options": ["2", "3", "4", "6"],
+      "correctIndex": 2,
+      "explanation": "400 has 2 zeros, so 400<sup>2</sup> = 160,000 has double that: 4 zeros."
+    },
+    {
+      "id": "sq-t2-q5",
+      "topicSlug": "properties-of-square-numbers",
+      "question": "What is the sum of the first 6 odd natural numbers (1 + 3 + 5 + 7 + 9 + 11)?",
+      "options": ["25", "30", "36", "49"],
+      "correctIndex": 2,
+      "explanation": "The sum of the first n odd numbers is n<sup>2</sup>. For n = 6, 6<sup>2</sup> = 36."
+    },
+    {
+      "id": "sq-t2-q6",
+      "topicSlug": "properties-of-square-numbers",
+      "question": "The square of an odd number is always:",
+      "options": ["Even", "Odd", "Divisible by 10", "Ending in 4"],
+      "correctIndex": 1,
+      "explanation": "Odd × Odd is always odd (for example, 5<sup>2</sup> = 25, 7<sup>2</sup> = 49)."
+    },
+    {
+      "id": "sq-t2-q7",
+      "topicSlug": "properties-of-square-numbers",
+      "question": "Which of these numbers ending in zeros can be a perfect square?",
+      "options": ["90", "900", "9,000", "900,000"],
+      "correctIndex": 1,
+      "explanation": "A perfect square must end with an even number of zeros. 900 = 30<sup>2</sup> has 2 zeros."
+    },
+    {
+      "id": "sq-t2-q8",
+      "topicSlug": "properties-of-square-numbers",
+      "question": "What is the units digit of 84<sup>2</sup>?",
+      "options": ["2", "4", "6", "8"],
+      "correctIndex": 2,
+      "explanation": "84 ends in 4, and 4<sup>2</sup> = 16, so 84<sup>2</sup> ends in 6."
+    }
+  ]
+}
