@@ -4,16 +4,13 @@ import { defineCollection, z } from 'astro:content';
 import { glob } from 'astro/loaders';
 
 // ==========================================================================
-// 1. BLOG COLLECTION (Enhanced with Categories, Author, Short Video & Tags)
+// 1. BLOG COLLECTION (Unchanged)
 // ==========================================================================
 const blog = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/blog' }),
   schema: z.object({
-    // Main article headline & SEO summary
     title: z.string(),
     description: z.string(),
-
-    // Consolidated topic categories (keeps 'Mathematics' so existing posts keep working)
     category: z
       .enum([
         'Everyday Math & Puzzles',
@@ -24,23 +21,13 @@ const blog = defineCollection({
         'Mathematics',
       ])
       .default('Everyday Math & Puzzles'),
-
-    // Publication & optional update dates (Format: YYYY-MM-DD)
     pubDate: z.coerce.date(),
     updatedDate: z.coerce.date().optional(),
-
-    // Author details (defaults automatically to PurpleTheta so you don't have to type it)
     author: z.string().default('PurpleTheta'),
     authorImage: z.string().default('/images/authors/purpletheta.png'),
-
-    // Optional cover image (e.g. "/images/blog/mars/cover.jpg") & description for accessibility
     heroImage: z.string().optional(),
     heroAlt: z.string().optional(),
-
-    // Optional YouTube short/video URL shown near the top of the article
     youtubeUrl: z.string().optional(),
-
-    // Optional keywords & draft toggle
     tags: z.array(z.string()).default([]),
     draft: z.boolean().default(false),
   }),
@@ -52,56 +39,106 @@ const blog = defineCollection({
 const books = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/books' }),
   schema: z.object({
-    title: z.string(),                        // Book title
-    description: z.string(),                  // Short summary shown on cards & SEO
-
-    // Main section on the /books/ page (e.g., "Math Education", "Story Books", "Facts Books", "Coloring Books")
+    title: z.string(),
+    description: z.string(),
     category: z.string().default('Math Education'),
-
-    // Small tag above the title (e.g., "Class 8 Mathematics", "Ages 7–11 · Illustrated Story")
     label: z.string(),
-
-    // Path to the main cover image inside public/images/books/<book-folder>/
     cover: z.string().optional(),
-
-    // List of interior page images for the Amazon-style thumbnail viewer
     gallery: z.array(z.string()).default([]),
-
-    // Optional Purchase / Read Links (Only buttons with links filled in will appear)
     amazonUrl: z.string().optional(),
     googlePlayUrl: z.string().optional(),
     websiteUrl: z.string().optional(),
     websiteLabel: z.string().default('Read on PurpleTheta'),
-
-    // Compact "At a Glance" book details (shown just below the book intro)
-    readingAge: z.string().optional(),        // e.g., "7 - 11 years"
-    pages: z.union([z.string(), z.number()]).optional(), // e.g., "42" or "42 pages"
-    format: z.string().optional(),            // e.g., "Ebook & Paperback"
-    language: z.string().optional(),          // e.g., "English"
-    dimensions: z.string().optional(),        // e.g., "6 x 9 inches"
-    publishDate: z.string().optional(),       // e.g., "October 2026"
-
-    order: z.number().default(1),             // Controls display order within a category (1, 2, 3...)
-    draft: z.boolean().default(false),        // Set to true to hide an unfinished book
+    readingAge: z.string().optional(),
+    pages: z.union([z.string(), z.number()]).optional(),
+    format: z.string().optional(),
+    language: z.string().optional(),
+    dimensions: z.string().optional(),
+    publishDate: z.string().optional(),
+    order: z.number().default(1),
+    draft: z.boolean().default(false),
   }),
 });
 
 // ==========================================================================
-// 3. VIDEOS / CHAPTER PLAYLISTS COLLECTION
+// 3. VIDEOS / CHAPTER PLAYLISTS COLLECTION (Unchanged)
 // ==========================================================================
 const videos = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/videos' }),
   schema: z.object({
-    title: z.string(),                        // Playlist or video title
-    description: z.string(),                  // Short 1–2 sentence summary
-    youtubeUrl: z.string(),                   // Full YouTube playlist or video URL
-    cover: z.string().optional(),             // Optional custom image path, e.g. "/images/videos/class-8-cubes.jpg"
+    title: z.string(),
+    description: z.string(),
+    youtubeUrl: z.string(),
+    cover: z.string().optional(),
     classLevel: z.enum(['Class 8', 'Class 9', 'Class 10']),
-    chapter: z.string(),                      // e.g., "Squares and Square Roots"
+    chapter: z.string(),
     pubDate: z.coerce.date().default(() => new Date('2026-11-01')),
-    order: z.number().default(1),             // Controls display order (1, 2, 3...)
-    draft: z.boolean().default(false),        // Set to true to hide while preparing
+    order: z.number().default(1),
+    draft: z.boolean().default(false),
   }),
 });
 
-export const collections = { blog, books, videos };
+// ==========================================================================
+// 4. MATH CHAPTERS COLLECTION
+// One .md file per chapter inside: src/content/math-chapters/class-8/<chapter-slug>.md
+// ==========================================================================
+const mathChapters = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/math-chapters' }),
+  schema: z.object({
+    title: z.string(),                        // e.g., "Squares and Square Roots"
+    description: z.string(),                  // Short summary shown on Class page & SEO
+    classSlug: z.enum(['class-8', 'class-9', 'class-10']),
+    chapterNumber: z.number().default(1),     // Controls chapter ordering (1, 2, 3...)
+
+    // Optional chapter banner & YouTube video summary
+    heroImage: z.string().optional(),
+    heroAlt: z.string().optional(),
+    youtubeUrl: z.string().optional(),
+
+    // Optional related Book & Blog (use the file slug, e.g., "why-square-numbers")
+    relatedBookSlug: z.string().optional(),
+    relatedBlogSlug: z.string().optional(),
+
+    // Optional path to this chapter's quiz JSON inside src/data/quizzes/
+    // Example: "class-8/squares-and-square-roots"
+    quizFile: z.string().optional(),
+
+    draft: z.boolean().default(false),
+  }),
+});
+
+// ==========================================================================
+// 5. MATH TOPICS COLLECTION
+// One .md file per topic inside: src/content/math-topics/class-8/<chapter-slug>/<topic-slug>.md
+// ==========================================================================
+const mathTopics = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/math-topics' }),
+  schema: z.object({
+    title: z.string(),                        // e.g., "What Is a Square Number?"
+    description: z.string(),                  // Short summary for cards & SEO
+    classSlug: z.enum(['class-8', 'class-9', 'class-10']),
+    chapterSlug: z.string(),                  // Must match the chapter file slug, e.g., "squares-and-square-roots"
+    topicOrder: z.number().default(1),        // Order inside the chapter (1, 2, 3...)
+
+    // Author & date metadata (defaults to PurpleTheta automatically)
+    pubDate: z.coerce.date().default(() => new Date('2026-12-01')),
+    author: z.string().default('PurpleTheta'),
+    authorImage: z.string().default('/images/authors/purpletheta.png'),
+
+    // Optional banner image (cropped like blog banner) & YouTube lesson link
+    heroImage: z.string().optional(),
+    heroAlt: z.string().optional(),
+    youtubeUrl: z.string().optional(),
+
+    // Key Concepts box shown prominently on the topic page (supports LaTeX!)
+    keyConcepts: z.array(z.string()).default([]),
+
+    // Optional Related Book & Blog (leave empty if none; inherits chapter book if blank)
+    relatedBookSlug: z.string().optional(),
+    relatedBlogSlug: z.string().optional(),
+
+    draft: z.boolean().default(false),
+  }),
+});
+
+export const collections = { blog, books, videos, mathChapters, mathTopics };
