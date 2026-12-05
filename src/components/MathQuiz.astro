@@ -1,1 +1,228 @@
+---
+/* ==========================================================================
+   INTERACTIVE MATH QUIZ COMPONENT (src/components/MathQuiz.astro)
+   - Supports Topic Quizzes (8 fixed questions for that topic)
+   - Supports Chapter Master Quizzes (8 random questions across all topics)
+   - Grades answers immediately in the browser, shows score & explanations
+   ========================================================================== */
 
+export interface QuizQuestion {
+  id: string;
+  topicSlug: string;
+  topicTitle?: string;
+  question: string;       // Plain text or HTML (supports <sup>2</sup>, &radic;, etc.)
+  options: string[];      // 4 multiple-choice options
+  correctIndex: number;   // 0 = A, 1 = B, 2 = C, 3 = D
+  explanation: string;    // Shown after submitting to explain the answer
+}
+
+interface Props {
+  title: string;
+  subtitle?: string;
+  questions: QuizQuestion[];
+  mode: 'topic' | 'chapter';
+  maxQuestions?: number;
+}
+
+const {
+  title,
+  subtitle = 'Test your understanding with 8 quick questions.',
+  questions = [],
+  mode = 'topic',
+  maxQuestions = 8,
+} = Astro.props;
+
+// Unique ID so multiple quizzes on a page never clash
+const quizId = `quiz-${Math.random().toString(36).slice(2, 9)}`;
+---
+
+{questions.length > 0 && (
+  <section
+    class="glass-media-frame math-quiz-box"
+    id={quizId}
+    data-mode={mode}
+    data-max={maxQuestions}
+    aria-label={title}
+  >
+    {/* Pass the question bank safely to the browser script */}
+    <script
+      type="application/json"
+      class="quiz-data"
+      set:html={JSON.stringify(questions)}
+    />
+
+    <div class="quiz-header">
+      <div>
+        <span class="eyebrow" style="margin-bottom: 10px;">
+          {mode === 'chapter' ? 'Chapter Master Quiz · 8 Random Questions' : 'Topic Practice Quiz · 8 Questions'}
+        </span>
+        <h2 class="quiz-title">{title}</h2>
+        <p class="quiz-subtitle">{subtitle}</p>
+      </div>
+
+      {mode === 'chapter' && (
+        <button type="button" class="share-btn quiz-shuffle-btn" title="Load a new random set of 8 questions">
+          ↻ New Random 8
+        </button>
+      )}
+    </div>
+
+    {/* Questions render dynamically here */}
+    <div class="quiz-questions-list"></div>
+
+    {/* Submit / Reset Controls & Score Banner */}
+    <div class="quiz-footer">
+      <div class="quiz-actions">
+        <button type="button" class="button quiz-submit-btn">Check Answers</button>
+        <button type="button" class="share-btn quiz-reset-btn" style="display: none;">
+          Try Again
+        </button>
+      </div>
+      <div class="quiz-score-banner" aria-live="polite"></div>
+    </div>
+  </section>
+)}
+
+<script>
+  // Initialize every quiz widget on the page
+  document.querySelectorAll<HTMLElement>('.math-quiz-box').forEach((box) => {
+    const dataEl = box.querySelector('.quiz-data');
+    const listEl = box.querySelector('.quiz-questions-list');
+    const submitBtn = box.querySelector<HTMLButtonElement>('.quiz-submit-btn');
+    const resetBtn = box.querySelector<HTMLButtonElement>('.quiz-reset-btn');
+    const shuffleBtn = box.querySelector<HTMLButtonElement>('.quiz-shuffle-btn');
+    const scoreBanner = box.querySelector<HTMLElement>('.quiz-score-banner');
+
+    if (!dataEl || !listEl || !submitBtn || !resetBtn || !scoreBanner) return;
+
+    const allQuestions = JSON.parse(dataEl.textContent || '[]');
+    const mode = box.dataset.mode || 'topic';
+    const maxQuestions = Number(box.dataset.max || 8);
+    const boxId = box.id;
+
+    let activeQuestions: any[] = [];
+    let submitted = false;
+
+    // Pick 8 questions (shuffled if chapter mode, ordered if topic mode)
+    function selectQuestions() {
+      if (mode === 'chapter') {
+        const copy = [...allQuestions];
+        for (let i = copy.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [copy[i], copy[j]] = [copy[j], copy[i]];
+        }
+        return copy.slice(0, maxQuestions);
+      }
+      return allQuestions.slice(0, maxQuestions);
+    }
+
+    // Render the active 8 questions into the card
+    function renderQuiz() {
+      submitted = false;
+      activeQuestions = selectQuestions();
+      scoreBanner!.innerHTML = '';
+      scoreBanner!.className = 'quiz-score-banner';
+      submitBtn!.style.display = 'inline-flex';
+      resetBtn!.style.display = 'none';
+
+      listEl!.innerHTML = activeQuestions
+        .map((q, qIndex) => {
+          const letters = ['A', 'B', 'C', 'D'];
+          const optionsHtml = q.options
+            .map(
+              (opt: string, optIndex: number) => `
+              <label class="quiz-option" data-opt-index="${optIndex}">
+                <input type="radio" name="${boxId}-q-${qIndex}" value="${optIndex}" />
+                <span class="quiz-opt-letter">${letters[optIndex] || optIndex + 1}</span>
+                <span class="quiz-opt-text">${opt}</span>
+              </label>
+            `
+            )
+            .join('');
+
+          const topicTag =
+            mode === 'chapter' && q.topicTitle
+              ? `<span class="quiz-topic-badge">${q.topicTitle}</span>`
+              : '';
+
+          return `
+            <div class="quiz-question-card" data-q-index="${qIndex}">
+              <div class="quiz-q-top">
+                <span class="quiz-q-num">Question ${qIndex + 1} of ${activeQuestions.length}</span>
+                ${topicTag}
+              </div>
+              <p class="quiz-q-text">${q.question}</p>
+              <div class="quiz-options-grid">${optionsHtml}</div>
+              <div class="quiz-feedback" style="display: none;"></div>
+            </div>
+          `;
+        })
+        .join('');
+    }
+
+    // Grade all answers when the student clicks "Check Answers"
+    submitBtn.addEventListener('click', () => {
+      if (submitted) return;
+      submitted = true;
+
+      let correctCount = 0;
+      const cards = listEl.querySelectorAll<HTMLElement>('.quiz-question-card');
+
+      cards.forEach((card, qIndex) => {
+        const q = activeQuestions[qIndex];
+        const selectedInput = card.querySelector<HTMLInputElement>('input[type="radio"]:checked');
+        const chosenIndex = selectedInput ? Number(selectedInput.value) : -1;
+        const isCorrect = chosenIndex === q.correctIndex;
+
+        if (isCorrect) correctCount++;
+
+        // Highlight right and wrong options & lock inputs
+        card.querySelectorAll<HTMLElement>('.quiz-option').forEach((optLabel) => {
+          const idx = Number(optLabel.dataset.optIndex);
+          const input = optLabel.querySelector('input');
+          if (input) input.disabled = true;
+
+          if (idx === q.correctIndex) {
+            optLabel.classList.add('is-correct');
+          } else if (idx === chosenIndex && !isCorrect) {
+            optLabel.classList.add('is-wrong');
+          }
+        });
+
+        // Show explanation underneath the question
+        const feedbackEl = card.querySelector<HTMLElement>('.quiz-feedback');
+        if (feedbackEl) {
+          feedbackEl.style.display = 'block';
+          feedbackEl.className = `quiz-feedback ${isCorrect ? 'feedback-correct' : 'feedback-wrong'}`;
+          const statusText =
+            chosenIndex === -1
+              ? 'Not answered'
+              : isCorrect
+              ? '✓ Correct!'
+              : '✕ Incorrect';
+          feedbackEl.innerHTML = `<strong>${statusText}</strong> ${q.explanation || ''}`;
+        }
+      });
+
+      const total = activeQuestions.length;
+      const percent = Math.round((correctCount / total) * 100);
+      scoreBanner.className = 'quiz-score-banner is-visible';
+      scoreBanner.innerHTML = `Your Score: <strong>${correctCount} / ${total}</strong> (${percent}%)`;
+
+      submitBtn.style.display = 'none';
+      resetBtn.style.display = 'inline-flex';
+    });
+
+    resetBtn.addEventListener('click', () => {
+      renderQuiz();
+      box.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    });
+
+    shuffleBtn?.addEventListener('click', () => {
+      renderQuiz();
+    });
+
+    // Initial render
+    renderQuiz();
+  });
+</script>
