@@ -1494,3 +1494,405 @@ a:hover {
     margin: 0 0 24px 0;
   }
 }
+
+/* ==========================================================================
+15. MATH CHAPTERS, TOPICS, KEY CONCEPTS BOX & INTERACTIVE QUIZ
+   ========================================================================== */
+
+/* Key Concepts Summary Box on Topic Pages */
+.key-concepts-box {
+  margin: 0 0 32px;
+  padding: 20px 24px;
+  background: linear-gradient(135deg, var(--purple-soft) 0%, #ffffff 100%);
+  border: 1px solid var(--purple-border);
+  border-left: 4px solid var(--purple);
+  border-radius: 14px;
+  box-shadow: var(--shadow-sm);
+}
+
+.key-concepts-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+  font-family: 'Manrope', sans-serif;
+  font-size: 15px;
+  color: var(--ink);
+}
+
+.key-concepts-box ul {
+  margin: 0;
+  padding-left: 20px;
+}
+
+.key-concepts-box li {
+  margin: 6px 0;
+  color: var(--ink);
+  line-height: 1.65;
+}
+
+/* Chapter Topic Directory Cards */
+.math-topics-directory {
+  margin: 40px 0 36px;
+}
+
+.topic-list-cards {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.topic-row-card {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 20px 22px;
+  background: rgba(255, 255, 255, 0.88);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  box-shadow: var(--shadow-sm);
+  transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.topic-row-card:hover {
+  border-color: #c4b1e8;
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+
+.topic-step-num {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  background: var(--purple-soft);
+  border: 1px solid var(--purple-border);
+  color: var(--purple);
+  font-family: 'Manrope', sans-serif;
+  font-weight: 800;
+  font-size: 14px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.topic-row-body {
+  flex: 1;
+}
+
+.topic-row-body h3 {
+  font-family: 'Manrope', sans-serif;
+  font-size: 18px;
+  margin: 0 0 4px;
+  color: var(--ink);
+}
+
+.topic-row-body p {
+  margin: 0;
+  font-size: 14px;
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+.topic-row-meta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 4px;
+  flex-shrink: 0;
+  font-size: 12.5px;
+  color: var(--muted);
+}
+
+/* Related Book & Blog Cards */
+.math-related-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 18px;
+  margin: 36px 0;
+}
+
+.math-related-card {
+  margin: 0;
+  padding: 20px 22px;
+  display: flex;
+  flex-direction: column;
+}
+
+.math-related-card .mini-label {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  color: var(--purple);
+  margin-bottom: 6px;
+}
+
+.math-related-card h3 {
+  font-family: 'Manrope', sans-serif;
+  font-size: 18px;
+  margin: 0 0 8px;
+}
+
+.math-related-card p {
+  font-size: 14px;
+  color: var(--muted);
+  margin: 0 0 14px;
+  flex-grow: 1;
+}
+
+/* Interactive Math Quiz Box */
+.math-quiz-box {
+  margin-top: 40px;
+  padding: 26px;
+}
+
+.quiz-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--purple-border);
+  margin-bottom: 22px;
+}
+
+.quiz-title {
+  font-family: 'Manrope', sans-serif;
+  font-size: 24px;
+  letter-spacing: -0.6px;
+  margin: 0 0 4px;
+}
+
+.quiz-subtitle {
+  margin: 0;
+  font-size: 14.5px;
+  color: var(--muted);
+}
+
+.quiz-questions-list {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.quiz-question-card {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 18px 20px;
+}
+
+.quiz-q-top {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.quiz-q-num {
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  color: var(--purple);
+}
+
+.quiz-topic-badge {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--muted);
+  background: var(--soft);
+  border: 1px solid var(--line);
+  padding: 2px 9px;
+  border-radius: 99px;
+}
+
+.quiz-q-text {
+  font-weight: 600;
+  font-size: 15.5px;
+  color: var(--ink);
+  margin: 0 0 14px;
+}
+
+.quiz-options-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+}
+
+.quiz-option {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--soft);
+  cursor: pointer;
+  font-size: 14.5px;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.quiz-option:hover {
+  border-color: var(--purple);
+  background: var(--purple-soft);
+}
+
+.quiz-option input {
+  accent-color: var(--purple);
+  cursor: pointer;
+}
+
+.quiz-opt-letter {
+  width: 24px;
+  height: 24px;
+  border-radius: 6px;
+  background: #fff;
+  border: 1px solid var(--purple-border);
+  color: var(--purple);
+  font-family: 'Manrope', sans-serif;
+  font-weight: 700;
+  font-size: 12px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.quiz-option.is-correct {
+  border-color: #16a34a;
+  background: #f0fdf4;
+  color: #14532d;
+  font-weight: 600;
+}
+
+.quiz-option.is-wrong {
+  border-color: #dc2626;
+  background: #fef2f2;
+  color: #7f1d1d;
+}
+
+.quiz-feedback {
+  margin-top: 12px;
+  padding: 10px 14px;
+  border-radius: 8px;
+  font-size: 13.5px;
+  line-height: 1.55;
+}
+
+.quiz-feedback.feedback-correct {
+  background: #f0fdf4;
+  color: #166534;
+  border: 1px solid #bbf7d0;
+}
+
+.quiz-feedback.feedback-wrong {
+  background: #fef2f2;
+  color: #991b1b;
+  border: 1px solid #fecaca;
+}
+
+.quiz-footer {
+  margin-top: 22px;
+  padding-top: 18px;
+  border-top: 1px solid var(--purple-border);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.quiz-actions {
+  display: flex;
+  gap: 10px;
+}
+
+.quiz-actions .button {
+  border: 0;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.quiz-score-banner {
+  font-size: 15px;
+  color: var(--ink);
+}
+
+.quiz-score-banner.is-visible {
+  padding: 8px 16px;
+  border-radius: 8px;
+  background: var(--purple-soft);
+  border: 1px solid var(--purple-border);
+  color: var(--purple-dark);
+}
+
+/* Previous / Next Topic Navigation Bar */
+.prev-next-bar {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+  margin-top: 36px;
+  padding-top: 24px;
+  border-top: 1px solid var(--line);
+}
+
+.prev-next-card {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 16px 20px;
+  border: 1px solid var(--purple-border);
+  border-radius: 12px;
+  background: rgba(250, 249, 252, 0.9);
+}
+
+.prev-next-card:hover {
+  border-color: var(--purple);
+  background: var(--purple-soft);
+}
+
+.prev-next-card.is-next {
+  text-align: right;
+}
+
+.prev-next-dir {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--purple);
+}
+
+.prev-next-card strong {
+  font-family: 'Manrope', sans-serif;
+  font-size: 15.5px;
+  color: var(--ink);
+}
+
+/* Ensure KaTeX display formulas scroll cleanly on narrow mobile screens */
+.katex-display {
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 6px 0;
+}
+
+@media (max-width: 680px) {
+  .topic-row-card {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .topic-row-meta {
+    flex-direction: row;
+    width: 100%;
+    justify-content: space-between;
+  }
+  .quiz-options-grid,
+  .prev-next-bar {
+    grid-template-columns: 1fr;
+  }
+  .prev-next-card.is-next {
+    text-align: left;
+  }
+}
