@@ -1,1 +1,125 @@
+---
+/* ==========================================================================
+   CLASS BUCKET PAGE (src/pages/math/[classSlug]/index.astro)
+   Generates: /math/class-8/, /math/class-9/, and /math/class-10/
+   Automatically lists all published chapters from src/content/math-chapters/
+   ========================================================================== */
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import { getCollection } from 'astro:content';
 
+export async function getStaticPaths() {
+  const classes = [
+    {
+      classSlug: 'class-8',
+      label: 'Class 8',
+      eyebrow: 'Mathematics · Class 8',
+      description:
+        'Explore the foundations and key ideas of Class 8 mathematics through clear explanations, formulas, video lessons, and quizzes.',
+    },
+    {
+      classSlug: 'class-9',
+      label: 'Class 9',
+      eyebrow: 'Mathematics · Class 9',
+      description:
+        'Build deeper algebraic and geometric intuition with step-by-step Class 9 lessons and interactive practice.',
+    },
+    {
+      classSlug: 'class-10',
+      label: 'Class 10',
+      eyebrow: 'Mathematics · Class 10',
+      description:
+        'Master Class 10 concepts with structured topic lessons, textbook formulas, video explanations, and chapter quizzes.',
+    },
+  ];
+
+  const allChapters = await getCollection('mathChapters', ({ data }) => !data.draft);
+  const allTopics = await getCollection('mathTopics', ({ data }) => !data.draft);
+
+  return classes.map((cls) => {
+    const chapters = allChapters
+      .filter((ch) => ch.data.classSlug === cls.classSlug)
+      .sort((a, b) => a.data.chapterNumber - b.data.chapterNumber);
+
+    return {
+      params: { classSlug: cls.classSlug },
+      props: { classInfo: cls, chapters, allTopics },
+    };
+  });
+}
+
+const { classInfo, chapters, allTopics } = Astro.props;
+
+// Helper to get clean slug from Astro 5 glob ID (e.g., "class-8/squares-and-square-roots" -> "squares-and-square-roots")
+function getShortSlug(id: string) {
+  return id.split('/').pop() || id;
+}
+---
+
+<BaseLayout title={`${classInfo.label} Mathematics`} description={classInfo.description}>
+  {/* Hero Header */}
+  <section class="page-hero">
+    <div class="wrap page-heading">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <a href="/math/">Mathematics</a> / <span>{classInfo.label}</span>
+      </nav>
+      <p class="eyebrow">{classInfo.eyebrow}</p>
+      <h1>Learn. Understand.<br />Practice.</h1>
+      <p>{classInfo.description}</p>
+    </div>
+  </section>
+
+  {/* Chapter Cards Grid */}
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <h2>Chapters</h2>
+          <p>Choose a chapter to explore its topics, video summary, and master quiz.</p>
+        </div>
+      </div>
+
+      {chapters.length > 0 ? (
+        <div class="class-grid">
+          {chapters.map((chapter) => {
+            const chapterSlug = getShortSlug(chapter.id);
+            const topicCount = allTopics.filter(
+              (t) => t.data.classSlug === classInfo.classSlug && t.data.chapterSlug === chapterSlug
+            ).length;
+
+            return (
+              <article class="class-card">
+                <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px;">
+                  <span class="class-number">
+                    CHAPTER {String(chapter.data.chapterNumber).padStart(2, '0')}
+                  </span>
+                  {topicCount > 0 && (
+                    <span class="read-time-text">
+                      {topicCount} {topicCount === 1 ? 'Topic' : 'Topics'}
+                    </span>
+                  )}
+                </div>
+
+                <h3>
+                  <a href={`/math/${classInfo.classSlug}/${chapterSlug}/`}>{chapter.data.title}</a>
+                </h3>
+                <p>{chapter.data.description}</p>
+
+                <a class="card-link" href={`/math/${classInfo.classSlug}/${chapterSlug}/`}>
+                  Explore chapter →
+                </a>
+              </article>
+            );
+          })}
+        </div>
+      ) : (
+        <div class="empty-note">
+          New {classInfo.label} chapters are currently being prepared. Check back soon or explore{' '}
+          <a href="/math/class-8/" style="color: var(--purple); font-weight: 600;">
+            Class 8 Mathematics
+          </a>
+          .
+        </div>
+      )}
+    </div>
+  </section>
+</BaseLayout>
