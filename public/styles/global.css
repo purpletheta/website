@@ -1249,11 +1249,11 @@ a:hover {
 }
 
 .author-avatar {
-  width: 44px;
-  height: 44px;
+  width: 88px;       /* Changed from 44px to 88px (double size) */
+  height: 88px;      /* Changed from 44px to 88px (double size) */
   border-radius: 50%;
   overflow: hidden;
-  border: 1.5px solid var(--purple);
+  border: 2px solid var(--purple); /* Slightly thicker border to match the larger circle */
   background: var(--purple-soft);
   flex-shrink: 0;
 }
@@ -1262,6 +1262,7 @@ a:hover {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: top center; /* Keeps the top of your head/face centered nicely */
   display: block;
 }
 
@@ -1270,7 +1271,7 @@ a:hover {
   height: 100%;
   place-items: center;
   font-family: Georgia, serif;
-  font-size: 22px;
+  font-size: 42px;   /* Changed from 22px to 42px to match */
   color: var(--purple);
 }
 
