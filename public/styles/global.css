@@ -1236,11 +1236,11 @@ a:hover {
 }
 
 .post-meta-bar {
-  width: 100%;               /* Ensures the bar spans the full width of the article column */
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
+  width: 100%;
   gap: 18px;
   padding-top: 20px;
   border-top: 1px solid var(--purple-border);
@@ -1250,6 +1250,7 @@ a:hover {
   display: flex;
   align-items: center;
   gap: 12px;
+  flex: 1 1 auto;
 }
 
 .author-avatar {
@@ -1308,8 +1309,9 @@ a:hover {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
+  justify-content: flex-end;
   gap: 8px;
-  margin-left: auto;         /* Pushes the entire Share group flush to the right edge */
+  margin-left: auto;
 }
 
 .share-label {
