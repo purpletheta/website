@@ -1233,6 +1233,7 @@ a:hover {
 }
 
 .post-meta-bar {
+  width: 100%;               /* Ensures the bar spans the full width of the article column */
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -1305,6 +1306,7 @@ a:hover {
   flex-wrap: wrap;
   align-items: center;
   gap: 8px;
+  margin-left: auto;         /* Pushes the entire Share group flush to the right edge */
 }
 
 .share-label {
