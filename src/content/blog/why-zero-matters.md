@@ -3,6 +3,9 @@ title: "Why Zero Matters in Mathematics"
 description: "Discover why zero is more than an empty placeholder—and how it transformed the way we write numbers and do mathematics."
 category: "Mathematics"
 pubDate: 2026-11-19
+author: "PurpleTheta"
+authorRole: "Educator"
+authorImage: "/images/authors/pradeep.jpg"
 ---
 
 Zero may look like nothing, but it is one of the most important ideas in mathematics. It tells us that a place in a number has no value, and it also gives us a number in its own right.

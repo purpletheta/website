@@ -4,6 +4,7 @@ description: "Explore how artificial intelligence is reshaping the global labor 
 category: "Technology & AI"
 pubDate: 2026-12-05
 author: "Pradeep Kumar"
+authorRole: "Educator"
 authorImage: "/images/authors/pradeep.jpg"
 # Optional: Uncomment the lines below once you upload an image or short video!
 heroImage: "/images/blog/technology-and-ai/will-ai-take-or-create-jobs.jpg"

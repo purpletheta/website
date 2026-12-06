@@ -4,6 +4,8 @@ description: "It looks slightly smaller than 1, yet in mathematics 0.999... (rep
 category: "Everyday Math & Puzzles"
 pubDate: 2026-12-03
 author: "PurpleTheta"
+authorRole: "Educator"
+authorImage: "/images/authors/pradeep.jpg"
 # Optional: Uncomment the lines below once you upload an image or short video!
 heroImage: "/images/blog/everyday-math-and-puzzles/Why-0.999-equals-1-cover.jpg"
 heroAlt: "Illustration comparing 0.999 repeating forever and the number 1"

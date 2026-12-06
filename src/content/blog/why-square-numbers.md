@@ -3,6 +3,9 @@ title: "Why Are Square Numbers Called Squares?"
 description: "A visual introduction to square numbers, connecting multiplication, area and geometric shapes."
 category: "Mathematics"
 pubDate: 2026-11-18
+author: "PurpleTheta"
+authorRole: "Educator"
+authorImage: "/images/authors/pradeep.jpg"
 ---
 Square numbers have a name that comes directly from geometry. When equal rows and columns of objects are arranged to form a square, the total number of objects is a square number.
 

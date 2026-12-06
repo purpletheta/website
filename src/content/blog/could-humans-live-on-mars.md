@@ -4,6 +4,8 @@ description: "Mars is Earth's closest planetary neighbor for future explorationâ
 category: "Science, Space & Earth"
 pubDate: 2026-12-03
 author: "PurpleTheta"
+authorRole: "Educator"
+authorImage: "/images/authors/pradeep.jpg"
 # Optional: Uncomment the lines below once you upload an image or short video!
 heroImage: "/images/blog/science-space-and-earth/could-humans-live-on-mars-cover.jpg"
 heroAlt: "Concept view of a protected habitat dome on the red surface of Mars"
