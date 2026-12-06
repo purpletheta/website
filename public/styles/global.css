@@ -1251,7 +1251,7 @@ a:hover {
 .author-avatar {
   width: 88px;       /* Changed from 44px to 88px (double size) */
   height: 88px;      /* Changed from 44px to 88px (double size) */
-  border-radius: 50%;
+  border-radius: 16px;  /* Changed from 50% (circle) to 16px (rounded square) */
   overflow: hidden;
   border: 2px solid var(--purple); /* Slightly thicker border to match the larger circle */
   background: var(--purple-soft);
