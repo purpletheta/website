@@ -113,6 +113,9 @@ const ADSENSE_SLOT = '';   // e.g., '9876543210'
 
           <div class="author-details">
             <strong class="author-name">{post.data.author}</strong>
+            {post.data.authorRole && (
+              <span class="author-role">{post.data.authorRole}</span>
+            )}
             <span class="post-date-line">
               {post.data.pubDate.toLocaleDateString('en-US', {
                 month: 'long',
@@ -123,7 +126,6 @@ const ADSENSE_SLOT = '';   // e.g., '9876543210'
               {readingTime}
             </span>
           </div>
-        </div>
 
         <!-- Share Buttons -->
         <div class="share-group" aria-label="Share this article">

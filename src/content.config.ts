@@ -23,7 +23,9 @@ const blog = defineCollection({
       .default('Everyday Math & Puzzles'),
     pubDate: z.coerce.date(),
     updatedDate: z.coerce.date().optional(),
+    // Author details (defaults automatically so existing posts don't break)
     author: z.string().default('PurpleTheta'),
+    authorRole: z.string().optional(), // e.g., "Educator" or "Author"
     authorImage: z.string().default('/images/authors/purpletheta.png'),
     heroImage: z.string().optional(),
     heroAlt: z.string().optional(),
