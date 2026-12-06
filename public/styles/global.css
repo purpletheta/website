@@ -1249,8 +1249,8 @@ a:hover {
 }
 
 .author-avatar {
-  width: 65px;       /* Changed from 44px to 65px (double size) */
-  height: 65px;      /* Changed from 44px to 65px (double size) */
+  width: 75px;       /* Changed from 44px to 65px (double size) */
+  height: 75px;      /* Changed from 44px to 65px (double size) */
   border-radius: 15px;  /* Changed from 50% (circle) to 15px (rounded square) */
   overflow: hidden;
   border: 2px solid var(--purple); /* Slightly thicker border to match the larger circle */
