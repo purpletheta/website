@@ -5,8 +5,8 @@ category: "Technology & AI"
 pubDate: 2026-12-05
 author: "PurpleTheta"
 # Optional: Uncomment the lines below once you upload an image or short video!
-# heroImage: "/images/blog/everyday-math-and-puzzles/Why-0.999-equals-1-cover.jpg"
-# heroAlt: "Illustration comparing 0.999 repeating forever and the number 1"
+heroImage: "/images/blog/technology-and-ai/will-ai-take-or-create-jobs.jpg"
+heroAlt: "Will AI Take Away Jobs or Create New Ones"
 # youtubeUrl: "https://youtu.be/zwvhzBd_zoM?si=J6Orpv17cFWVV_1t"
 tags: ["Artificial Intelligence", "Future of Work", "Tech Trends"]
 ---
