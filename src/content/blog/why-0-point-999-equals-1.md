@@ -3,7 +3,7 @@ title: "Why 0.999... Actually Equals 1!"
 description: "It looks slightly smaller than 1, yet in mathematics 0.999... (repeating forever) is the exact same number as 1. Here are three simple proofs anyone can follow."
 category: "Everyday Math & Puzzles"
 pubDate: 2026-12-03
-author: "PurpleTheta"
+author: "Pradeep Kumar"
 authorRole: "Educator"
 authorImage: "/images/authors/pradeep.jpg"
 # Optional: Uncomment the lines below once you upload an image or short video!

@@ -3,7 +3,7 @@ title: "Why Are Square Numbers Called Squares?"
 description: "A visual introduction to square numbers, connecting multiplication, area and geometric shapes."
 category: "Mathematics"
 pubDate: 2026-11-18
-author: "PurpleTheta"
+author: "Pradeep Kumar"
 authorRole: "Educator"
 authorImage: "/images/authors/pradeep.jpg"
 ---
