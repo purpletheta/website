@@ -1,11 +1,11 @@
 ---
 title: "Will AI Take Away Jobs or Create New Ones?"
 description: "Explore how artificial intelligence is reshaping the global labor market—which roles are being automated, where new careers are emerging, and how to bridge the skills gap."
-category: "Technology & AI"
-pubDate: 2026-12-05
-author: "Pradeep Kumar"
-authorRole: "Educator"
-authorImage: "/images/authors/pradeep.jpg"
+category: "Science, Space & Earth"
+pubDate: 2026-12-07
+author: "Medini Pathe"
+authorRole: "Author"
+authorImage: "/images/authors/medini.jpg"
 # Optional: Uncomment the lines below once you upload an image or short video!
 heroImage: "/images/blog/technology-and-ai/will-ai-take-or-create-jobs.jpg"
 heroAlt: "Will AI Take Away Jobs or Create New Ones"
