@@ -8,7 +8,7 @@ authorRole: "Author"
 authorImage: "/images/authors/medini.jpg"
 # Optional: Uncomment the lines below once you upload an image or short video!
 heroImage: "/images/blog/science-space-and-earth/tyrannosaurus-rex.jpg"
-heroAlt: "Illustration of a fierce Tyrannosaurus rex walking through a prehistoric Cretaceous forest."
+heroAlt: "Illustration of a fierce Tyrannosaurus rex walking through a forest."
 # youtubeUrl: "https://youtu.be/zwvhzBd_zoM?si=J6Orpv17cFWVV_1t"
 tags: ["Dinosaurs", "Prehistoric Animals", "Dinosaur Facts"]
 ---
