@@ -3,7 +3,7 @@ title: "Could Humans Really Live on Mars?"
 description: "Mars is Earth's closest planetary neighbor for future exploration—but thin air, freezing temperatures, and radiation mean living there would look very different from life on Earth."
 category: "Science, Space & Earth"
 pubDate: 2026-12-03
-author: "PurpleTheta"
+author: "Pradeep Kumar"
 authorRole: "Educator"
 authorImage: "/images/authors/pradeep.jpg"
 # Optional: Uncomment the lines below once you upload an image or short video!
