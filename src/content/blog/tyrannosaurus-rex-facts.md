@@ -1,19 +1,19 @@
 ---
-title: "Will AI Take Away Jobs or Create New Ones?"
-description: "Explore how artificial intelligence is reshaping the global labor market—which roles are being automated, where new careers are emerging, and how to bridge the skills gap."
+title: "Tyrannosaurus Rex: How the King of the Tyrant Lizards Ruled the Late Cretaceous"
+description: "Explore the anatomy, hunting adaptations, and prehistoric world of Tyrannosaurus rex, one of the largest land predators ever to walk the Earth."
 category: "Science, Space & Earth"
 pubDate: 2026-12-07
 author: "Medini Pathe"
 authorRole: "Author"
 authorImage: "/images/authors/medini.jpg"
 # Optional: Uncomment the lines below once you upload an image or short video!
-heroImage: "/images/blog/technology-and-ai/will-ai-take-or-create-jobs.jpg"
-heroAlt: "Will AI Take Away Jobs or Create New Ones"
+heroImage: "/images/blog/science-space-and-earth/tyrannosaurus-rex.jpg"
+heroAlt: "Illustration of a fierce Tyrannosaurus rex walking through a prehistoric Cretaceous forest."
 # youtubeUrl: "https://youtu.be/zwvhzBd_zoM?si=J6Orpv17cFWVV_1t"
 tags: ["Artificial Intelligence", "Future of Work", "Tech Trends"]
 ---
 
-## Will AI Take Away Jobs or Create New Ones?
+## Tyrannosaurus Rex: How the King of the Tyrant Lizards Ruled the Late Cretaceous
 
 Every major technological shift—from the printing press to the personal computer—has triggered the same urgent question: *Will machines replace human workers?* With artificial intelligence advancing faster than any previous digital tool, the answer is not a simple yes or no. AI will simultaneously eliminate certain roles, transform millions of others, and create entirely new categories of work.
 
