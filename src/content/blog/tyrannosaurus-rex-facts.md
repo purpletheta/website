@@ -1,5 +1,5 @@
 ---
-title: "Tyrannosaurus Rex: How the King of the Tyrant Lizards Ruled the Late Cretaceous"
+title: "Tyrannosaurus Rex: Secrets of the Prehistoric Apex Predator"
 description: "Explore the anatomy, hunting adaptations, and prehistoric world of Tyrannosaurus rex, one of the largest land predators ever to walk the Earth."
 category: "Science, Space & Earth"
 pubDate: 2026-12-07
