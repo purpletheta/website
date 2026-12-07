@@ -36,4 +36,4 @@ As Tyrannosaurus ancestors grew larger over millions of years, their skulls beca
 
 T. rex did not rely on brute strength alone. Forward-facing eyes gave it overlapping depth perception, letting it judge exact distances before launching an ambush from tree cover. At the same time, oversized olfactory bulbs in its brain processed scents carried on the wind, enabling the dinosaur to locate distant herds or detect carcasses miles away.
 
-> **Want to Learn More** In my book DINOSAURS: Discover 25 Extraordinary Giants, written for curious young readers aged 7–12, I have brought together 25 remarkable prehistoric creatures, highlighting what made each dinosaur special, how its body helped it survive, and what it ate in short, accessible chapters. Click here to learn more.
+> **Want to Learn More:** In my book DINOSAURS: Discover 25 Extraordinary Giants, written for curious young readers aged 7–12, I have brought together 25 remarkable prehistoric creatures, highlighting what made each dinosaur special, how its body helped it survive, and what it ate in short, accessible chapters. Click here to learn more.
