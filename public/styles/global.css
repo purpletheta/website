@@ -1258,7 +1258,7 @@ a:hover {
   height: 75px;      /* Changed from 44px to 65px (double size) */
   border-radius: 10px;  /* Changed from 50% (circle) to 10px (rounded square) */
   overflow: hidden;
-  border: 2px solid var(--purple); /* Slightly thicker border to match the larger circle */
+  border: 1px solid var(--purple); /* Slightly thicker border to match the larger circle */
   background: var(--purple-soft);
   flex-shrink: 0;
 }
@@ -1512,7 +1512,102 @@ a:hover {
 }
 
 /* ==========================================================================
-15. MATH CHAPTERS, TOPICS, KEY CONCEPTS BOX & INTERACTIVE QUIZ
+15. BLOG BODY TYPOGRAPHY & OPTIONAL IN-ARTICLE IMAGES
+   ========================================================================== */
+
+/* 1. Slightly larger, child-friendly reading size ONLY for blog post content */
+.blog-prose {
+  font-size: 18px;        /* Increased by ~1–2px for comfortable reading */
+  line-height: 1.78;
+}
+
+.blog-prose p,
+.blog-prose li {
+  font-size: 18px;
+}
+
+/* 2. Optional 150x150px Left & Right Floated Images inside Blog Body */
+.blog-img-left,
+.blog-img-right {
+  width: 150px;
+  height: 150px;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid var(--purple-border);
+  background: var(--glass-bg, rgba(255, 255, 255, 0.75));
+  box-shadow: 0 6px 18px rgba(88, 28, 135, 0.08);
+}
+
+.blog-img-left {
+  float: left;
+  margin: 6px 20px 14px 0;
+}
+
+.blog-img-right {
+  float: right;
+  margin: 6px 0 14px 20px;
+}
+
+.blog-img-left img,
+.blog-img-right img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* 3. Optional Large Feature / Detail Picture (16:9 or 1:1) */
+.blog-feature-figure {
+  clear: both;
+  margin: 28px auto;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid var(--purple-border);
+  background: var(--glass-bg, rgba(255, 255, 255, 0.75));
+  box-shadow: 0 8px 24px rgba(88, 28, 135, 0.08);
+}
+
+.blog-feature-figure img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* Optional 1:1 square modifier for detailed animal fact graphics */
+.blog-feature-figure.is-square {
+  max-width: 540px;
+}
+
+.blog-feature-figure.is-square img {
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+}
+
+/* Optional 16:9 wide modifier */
+.blog-feature-figure.is-wide img {
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+
+.blog-feature-figure figcaption {
+  padding: 10px 16px;
+  font-size: 14px;
+  color: var(--text-muted);
+  text-align: center;
+  border-top: 1px solid var(--purple-border);
+}
+
+/* Keep small 150x150 thumbnails tidy on narrow phone screens */
+@media (max-width: 480px) {
+  .blog-img-left,
+  .blog-img-right {
+    width: 120px;
+    height: 120px;
+  }
+}
+
+/* ==========================================================================
+16. MATH CHAPTERS, TOPICS, KEY CONCEPTS BOX & INTERACTIVE QUIZ
    ========================================================================== */
 
 /* Key Concepts Summary Box on Topic Pages */
