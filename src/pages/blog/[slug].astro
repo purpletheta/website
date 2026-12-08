@@ -2,23 +2,31 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { getCollection, render } from 'astro:content';
 
+// Helper: removes folder names so links stay /blog/post-name/
+function getPostSlug(id: string): string {
+  const cleanId = id.replace(/\.md$/i, '');
+  const parts = cleanId.split('/');
+  return parts[parts.length - 1] || cleanId;
+}
+
 // 1. Generate static routes for every published blog post
 export async function getStaticPaths() {
   const posts = await getCollection('blog', ({ data }) => !data.draft);
   return posts.map((post) => ({
-    params: { slug: post.id },
+    params: { slug: getPostSlug(post.id) },
     props: { post, allPosts: posts },
   }));
 }
 
 const { post, allPosts } = Astro.props;
+const postSlug = getPostSlug(post.id);
 const { Content } = await render(post);
 
 // 2. Calculate estimated reading time
 const wordCount = post.body ? post.body.trim().split(/\s+/).length : 400;
 const readingTime = `${Math.max(1, Math.round(wordCount / 200))} min read`;
 
-// 3. Parse optional YouTube URL (supports regular watch links, youtu.be, and YouTube Shorts)
+// 3. Parse optional YouTube URL
 function getYouTubeEmbedUrl(rawUrl?: string): { embedUrl: string; isShort: boolean } {
   if (!rawUrl) return { embedUrl: '', isShort: false };
   try {
@@ -48,7 +56,7 @@ function getYouTubeEmbedUrl(rawUrl?: string): { embedUrl: string; isShort: boole
 
 const videoInfo = getYouTubeEmbedUrl(post.data.youtubeUrl);
 
-// 4. Find up to 3 related articles (prioritizing same topic, then newest posts)
+// 4. Find up to 3 related articles
 const sameTopic = allPosts.filter(
   (p) => p.id !== post.id && p.data.category === post.data.category
 );
@@ -59,8 +67,8 @@ const relatedPosts = [...sameTopic, ...otherTopic]
   .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
   .slice(0, 3);
 
-// 5. Build share URLs for WhatsApp, X, and LinkedIn
-const pageUrl = new URL(`/blog/${post.id}/`, Astro.site).toString();
+// 5. Build share URLs using the clean postSlug
+const pageUrl = new URL(`/blog/${postSlug}/`, Astro.site).toString();
 const encodedUrl = encodeURIComponent(pageUrl);
 const encodedTitle = encodeURIComponent(post.data.title);
 
@@ -69,11 +77,10 @@ const xShareUrl = `https://twitter.com/intent/tweet?text=${encodedTitle}&url=${e
 const linkedinShareUrl = `https://www.linkedin.com/sharing/share-offsite/?url=${encodedUrl}`;
 
 // ==========================================================================
-// GOOGLE ADSENSE CONFIGURATION (Fill these in once your AdSense is approved)
-// Leave ADSENSE_CLIENT empty ('') until approved so no empty box appears.
+// GOOGLE ADSENSE CONFIGURATION
 // ==========================================================================
-const ADSENSE_CLIENT = ''; // e.g., 'ca-pub-1234567890123456'
-const ADSENSE_SLOT = '';   // e.g., '9876543210'
+const ADSENSE_CLIENT = '';
+const ADSENSE_SLOT = '';
 ---
 
 <BaseLayout
@@ -81,27 +88,19 @@ const ADSENSE_SLOT = '';   // e.g., '9876543210'
   description={post.data.description}
   ogImage={post.data.heroImage || ''}
 >
-  <!-- ======================================================================
-       ARTICLE HEADER (Breadcrumb, Topic Pill, Title, Author & Share Buttons)
-       ====================================================================== -->
   <section class="page-hero blog-post-hero">
     <div class="wrap content-wrap">
-      <!-- Breadcrumb Navigation -->
       <nav class="breadcrumbs" aria-label="Breadcrumb">
         <a href="/blog/">Blogs</a> / <span>{post.data.category}</span>
       </nav>
 
-      <!-- Topic Classification Badge -->
       <p class="eyebrow">{post.data.category}</p>
 
-      <!-- Article Title & Lead Summary -->
       <h1 class="post-title">{post.data.title}</h1>
       <p class="post-lead">{post.data.description}</p>
 
-      <!-- Author Card + Date + Share Bar -->
       <div class="post-meta-bar">
         <div class="author-chip">
-          {/* Author Avatar with automatic θ fallback if image file is missing */}
           <div class="author-avatar">
             <img
               src={post.data.authorImage}
@@ -126,8 +125,8 @@ const ADSENSE_SLOT = '';   // e.g., '9876543210'
               {readingTime}
             </span>
           </div>
+        </div>
 
-        <!-- Share Buttons -->
         <div class="share-group" aria-label="Share this article">
           <span class="share-label">Share:</span>
           <button
@@ -171,12 +170,8 @@ const ADSENSE_SLOT = '';   // e.g., '9876543210'
     </div>
   </section>
 
-  <!-- ======================================================================
-       MAIN ARTICLE BODY (Cropped Banner, Floated Video + Prose, Fixed Ad)
-       ====================================================================== -->
   <section class="section blog-body-section">
     <div class="wrap content-wrap">
-      {/* 1. FEATURED COVER IMAGE (Shows top half of your 16:9 image on article page) */}
       {post.data.heroImage && (
         <figure class="glass-media-frame post-cover-box post-banner-cropped">
           <img
@@ -188,7 +183,6 @@ const ADSENSE_SLOT = '';   // e.g., '9876543210'
         </figure>
       )}
 
-      {/* 2. ARTICLE CONTENT + OPTIONAL 50% LEFT VIDEO (Text wraps beside & below video) */}
       <article class="prose blog-prose clearfix">
         {videoInfo.embedUrl && (
           <figure class="glass-media-frame post-video-float">
@@ -210,7 +204,6 @@ const ADSENSE_SLOT = '';   // e.g., '9876543210'
         <Content />
       </article>
 
-      {/* 3. OPTIONAL TAGS PILLS */}
       {post.data.tags && post.data.tags.length > 0 && (
         <div class="post-tags-row">
           <span class="tags-title">Topics:</span>
@@ -220,7 +213,6 @@ const ADSENSE_SLOT = '';   // e.g., '9876543210'
         </div>
       )}
 
-      {/* 4. SINGLE FIXED GOOGLE ADSENSE SLOT (Appears ONLY here after the article) */}
       {ADSENSE_CLIENT && ADSENSE_SLOT && (
         <aside class="glass-media-frame blog-ad-frame" aria-label="Advertisement">
           <span class="ad-disclosure-label">Advertisement</span>
@@ -238,7 +230,6 @@ const ADSENSE_SLOT = '';   // e.g., '9876543210'
         </aside>
       )}
 
-      {/* 5. BOTTOM SHARE & BACK LINK BAR */}
       <div class="post-bottom-nav">
         <a href="/blog/" class="text-link">← Browse all articles</a>
         <button type="button" class="share-btn" id="copyLinkBottomBtn" data-url={pageUrl}>
@@ -248,9 +239,6 @@ const ADSENSE_SLOT = '';   // e.g., '9876543210'
     </div>
   </section>
 
-  <!-- ======================================================================
-       RELATED READS SECTION (Keeps readers exploring more PurpleTheta posts)
-       ====================================================================== -->
   {relatedPosts.length > 0 && (
     <section class="section section-soft">
       <div class="wrap">
@@ -270,10 +258,10 @@ const ADSENSE_SLOT = '';   // e.g., '9876543210'
                   <span class="topic-pill">{rel.data.category}</span>
                 </div>
                 <h3>
-                  <a href={`/blog/${rel.id}/`}>{rel.data.title}</a>
+                  <a href={`/blog/${getPostSlug(rel.id)}/`}>{rel.data.title}</a>
                 </h3>
                 <p>{rel.data.description}</p>
-                <a class="card-link" href={`/blog/${rel.id}/`}>
+                <a class="card-link" href={`/blog/${getPostSlug(rel.id)}/`}>
                   Read article →
                 </a>
               </div>
@@ -284,9 +272,6 @@ const ADSENSE_SLOT = '';   // e.g., '9876543210'
     </section>
   )}
 
-  <!-- ======================================================================
-       COPY-LINK BUTTON SCRIPT
-       ====================================================================== -->
   <script>
     function attachCopyHandler(buttonId: string, defaultLabel: string) {
       const btn = document.getElementById(buttonId);
@@ -301,7 +286,6 @@ const ADSENSE_SLOT = '';   // e.g., '9876543210'
             btn.classList.remove('copied');
           }, 2200);
         } catch {
-          // Fallback prompt if clipboard permissions are blocked
           window.prompt('Copy this link:', url);
         }
       });

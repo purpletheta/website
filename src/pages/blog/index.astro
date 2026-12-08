@@ -2,6 +2,13 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { getCollection } from 'astro:content';
 
+// Helper: removes folder names so links stay /blog/post-name/
+function getPostSlug(id: string): string {
+  const cleanId = id.replace(/\.md$/i, '');
+  const parts = cleanId.split('/');
+  return parts[parts.length - 1] || cleanId;
+}
+
 // 1. Fetch all published (non-draft) blog posts, sorted newest first
 const allPosts = (await getCollection('blog', ({ data }) => !data.draft)).sort(
   (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()
@@ -29,6 +36,7 @@ const posts = allPosts.map((post) => {
 
   return {
     id: post.id,
+    slug: getPostSlug(post.id),
     title: post.data.title,
     description: post.data.description,
     category: post.data.category,
@@ -145,7 +153,7 @@ const months = Array.from(monthMap.entries()).map(([key, label]) => ({ key, labe
               data-month={post.monthKey}
             >
               {/* Cover Image (or clean branded fallback banner if no cover image is set yet) */}
-              <a href={`/blog/${post.id}/`} class="blog-card-thumb" aria-label={post.title}>
+              <a href={`/blog/${post.slug}/`} class="blog-card-thumb" aria-label={post.title}>
                 {post.heroImage ? (
                   <img src={post.heroImage} alt={post.heroAlt} loading="lazy" />
                 ) : (
@@ -168,7 +176,7 @@ const months = Array.from(monthMap.entries()).map(([key, label]) => ({ key, labe
 
                 {/* Title & Summary */}
                 <h3>
-                  <a href={`/blog/${post.id}/`}>{post.title}</a>
+                  <a href={`/blog/${post.slug}/`}>{post.title}</a>
                 </h3>
                 <p>{post.description}</p>
 
@@ -177,7 +185,7 @@ const months = Array.from(monthMap.entries()).map(([key, label]) => ({ key, labe
                   <span class="card-author-date">
                     By {post.author} · {post.formattedDate}
                   </span>
-                  <a class="card-link" href={`/blog/${post.id}/`}>
+                  <a class="card-link" href={`/blog/${post.slug}/`}>
                     Read →
                   </a>
                 </div>
