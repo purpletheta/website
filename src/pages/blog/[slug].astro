@@ -2,20 +2,25 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { getCollection, render } from 'astro:content';
 
-// Helper: removes folder names so links stay /blog/post-name/
-function getPostSlug(id: string): string {
-  const cleanId = id.replace(/\.md$/i, '');
-  const parts = cleanId.split('/');
-  return parts[parts.length - 1] || cleanId;
-}
-
 // 1. Generate static routes for every published blog post
 export async function getStaticPaths() {
+  const getPostSlug = (id: string): string => {
+    const cleanId = String(id || '').replace(/\.md$/i, '');
+    const parts = cleanId.split('/').filter(Boolean);
+    return parts[parts.length - 1] || cleanId;
+  };
+
   const posts = await getCollection('blog', ({ data }) => !data.draft);
   return posts.map((post) => ({
     params: { slug: getPostSlug(post.id) },
     props: { post, allPosts: posts },
   }));
+}
+
+function getPostSlug(id: string): string {
+  const cleanId = String(id || '').replace(/\.md$/i, '');
+  const parts = cleanId.split('/').filter(Boolean);
+  return parts[parts.length - 1] || cleanId;
 }
 
 const { post, allPosts } = Astro.props;
