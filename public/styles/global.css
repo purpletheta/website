@@ -1258,7 +1258,7 @@ a:hover {
   height: 75px;      /* Changed from 44px to 65px (double size) */
   border-radius: 10px;  /* Changed from 50% (circle) to 10px (rounded square) */
   overflow: hidden;
-  border: 1px solid var(--purple); /* Slightly thicker border to match the larger circle */
+  border: 2px solid var(--purple); /* Slightly thicker border to match the larger circle */
   background: var(--purple-soft);
   flex-shrink: 0;
 }
