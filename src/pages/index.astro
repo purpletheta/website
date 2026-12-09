@@ -6,13 +6,23 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { getCollection } from 'astro:content';
 
+function getPostSlug(id: string): string {
+  const cleanId = String(id || '').replace(/\.md$/i, '');
+  const parts = cleanId.split('/').filter(Boolean);
+  return parts[parts.length - 1] || cleanId;
+}
+
 const recentVideos = (await getCollection('videos', ({ data }) => !data.draft))
   .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
   .slice(0, 3);
 
 const blogs = (await getCollection('blog', ({ data }) => !data.draft))
   .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
-  .slice(0, 3);
+  .slice(0, 3)
+  .map((post) => ({
+    ...post,
+    slug: getPostSlug(post.id),
+  }));
 
 const books = (await getCollection('books', ({ data }) => !data.draft)).slice(0, 3);
 
@@ -60,7 +70,7 @@ function parseYouTubeItem(rawUrl: string) {
   description="Learn mathematics, explore ideas and discover useful knowledge. Class 8–10 mathematics, videos, articles and books from PurpleTheta."
 >
   <!-- ======================================================================
-       1. HERO SECTION
+1. HERO SECTION
        ====================================================================== -->
   <section class="hero">
     <div class="wrap hero-grid">
@@ -89,7 +99,7 @@ function parseYouTubeItem(rawUrl: string) {
   </section>
 
   <!-- ======================================================================
-       2. MATH SECTION (Class 8, 9, and 10 cards)
+2. MATH SECTION (Class 8, 9, and 10 cards)
        ====================================================================== -->
   <section class="section">
     <div class="wrap">
@@ -127,7 +137,7 @@ function parseYouTubeItem(rawUrl: string) {
   </section>
 
   <!-- ======================================================================
-       3. VIDEOS SECTION (Most recent 3 videos/playlists + pop-up modal player)
+3. VIDEOS SECTION (Most recent 3 videos/playlists + pop-up modal player)
        ====================================================================== -->
   {recentVideos.length > 0 && (
     <section class="section section-soft">
@@ -190,7 +200,7 @@ function parseYouTubeItem(rawUrl: string) {
   )}
 
   <!-- ======================================================================
-       4. BLOGS SECTION (Latest 3 blog articles)
+4. BLOGS SECTION (Latest 3 blog articles)
        ====================================================================== -->
   {blogs.length > 0 && (
     <section class="section">
@@ -212,7 +222,7 @@ function parseYouTubeItem(rawUrl: string) {
                 </div>
                 <h3>{blog.data.title}</h3>
                 <p>{blog.data.description}</p>
-                <a class="card-link" href={`/blog/${blog.id}/`}>Read article →</a>
+                <a class="card-link" href={`/blog/${blog.slug}/`}>Read article →</a>
               </div>
             </article>
           ))}
@@ -222,7 +232,7 @@ function parseYouTubeItem(rawUrl: string) {
   )}
 
   <!-- ======================================================================
-       5. BOOKS SECTION (Featured books)
+5. BOOKS SECTION (Featured books)
        ====================================================================== -->
   {books.length > 0 && (
     <section class="section section-soft">
@@ -258,7 +268,7 @@ function parseYouTubeItem(rawUrl: string) {
   )}
 
   <!-- ======================================================================
-       6. ABOUT & BOTTOM CALL-TO-ACTION BANNER
+6. ABOUT & BOTTOM CALL-TO-ACTION BANNER
        ====================================================================== -->
   <section class="cta-band">
     <div class="wrap cta-band-inner">
