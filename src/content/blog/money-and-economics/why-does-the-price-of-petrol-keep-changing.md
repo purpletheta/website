@@ -7,8 +7,8 @@ author: "Maya Lin"
 authorRole: "Author"
 authorImage: "/images/authors/maya.jpg"
 # Optional: Uncomment the lines below once you upload an image or short video!
-# heroImage: "/images/blog/everyday-math-and-puzzles/Why-0.999-equals-1-cover.jpg"
-heroAlt: "Digital fuel pump price display board showing changing petrol rates in rupees"
+heroImage: "/images/blog/money-and-economics/fuel-price-display-board.jpg"
+heroAlt: "Digital fuel pump price display board showing changing petrol rates"
 # youtubeUrl: "https://youtu.be/zwvhzBd_zoM?si=J6Orpv17cFWVV_1t"
 tags: ["Petrol Prices", "Everyday Economics", "Crude Oil"]
 ---
