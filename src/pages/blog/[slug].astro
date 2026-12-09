@@ -277,6 +277,7 @@ const ADSENSE_SLOT = '';
     </section>
   )}
 
+// 6. Adding Hyperlik to a different colour
   <script>
     function attachCopyHandler(buttonId: string, defaultLabel: string) {
       const btn = document.getElementById(buttonId);
@@ -299,4 +300,20 @@ const ADSENSE_SLOT = '';
     attachCopyHandler('copyLinkBtn', '🔗 Copy Link');
     attachCopyHandler('copyLinkBottomBtn', '🔗 Copy Link to Share');
   </script>
+
+<style>
+    :global(.blog-prose a) {
+      color: #5b21b6;
+      text-decoration: underline;
+      text-decoration-thickness: 1.5px;
+      text-underline-offset: 3px;
+      font-weight: 500;
+    }
+
+    :global(.blog-prose a:hover) {
+      color: #3b0764;
+      text-decoration-thickness: 2px;
+    }
+  </style>
+
 </BaseLayout>
