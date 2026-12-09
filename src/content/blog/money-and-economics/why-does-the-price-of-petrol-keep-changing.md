@@ -31,7 +31,7 @@ Just like cricket match tickets become expensive during a World Cup final, crude
 
 Even if global crude oil prices stayed completely frozen for a week, petrol prices in India could still move. Why? Because international crude oil is traded in US dollars.
 
-Imagine buying a video game priced at $50 from an international website. If one US dollar costs ₹83 today, you pay ₹4,150. If the rupee weakens to ₹85 per dollar next month, that exact same $50 game suddenly costs ₹4,250. Indian refineries experience this every single day. When the Indian rupee strengthens against the dollar, importing oil becomes slightly cheaper; when the rupee weakens, the import bill climbs even if oil prices abroad have not budged.
+Imagine buying a video game priced at \$50 from an international website. If one US dollar costs ₹83 today, you pay ₹4,150. If the rupee weakens to ₹85 per dollar next month, that exact same \$50 game suddenly costs ₹4,250. Indian refineries experience this every single day. When the Indian rupee strengthens against the dollar, importing oil becomes slightly cheaper; when the rupee weakens, the import bill climbs even if oil prices abroad have not budged.
 
 ## From Refinery to Roadside Station
 
