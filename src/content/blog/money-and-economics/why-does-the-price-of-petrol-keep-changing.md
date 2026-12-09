@@ -21,6 +21,11 @@ In India, fuel rates follow a system called dynamic daily pricing, which was int
 
 > **Key Takeaway:** Petrol prices fluctuate because India imports over 80 percent of its crude oil from international markets where prices shift daily. Changes in global supply and demand, the exchange rate between the Indian rupee and the US dollar, refining and transport expenses, and central and state government taxes all combine to shape the final cost at the pump.
 
+<figure class="blog-feature-figure is-wide">
+  <img src="/images/blog/money-and-economics/why-petrol-prices-change-daily.jpg" alt="Why Petrol Prices Change Daily" />
+  <figcaption>Infographic - Why Petrol Prices Change Daily.</figcaption>
+</figure>
+
 ## Crude Oil and the Global Tug-of-War
 
 Petrol starts out deep underground as thick, dark crude oil—unrefined petroleum pumped from oil fields in regions like West Asia, North America, and Africa. Because India imports more than four-fifths of the crude oil it needs, our domestic fuel rates are closely tied to global oil markets.
