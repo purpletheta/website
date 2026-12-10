@@ -7,8 +7,8 @@ author: "Medini Pathe"
 authorRole: "Author"
 authorImage: "/images/authors/medini.jpg"
 # Optional: Uncomment the lines below once you upload an image or short video!
-# heroImage: "/images/blog/everyday-math-and-puzzles/Why-0.999-equals-1-cover.jpg"
-# heroAlt: "Coins moving from a shop receipt toward schools, trains, and roads."
+heroImage: "/images/blog/india-and-civics/what-happens-to-tax-money.jpg"
+heroAlt: "Coins moving from a shop receipt toward schools, trains, and roads."
 # youtubeUrl: "https://youtu.be/zwvhzBd_zoM?si=J6Orpv17cFWVV_1t"
 tags: ["Tax Money", "Union Budget", "Public Finance"]
 ---
