@@ -12,7 +12,6 @@ authorImage: "/images/authors/medini.jpg"
 # youtubeUrl: "https://youtu.be/zwvhzBd_zoM?si=J6Orpv17cFWVV_1t"
 tags: ["Tax Money", "Union Budget", "Public Finance"]
 ---
-
 ## The Hidden Price Tag on Everyday Purchases
 
 Pick up a snack packet, a pair of sneakers, or a train ticket, and you are already part of the tax system. Look closely at many store bills and you will spot **GST**—Goods and Services Tax—which is a tax added to goods and services when people buy them. Working adults also pay **income tax**, which is a tax taken directly from the money a person earns.
