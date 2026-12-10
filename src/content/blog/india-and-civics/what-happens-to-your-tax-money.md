@@ -8,7 +8,7 @@ authorRole: "Author"
 authorImage: "/images/authors/medini.jpg"
 # Optional: Uncomment the lines below once you upload an image or short video!
 heroImage: "/images/blog/india-and-civics/tax-money-banner.jpg"
-heroAlt: "Coins moving from a shop receipt toward schools, trains, and roads."
+heroAlt: "The concept of what happens to the money you pay as tax."
 # youtubeUrl: "https://youtu.be/zwvhzBd_zoM?si=J6Orpv17cFWVV_1t"
 tags: ["Tax Money", "Union Budget", "Public Finance"]
 ---
@@ -29,6 +29,9 @@ To many people, taxes feel like cash vanishing into thin air. Imagine if every h
 When tax money is collected, it does not sit in separate boxes labeled "bridges" or "clinics." In India, most central tax receipts flow into a single government account called the **Consolidated Fund of India**. Think of it as the country’s main treasury account.
 
 Here is a key constitutional safeguard: government leaders cannot simply pull money out whenever they wish. Each year, the government presents the **Union Budget**, a plan showing expected income and planned spending. Parliament debates this plan and must pass an **Appropriation Bill**—a law that legally allows money to be taken from the fund—before spending begins.
+
+<figure class="blog-feature-figure is-wide">
+  <img src="/images/blog/india-and-civics/what-happens-to-tax-money.jpg" alt="Coins moving from a shop receipt toward schools, trains, and roads." />
 
 ## 2. Paying Today’s Bills and Building Tomorrow’s Assets
 
