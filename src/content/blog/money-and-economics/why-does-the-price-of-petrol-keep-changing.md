@@ -18,7 +18,7 @@ tags: ["Petrol Prices", "Everyday Economics", "Crude Oil"]
 If you have ever ridden past a petrol pump on the way to school and noticed the price board shift by a few paise from one week to the next, you have witnessed global economics in action. Unlike items in a stationery shop whose prices stay printed on the wrapper for months, petrol behaves more like fresh vegetables in a busy market. Its price responds constantly to events happening thousands of kilometres away.
 
 <div class="blog-img-left">
-  <img src="/images/blog/frog-images/frog-idea.jpg" alt="frog got an idea" />
+  <img src="/images/blog/frog-images/frog-question.jpg" alt="frog thinking about the topic" />
 </div>
 
 In India, fuel rates follow a system called dynamic daily pricing, which was introduced nationwide in June 2017. Under this method, Oil Marketing Companies (OMCs)—such as Indian Oil, Bharat Petroleum, and Hindustan Petroleum—adjust retail fuel prices every morning based on international market trends. To understand why that number refuses to stay still, we have to trace the journey of petrol long before it reaches a fuel nozzle.
@@ -37,6 +37,10 @@ Petrol starts out deep underground as thick, dark crude oil—unrefined petroleu
 Just like cricket match tickets become expensive during a World Cup final, crude oil prices rise when global demand is high or when supply suddenly tightens. Major oil-producing nations, many of whom coordinate through a group called **OPEC+** (the Organization of the Petroleum Exporting Countries and its allies), regularly decide how many barrels of oil to pump into the world market. If these countries reduce production, or if conflicts and extreme weather disrupt shipping routes, crude oil becomes scarcer and costlier. Conversely, when economies slow down or oil supplies grow abundant, prices ease.
 
 ## The Dollar Connection
+
+<div class="blog-img-right">
+  <img src="/images/blog/frog-images/frog-idea.jpg" alt="frog got an idea" />
+</div>
 
 Even if global crude oil prices stayed completely frozen for a week, petrol prices in India could still move. Why? Because international crude oil is traded in US dollars.
 
