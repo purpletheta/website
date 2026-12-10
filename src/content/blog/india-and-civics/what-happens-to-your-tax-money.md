@@ -16,6 +16,10 @@ tags: ["Tax Money", "Union Budget", "Public Finance"]
 
 Pick up a snack packet, a pair of sneakers, or a train ticket, and you are already part of the tax system. Look closely at many store bills and you will spot **GST**—Goods and Services Tax—which is a tax added to goods and services when people buy them. Working adults also pay **income tax**, which is a tax taken directly from the money a person earns.
 
+<div class="blog-img-left">
+  <img src="/images/blog/frog-images/frog-think.jpg" alt="A frog thinking about where his tax money goes." />
+</div>
+
 To many people, taxes feel like cash vanishing into thin air. Imagine if every household in your city had to build its own road, run its own fire station, or launch its own weather satellite. That would be impossible. Taxes work like a shared national pool where millions of small contributions fund big projects that everyone uses.
 
 > **Key Takeaway:** This post explains how tax money enters India’s central government account, why Parliament must approve spending before money moves, and how public funds support everyday services and long-term projects. You will see how taxes are collected, how budgets are checked, and why states and the central government share responsibilities.
@@ -26,12 +30,15 @@ When tax money is collected, it does not sit in separate boxes labeled "bridges"
 
 Here is a key constitutional safeguard: government leaders cannot simply pull money out whenever they wish. Each year, the government presents the **Union Budget**, a plan showing expected income and planned spending. Parliament debates this plan and must pass an **Appropriation Bill**—a law that legally allows money to be taken from the fund—before spending begins.
 
-
 ## 2. Paying Today’s Bills and Building Tomorrow’s Assets
 
 Once approved, public money supports both daily operations and long-term growth. Daily operations include salaries for teachers, doctors, and defense personnel, plus subsidies that lower the cost of essentials like food grains and fertilizers for households that need help.
 
 Long-term spending goes into **capital expenditure**—money used to build lasting physical assets like highways, railway lines, ports, and power grids. Building a new expressway creates jobs for engineers and construction workers now, while helping trucks and buses move goods and people faster for years ahead.
+
+<div class="blog-img-right">
+  <img src="/images/blog/frog-images/frog-calm.jpg" alt="A frog feels good about where his tax money is used." />
+</div>
 
 ## 3. Sharing Funds Across States
 
