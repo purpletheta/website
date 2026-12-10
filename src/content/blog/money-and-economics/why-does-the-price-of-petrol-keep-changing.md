@@ -17,6 +17,10 @@ tags: ["Petrol Prices", "Everyday Economics", "Crude Oil"]
  
 If you have ever ridden past a petrol pump on the way to school and noticed the price board shift by a few paise from one week to the next, you have witnessed global economics in action. Unlike items in a stationery shop whose prices stay printed on the wrapper for months, petrol behaves more like fresh vegetables in a busy market. Its price responds constantly to events happening thousands of kilometres away.
 
+<div class="blog-img-left">
+  <img src="/images/blog/frog-images/frog-idea.jpg" alt="frog got an idea" />
+</div>
+
 In India, fuel rates follow a system called dynamic daily pricing, which was introduced nationwide in June 2017. Under this method, Oil Marketing Companies (OMCs)—such as Indian Oil, Bharat Petroleum, and Hindustan Petroleum—adjust retail fuel prices every morning based on international market trends. To understand why that number refuses to stay still, we have to trace the journey of petrol long before it reaches a fuel nozzle.
 
 > **Key Takeaway:** Petrol prices fluctuate because India imports over 80 percent of its crude oil from international markets where prices shift daily. Changes in global supply and demand, the exchange rate between the Indian rupee and the US dollar, refining and transport expenses, and central and state government taxes all combine to shape the final cost at the pump.
