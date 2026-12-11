@@ -30,6 +30,10 @@ Unlike meat-eating dinosaurs that relied on thin, blade-like teeth to slice fles
 
 As Tyrannosaurus ancestors grew larger over millions of years, their skulls became heavier to support stronger jaw muscles. Shorter forelimbs helped keep the front half of the body from tipping forward, while a thick, stiff tail acted as a counterweight behind the hips. Despite their short reach, those two-fingered arms were packed with dense muscle and tipped with curved claws, likely helping the dinosaur grip struggling prey at close range or push itself upright from a resting position.
 
+<div class="blog-img-right">
+  <img src="/images/blog/frog-images/frog-dude.jpg" alt="frog feels confident that he knows a lot about T. Rex" />
+</div>
+
 ### How Did T. Rex Track Its Prey?
 
 T. rex did not rely on brute strength alone. Forward-facing eyes gave it overlapping depth perception, letting it judge exact distances before launching an ambush from tree cover. At the same time, oversized olfactory bulbs in its brain processed scents carried on the wind, enabling the dinosaur to locate distant herds or detect carcasses miles away.
