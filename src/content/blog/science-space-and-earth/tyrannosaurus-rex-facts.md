@@ -17,12 +17,10 @@ tags: ["Dinosaurs", "Prehistoric Animals", "Dinosaur Facts"]
 
 Millions of years before humans appeared, a massive meat-eating dinosaur dominated the floodplains and forests of ancient North America. Tyrannosaurus rex—whose name translates to "king of the tyrant lizards"—stood at the very top of its ecosystem's food chain. While movies often portray this dinosaur as a relentless monster, fossil evidence reveals a sophisticated, finely tuned animal whose specialized body allowed it to thrive as both an active hunter and an opportunistic scavenger..
 
-> **Quick Facts:** 
-> * **Physical Dimensions:** Up to 4 meters (13 feet) tall at the hips, 12 to 13 meters (40 feet) long, and weighing between 6 and 9 metric tons.
-> * **Geological Age / Era:** Late Cretaceous period, approximately 68 to 66 million years ago.
-> * **Habitat & Location:** Warm, humid forests, floodplains, and river valleys across western North America.
-> * **Diet:** Carnivore; preyed on large plant-eating dinosaurs such as Triceratops and Edmontosaurus.
-> * **Notable / Recent Findings:** Nearly complete fossil skeletons—such as the famous specimen "Sue"—along with trackway discoveries suggest T. rex had sharp binocular vision and may have occasionally traveled or hunted in social groups.
+<figure class="blog-feature-figure is-wide">
+  <img src="/images/blog/science-space-and-earth/tyrannosaurus-rex-quick-facts-and-scientific-overview.jpg" alt="Tyrannosaurus Rex: Quick Facts & Scientific Overview." />
+  <figcaption>Infographic - Tyrannosaurus Rex: Quick Facts & Scientific Overview</figcaption>
+</figure>
 
 ### How Was Tyrannosaurus Rex Built to Crush Bone?
 
