@@ -17,7 +17,8 @@ tags: ["Dinosaurs", "Prehistoric Animals", "Dinosaur Facts"]
 
 Millions of years before humans appeared, a massive meat-eating dinosaur dominated the floodplains and forests of ancient North America. Tyrannosaurus rex—whose name translates to "king of the tyrant lizards"—stood at the very top of its ecosystem's food chain. While movies often portray this dinosaur as a relentless monster, fossil evidence reveals a sophisticated, finely tuned animal whose specialized body allowed it to thrive as both an active hunter and an opportunistic scavenger..
 
-<figure class="blog-feature-figure is-wide">
+<!-- 4x3 (1200 x 900 aspect ratio) image -->
+<figure class="blog-feature-figure is-vertical">
   <img src="/images/blog/science-space-and-earth/tyrannosaurus-rex-quick-facts-and-scientific-overview.jpg" alt="Tyrannosaurus Rex: Quick Facts & Scientific Overview." />
   <figcaption>Infographic - Tyrannosaurus Rex: Quick Facts & Scientific Overview</figcaption>
 </figure>
