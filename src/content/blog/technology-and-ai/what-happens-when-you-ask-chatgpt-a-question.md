@@ -7,8 +7,8 @@ author: "Pradeep Kumar"
 authorRole: "Educator"
 authorImage: "/images/authors/pradeep.jpg"
 # Optional: Uncomment the lines below once you upload an image or short video!
-# heroImage: "/images/blog/technology-and-ai/will-ai-take-or-create-jobs.jpg"
-# heroAlt: "Glowing computer circuit network representing artificial intelligence processing text"
+heroImage: "/images/blog/technology-and-ai/how-ai-turns-words-into-answers.jpg"
+heroAlt: "How AI Turns Words Into Answers"
 # youtubeUrl: "https://youtu.be/zwvhzBd_zoM?si=J6Orpv17cFWVV_1t"
 tags: ["ChatGPT", "Artificial Intelligence", "How AI Works"]
 ---
