@@ -311,22 +311,23 @@ const ADSENSE_SLOT = '';
       color: #3b0764;
       text-decoration: underline;
     }
-/* ==========================================================================
-   32x9 (16 x 4.5) ASPECT RATIO IMAGE + CAPTION
-   ========================================================================== */
-/* 32x9 (16 x 4.5) aspect ratio - ONLY when .is-wide is present */
-    :global(.blog-prose figure.blog-feature-figure.is-wide img) {
+
+    /* ==========================================================================
+       32x9 (16 x 4.5) ASPECT RATIO IMAGE + CAPTION (.is-ultrawide)
+       ========================================================================== */
+    :global(.blog-prose figure.blog-feature-figure.is-ultrawide img) {
       aspect-ratio: 32 / 9;
       width: 100%;
       object-fit: cover;
-      border-radius: 12px;
       display: block;
     }
 
-    :global(.blog-prose figure.blog-feature-figure.is-wide figcaption) {
-      margin-top: 8px;
-      font-size: 0.9rem;
+    :global(.blog-prose figure.blog-feature-figure.is-ultrawide figcaption) {
+      padding: 10px 16px;
+      font-size: 14px;
+      color: var(--text-muted);
       text-align: center;
+      border-top: 1px solid var(--purple-border);
     }
   </style>
 </BaseLayout>
