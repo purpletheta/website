@@ -32,7 +32,7 @@ Here is a key constitutional safeguard: government leaders cannot simply pull mo
 
 <figure class="blog-feature-figure is-wide">
   <img src="/images/blog/india-and-civics/what-happens-to-tax-money.jpg" alt="Coins moving from a shop receipt toward schools, trains, and roads." />
-  <figcaption>Infographic - Coins moving from a shop receipt toward schools, trains, and roads.</figcaption>
+  <figcaption>Infographic - How the Budget Is Distributed Among Various Services</figcaption>
 </figure>
 
 ## 2. Paying Today’s Bills and Building Tomorrow’s Assets
