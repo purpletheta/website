@@ -51,7 +51,7 @@ After passing through the layers, the model calculates probabilities for possibl
 
 Because ChatGPT is predicting likely continuations based on learned patterns rather than verifying truth in the physical world, it can sometimes sound confident while getting a fact wrong. Knowing how it works helps you spot when to double-check an answer.
 
-> **The Bigger Picture** Behind every quick chat reply is a fast chain of tokenization, number embeddings, context attention, and step-by-step prediction. The next time you ask a question, try rephrasing it with clear details and notice how much better the response becomes.
+> **The Bigger Picture:** Behind every quick chat reply is a fast chain of tokenization, number embeddings, context attention, and step-by-step prediction. The next time you ask a question, try rephrasing it with clear details and notice how much better the response becomes.
 
 ---
 
