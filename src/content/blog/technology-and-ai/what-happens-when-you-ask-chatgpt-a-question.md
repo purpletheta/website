@@ -29,8 +29,9 @@ Computers do not read letters the way your eyes do; they work with numbers. Firs
 
 Each token is assigned a number ID and then matched to an embedding—a list of many numbers that acts like a coordinate on a giant map of relationships. During training on massive amounts of text, the model adjusted these number patterns so words used in similar situations land closer together than unrelated ones. The model also tracks token order so "the dog chased the cat" is not mixed up with "the cat chased the dog".
 
+<!-- 32x9 (16 x 4.5 aspect ratio) image with caption -->
 <figure class="blog-feature-figure is-wide">
-  <img src="/images/blog/technology-and-ai/how-chatgpt-explains-gravity.jpg" alt="How ChatGPT Explains Gravity" />
+  <img src="/images/blog/technology-and-ai/how-chatgpt-explains-gravity.jpg" alt="How ChatGPT Explains Gravity" loading="lazy" />
   <figcaption>How ChatGPT processes the question "How does gravity work?" to generate an answer.</figcaption>
 </figure>
 
