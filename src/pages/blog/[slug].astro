@@ -331,16 +331,17 @@ const ADSENSE_SLOT = '';
     }
 
 /* ==========================================================================
-       4x3 (1200x900 ASPECT RATIO IMAGE + CAPTION (.is-vertical)
+       4x3 (1200x900) ASPECT RATIO IMAGE + CAPTION (.is-vertical)
        ========================================================================== */
     :global(.blog-prose figure.blog-feature-figure.is-vertical img) {
       aspect-ratio: 4 / 3;
       width: 100%;
-      object-fit: cover;
+      height: auto;
+      object-fit: contain;
       display: block;
     }
 
-    :global(.blog-prose figure.blog-feature-figure.is-ultrawide figcaption) {
+    :global(.blog-prose figure.blog-feature-figure.is-vertical figcaption) {
       padding: 10px 16px;
       font-size: 14px;
       color: var(--text-muted);
