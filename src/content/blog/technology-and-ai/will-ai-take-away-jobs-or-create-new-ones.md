@@ -13,6 +13,10 @@ heroAlt: "Will AI Take Away Jobs or Create New Ones"
 tags: ["Artificial Intelligence", "Future of Work", "Tech Trends"]
 ---
 
+<div class="blog-img-left">
+  <img src="/images/blog/frog-images/frog-light-bg.png" alt="A thinking frog." />
+</div>
+
 ## Will AI Take Away Jobs or Create New Ones?
 
 Every major technological shift—from the printing press to the personal computer—has triggered the same urgent question: *Will machines replace human workers?* With artificial intelligence advancing faster than any previous digital tool, the answer is not a simple yes or no. AI will simultaneously eliminate certain roles, transform millions of others, and create entirely new categories of work.
