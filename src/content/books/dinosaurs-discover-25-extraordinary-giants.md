@@ -1,7 +1,7 @@
 ---
 title: "DINOSAURS: Discover 25 Extraordinary Giants"
 description: "Find out what made dinosaur special, how its body helped it survive, what it ate, and how it lived in its prehistoric environment."
-category: "Story Books"
+category: "Facts Books"
 label: "Ages 7–12 · Illustrated Story"
 cover: "/images/books/dinosaurs-discover-25-extraordinary-giants/cover.jpg"
 gallery:

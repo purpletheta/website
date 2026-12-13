@@ -1,7 +1,7 @@
 ---
 title: "Zero: The Hero of Space"
 description: "An illustrated journey into space, place value, binary code, and why the number zero changes everything."
-category: "Story Books"
+category: "Facts Books"
 label: "Ages 7–11 · Illustrated Story"
 cover: "/images/books/zero-the-hero-of-space/cover.jpg"
 gallery:
