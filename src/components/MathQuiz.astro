@@ -1,9 +1,9 @@
 ---
 /* ==========================================================================
    INTERACTIVE MATH QUIZ COMPONENT (src/components/MathQuiz.astro)
-   - Collapsed by default so the page stays compact & clean
-   - Opens smoothly when the user clicks the top "Quiz" button
-   - Supports Topic Quizzes (8 questions) & Chapter Master Quizzes (8 random)
+   - Supports popup modal mode (default when opened via [data-open-quiz-modal])
+     with submit, score banner, retry, and close button right inside the popup.
+   - Also supports inline rendering when variant="inline".
    ========================================================================== */
 
 export interface QuizQuestion {
@@ -23,6 +23,7 @@ interface Props {
   questions: QuizQuestion[];
   mode: 'topic' | 'chapter';
   maxQuestions?: number;
+  variant?: 'modal' | 'inline';
 }
 
 const {
@@ -32,98 +33,131 @@ const {
   questions = [],
   mode = 'topic',
   maxQuestions = 8,
+  variant = 'modal',
 } = Astro.props;
+
+const isModal = variant === 'modal';
 ---
 
 {questions.length > 0 && (
-  <section
-    class="glass-media-frame math-quiz-box"
+  <div
+    class:list={['math-quiz-wrapper', isModal && 'quiz-modal-backdrop']}
     id={quizId}
-    data-mode={mode}
-    data-max={maxQuestions}
+    data-variant={variant}
+    role={isModal ? 'dialog' : undefined}
+    aria-modal={isModal ? 'true' : undefined}
     aria-label={title}
-    hidden
+    hidden={isModal ? true : undefined}
   >
-    <script
-      type="application/json"
-      class="quiz-data"
-      set:html={JSON.stringify(questions)}
-    />
+    <section
+      class:list={['glass-media-frame math-quiz-box', isModal && 'quiz-modal-card']}
+      data-mode={mode}
+      data-max={maxQuestions}
+    >
+      <script
+        type="application/json"
+        class="quiz-data"
+        set:html={JSON.stringify(questions)}
+      />
 
-    <div class="quiz-header">
-      <div>
-        <span class="eyebrow" style="margin-bottom: 10px;">
-          {mode === 'chapter' ? 'Chapter Master Quiz · 8 Random Questions' : 'Topic Practice Quiz · 8 Questions'}
-        </span>
-        <h2 class="quiz-title">{title}</h2>
-        <p class="quiz-subtitle">{subtitle}</p>
+      <div class="quiz-header">
+        <div>
+          <span class="eyebrow" style="margin-bottom: 10px;">
+            {mode === 'chapter'
+              ? 'Chapter Master Quiz · 8 Random Questions'
+              : 'Topic Practice Quiz · 8 Questions'}
+          </span>
+          <h2 class="quiz-title">{title}</h2>
+          <p class="quiz-subtitle">{subtitle}</p>
+        </div>
+
+        <div class="quiz-header-actions">
+          {mode === 'chapter' && (
+            <button
+              type="button"
+              class="share-btn quiz-shuffle-btn"
+              title="Load a new random set of 8 questions"
+            >
+              ↻ New Random 8
+            </button>
+          )}
+          {isModal && (
+            <button
+              type="button"
+              class="share-btn quiz-close-btn"
+              aria-label="Close quiz popup"
+            >
+              ✕ Close
+            </button>
+          )}
+        </div>
       </div>
 
-      <div style="display: flex; gap: 8px; flex-wrap: wrap;">
-        {mode === 'chapter' && (
-          <button type="button" class="share-btn quiz-shuffle-btn" title="Load a new random set of 8 questions">
-            ↻ New Random 8
+      {/* Questions render dynamically here */}
+      <div class="quiz-questions-list"></div>
+
+      {/* Submit / Reset Controls & Score Banner inside Popup/Card */}
+      <div class="quiz-footer">
+        <div class="quiz-actions">
+          <button type="button" class="button quiz-submit-btn">Submit Quiz</button>
+          <button type="button" class="share-btn quiz-reset-btn" style="display: none;">
+            Try Again
           </button>
-        )}
-        <button type="button" class="share-btn quiz-close-btn" title="Hide quiz">
-          ✕ Hide Quiz
-        </button>
+          {isModal && (
+            <button type="button" class="share-btn quiz-close-footer-btn">
+              Close Popup
+            </button>
+          )}
+        </div>
+        <div class="quiz-score-banner" aria-live="polite"></div>
       </div>
-    </div>
-
-    {/* Questions render dynamically here */}
-    <div class="quiz-questions-list"></div>
-
-    {/* Submit / Reset Controls & Score Banner */}
-    <div class="quiz-footer">
-      <div class="quiz-actions">
-        <button type="button" class="button quiz-submit-btn">Check Answers</button>
-        <button type="button" class="share-btn quiz-reset-btn" style="display: none;">
-          Try Again
-        </button>
-      </div>
-      <div class="quiz-score-banner" aria-live="polite"></div>
-    </div>
-  </section>
+    </section>
+  </div>
 )}
 
 <script>
-  // Wire up any [data-open-quiz="<quizId>"] button on the page to open & scroll to the quiz
-  document.querySelectorAll<HTMLElement>('[data-open-quiz]').forEach((trigger) => {
+  // Open quiz popup when any [data-open-quiz-modal="<id>"] button is clicked
+  document.querySelectorAll<HTMLElement>('[data-open-quiz-modal]').forEach((trigger) => {
     trigger.addEventListener('click', (e) => {
       e.preventDefault();
-      const targetId = trigger.getAttribute('data-open-quiz');
+      const targetId = trigger.getAttribute('data-open-quiz-modal');
       if (!targetId) return;
-      const quizBox = document.getElementById(targetId);
-      if (!quizBox) return;
+      const modalEl = document.getElementById(targetId);
+      if (!modalEl) return;
 
-      const isHidden = quizBox.hasAttribute('hidden');
-      if (isHidden) {
-        quizBox.removeAttribute('hidden');
-      }
-      quizBox.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      modalEl.removeAttribute('hidden');
+      document.body.style.overflow = 'hidden';
+      modalEl.scrollTop = 0;
     });
   });
 
-  // Initialize every quiz widget on the page
-  document.querySelectorAll<HTMLElement>('.math-quiz-box').forEach((box) => {
-    const dataEl = box.querySelector('.quiz-data');
-    const listEl = box.querySelector('.quiz-questions-list');
-    const submitBtn = box.querySelector<HTMLButtonElement>('.quiz-submit-btn');
-    const resetBtn = box.querySelector<HTMLButtonElement>('.quiz-reset-btn');
-    const shuffleBtn = box.querySelector<HTMLButtonElement>('.quiz-shuffle-btn');
-    const closeBtn = box.querySelector<HTMLButtonElement>('.quiz-close-btn');
-    const scoreBanner = box.querySelector<HTMLElement>('.quiz-score-banner');
+  // Initialize every quiz instance
+  document.querySelectorAll<HTMLElement>('.math-quiz-wrapper').forEach((wrapper) => {
+    const box = wrapper.querySelector<HTMLElement>('.math-quiz-box');
+    const dataEl = wrapper.querySelector('.quiz-data');
+    const listEl = wrapper.querySelector('.quiz-questions-list');
+    const submitBtn = wrapper.querySelector<HTMLButtonElement>('.quiz-submit-btn');
+    const resetBtn = wrapper.querySelector<HTMLButtonElement>('.quiz-reset-btn');
+    const shuffleBtn = wrapper.querySelector<HTMLButtonElement>('.quiz-shuffle-btn');
+    const closeBtns = wrapper.querySelectorAll<HTMLButtonElement>('.quiz-close-btn, .quiz-close-footer-btn');
+    const scoreBanner = wrapper.querySelector<HTMLElement>('.quiz-score-banner');
+    const isModal = wrapper.dataset.variant === 'modal';
 
-    if (!dataEl || !listEl || !submitBtn || !resetBtn || !scoreBanner) return;
+    if (!box || !dataEl || !listEl || !submitBtn || !resetBtn || !scoreBanner) return;
 
     const allQuestions = JSON.parse(dataEl.textContent || '[]');
     const mode = box.dataset.mode || 'topic';
     const maxQuestions = Number(box.dataset.max || 8);
-    const boxId = box.id;
+    const quizUid = wrapper.id;
 
     let activeQuestions: any[] = [];
     let submitted = false;
+
+    function closePopup() {
+      if (!isModal) return;
+      wrapper.setAttribute('hidden', '');
+      document.body.style.overflow = '';
+    }
 
     function selectQuestions() {
       if (mode === 'chapter') {
@@ -152,7 +186,7 @@ const {
             .map(
               (opt: string, optIndex: number) => `
               <label class="quiz-option" data-opt-index="${optIndex}">
-                <input type="radio" name="${boxId}-q-${qIndex}" value="${optIndex}" />
+                <input type="radio" name="${quizUid}-q-${qIndex}" value="${optIndex}" />
                 <span class="quiz-opt-letter">${letters[optIndex] || optIndex + 1}</span>
                 <span class="quiz-opt-text">${opt}</span>
               </label>
@@ -224,25 +258,41 @@ const {
       const total = activeQuestions.length;
       const percent = Math.round((correctCount / total) * 100);
       scoreBanner.className = 'quiz-score-banner is-visible';
-      scoreBanner.innerHTML = `Your Score: <strong>${correctCount} / ${total}</strong> (${percent}%)`;
+      scoreBanner.innerHTML = `Result: <strong>${correctCount} / ${total}</strong> (${percent}%)`;
 
       submitBtn.style.display = 'none';
       resetBtn.style.display = 'inline-flex';
+      if (isModal) wrapper.scrollTop = 0;
     });
 
     resetBtn.addEventListener('click', () => {
       renderQuiz();
-      box.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      if (isModal) wrapper.scrollTop = 0;
     });
 
     shuffleBtn?.addEventListener('click', () => {
       renderQuiz();
     });
 
-    closeBtn?.addEventListener('click', () => {
-      box.setAttribute('hidden', '');
-    });
+    closeBtns.forEach((btn) => btn.addEventListener('click', closePopup));
+
+    // Close when clicking the dark backdrop outside the quiz card
+    if (isModal) {
+      wrapper.addEventListener('click', (e) => {
+        if (e.target === wrapper) closePopup();
+      });
+    }
 
     renderQuiz();
+  });
+
+  // Allow Escape key to close any open quiz modal
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      document.querySelectorAll<HTMLElement>('.quiz-modal-backdrop:not([hidden])').forEach((el) => {
+        el.setAttribute('hidden', '');
+        document.body.style.overflow = '';
+      });
+    }
   });
 </script>
