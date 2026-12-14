@@ -1,8 +1,7 @@
 ---
 /* ==========================================================================
    CHAPTER OVERVIEW PAGE (src/pages/math/[classSlug]/[chapterSlug]/index.astro)
-   - Excel-style tabs: Overview | Topics | Downloads & E-Book (highlighted if set)
-   - Quiz opens in a clean popup modal with Submit + Result inside the popup
+   - Segmented capsule navigation tabs: Overview | Topics | Quiz | Downloads & E-Book
    ========================================================================== */
 import BaseLayout from '../../../../layouts/BaseLayout.astro';
 import MathQuiz from '../../../../components/MathQuiz.astro';
@@ -128,7 +127,6 @@ const ADSENSE_SLOT = '';
   description={chapter.data.description}
   ogImage={chapter.data.heroImage || ''}
 >
-  {/* Header + Excel-Style Sheet Tabs & Popup Quiz Trigger */}
   <section class="page-hero blog-post-hero">
     <div class="wrap content-wrap">
       <nav class="breadcrumbs" aria-label="Breadcrumb">
@@ -143,64 +141,65 @@ const ADSENSE_SLOT = '';
       <h1 class="post-title">{chapter.data.title}</h1>
       <p class="post-lead">{chapter.data.description}</p>
 
-      {/* Excel-Style Tab Strip + Quiz Popup Button */}
-      <div class="excel-tabs-bar" role="tablist" aria-label="Chapter sections">
+      {/* Segmented Capsule Tab Navigation */}
+      <div class="segmented-tabs" role="tablist" aria-label="Chapter sections">
         <button
           type="button"
           role="tab"
           aria-selected="true"
-          class="excel-tab is-active"
-          data-tab-target="ch-tab-overview"
+          class="segmented-tab is-active"
+          data-tab-target="ch-panel-overview"
         >
-          📄 Overview
+          Overview
         </button>
 
         <button
           type="button"
           role="tab"
           aria-selected="false"
-          class="excel-tab"
-          data-tab-target="ch-tab-topics"
+          class="segmented-tab"
+          data-tab-target="ch-panel-topics"
         >
-          📚 Topics ({chapterTopics.length})
+          Topics
         </button>
+
+        {chapterQuestions.length > 0 && (
+          <button
+            type="button"
+            role="tab"
+            aria-selected="false"
+            class="segmented-tab"
+            data-tab-target="ch-panel-quiz"
+          >
+            Quiz
+          </button>
+        )}
 
         {hasBookOrDownloads && (
           <button
             type="button"
             role="tab"
             aria-selected="false"
-            class="excel-tab is-highlighted"
-            data-tab-target="ch-tab-downloads"
+            class="segmented-tab"
+            data-tab-target="ch-panel-downloads"
           >
-            📘 E-Book & Downloads
-          </button>
-        )}
-
-        {chapterQuestions.length > 0 && (
-          <button
-            type="button"
-            class="excel-tab is-quiz-popup"
-            data-open-quiz-modal="chapter-quiz-modal"
-          >
-            📝 Quiz (Popup)
+            Downloads
           </button>
         )}
 
         {relatedBlog && (
-          <a href={`/blog/${relatedBlog.id}/`} class="excel-tab is-link">
-            📖 Related Article
+          <a href={`/blog/${relatedBlog.id}/`} class="segmented-tab is-link">
+            Article
           </a>
         )}
       </div>
     </div>
   </section>
 
-  {/* Tabbed Workspace Body */}
   <section class="section blog-body-section">
     <div class="wrap content-wrap">
-      {/* TAB 1: OVERVIEW (Default Active) */}
-      <div id="ch-tab-overview" class="excel-tab-panel is-active" role="tabpanel">
+      {/* OVERVIEW TAB */}
+      <div id="ch-panel-overview" class="segmented-panel is-active" role="tabpanel">
         {chapter.data.heroImage && (
           <figure class="glass-media-frame post-cover-box post-banner-cropped">
             <img
@@ -231,8 +230,8 @@ const ADSENSE_SLOT = '';
         </article>
       </div>
 
-      {/* TAB 2: TOPICS LIST */}
-      <div id="ch-tab-topics" class="excel-tab-panel" role="tabpanel" hidden>
+      {/* TOPICS TAB */}
+      <div id="ch-panel-topics" class="segmented-panel" role="tabpanel" hidden>
         <div class="section-head" style="margin-bottom: 20px;">
           <div>
             <h2>Topics in This Chapter</h2>
@@ -270,9 +269,23 @@ const ADSENSE_SLOT = '';
         )}
       </div>
 
-      {/* TAB 3: E-BOOK & DOWNLOADS (Shown in tab bar only when available) */}
+      {/* QUIZ TAB */}
+      {chapterQuestions.length > 0 && (
+        <div id="ch-panel-quiz" class="segmented-panel" role="tabpanel" hidden>
+          <MathQuiz
+            quizId="chapter-tab-quiz"
+            title={`${chapter.data.title} — Master Quiz`}
+            subtitle="Answer 5 questions one at a time, then submit to view your results."
+            questions={chapterQuestions}
+            mode="chapter"
+            maxQuestions={5}
+          />
+        </div>
+      )}
+
+      {/* DOWNLOADS & E-BOOK TAB */}
       {hasBookOrDownloads && (
-        <div id="ch-tab-downloads" class="excel-tab-panel" role="tabpanel" hidden>
+        <div id="ch-panel-downloads" class="segmented-panel" role="tabpanel" hidden>
           <div class="glass-media-frame math-related-card">
             <span class="mini-label">Featured E-Book</span>
             <h3>{ebookTitle}</h3>
@@ -290,20 +303,6 @@ const ADSENSE_SLOT = '';
         </div>
       )}
 
-      {/* Popup Quiz Modal */}
-      {chapterQuestions.length > 0 && (
-        <MathQuiz
-          quizId="chapter-quiz-modal"
-          title={`${chapter.data.title} — Master Quiz`}
-          subtitle="8 random questions from this chapter. Submit to view your score and explanations."
-          questions={chapterQuestions}
-          mode="chapter"
-          maxQuestions={8}
-          variant="modal"
-        />
-      )}
-
-      {/* AdSense Slot */}
       {ADSENSE_CLIENT && ADSENSE_SLOT && (
         <aside class="glass-media-frame blog-ad-frame" aria-label="Advertisement">
           <span class="ad-disclosure-label">Advertisement</span>
@@ -321,7 +320,6 @@ const ADSENSE_SLOT = '';
         </aside>
       )}
 
-      {/* Bottom Chapter Navigation */}
       <div class="post-bottom-nav">
         <a href={`/math/${chapter.data.classSlug}/`} class="text-link">
           ← All {classLabel} Chapters
@@ -347,18 +345,18 @@ const ADSENSE_SLOT = '';
   </section>
 
   <script>
-    document.querySelectorAll<HTMLButtonElement>('.excel-tab[data-tab-target]').forEach((tabBtn) => {
+    document.querySelectorAll<HTMLButtonElement>('.segmented-tab[data-tab-target]').forEach((tabBtn) => {
       tabBtn.addEventListener('click', () => {
         const targetId = tabBtn.dataset.tabTarget;
         if (!targetId) return;
 
-        document.querySelectorAll<HTMLButtonElement>('.excel-tab[data-tab-target]').forEach((b) => {
+        document.querySelectorAll<HTMLButtonElement>('.segmented-tab[data-tab-target]').forEach((b) => {
           const active = b === tabBtn;
           b.classList.toggle('is-active', active);
           b.setAttribute('aria-selected', String(active));
         });
 
-        document.querySelectorAll<HTMLElement>('.excel-tab-panel').forEach((panel) => {
+        document.querySelectorAll<HTMLElement>('.segmented-panel').forEach((panel) => {
           const match = panel.id === targetId;
           panel.classList.toggle('is-active', match);
           if (match) panel.removeAttribute('hidden');
