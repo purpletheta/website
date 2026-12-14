@@ -1,22 +1,23 @@
 ---
 /* ==========================================================================
    INTERACTIVE MATH QUIZ COMPONENT (src/components/MathQuiz.astro)
-   - Supports Topic Quizzes (8 fixed questions for that topic)
-   - Supports Chapter Master Quizzes (8 random questions across all topics)
-   - Grades answers immediately in the browser, shows score & explanations
+   - Collapsed by default so the page stays compact & clean
+   - Opens smoothly when the user clicks the top "Quiz" button
+   - Supports Topic Quizzes (8 questions) & Chapter Master Quizzes (8 random)
    ========================================================================== */
 
 export interface QuizQuestion {
   id: string;
   topicSlug: string;
   topicTitle?: string;
-  question: string;       // Plain text or HTML (supports <sup>2</sup>, &radic;, etc.)
-  options: string[];      // 4 multiple-choice options
-  correctIndex: number;   // 0 = A, 1 = B, 2 = C, 3 = D
-  explanation: string;    // Shown after submitting to explain the answer
+  question: string;
+  options: string[];
+  correctIndex: number;
+  explanation: string;
 }
 
 interface Props {
+  quizId?: string;
   title: string;
   subtitle?: string;
   questions: QuizQuestion[];
@@ -25,15 +26,13 @@ interface Props {
 }
 
 const {
+  quizId = `quiz-${Math.random().toString(36).slice(2, 9)}`,
   title,
   subtitle = 'Test your understanding with 8 quick questions.',
   questions = [],
   mode = 'topic',
   maxQuestions = 8,
 } = Astro.props;
-
-// Unique ID so multiple quizzes on a page never clash
-const quizId = `quiz-${Math.random().toString(36).slice(2, 9)}`;
 ---
 
 {questions.length > 0 && (
@@ -43,8 +42,8 @@ const quizId = `quiz-${Math.random().toString(36).slice(2, 9)}`;
     data-mode={mode}
     data-max={maxQuestions}
     aria-label={title}
+    hidden
   >
-    {/* Pass the question bank safely to the browser script */}
     <script
       type="application/json"
       class="quiz-data"
@@ -60,11 +59,16 @@ const quizId = `quiz-${Math.random().toString(36).slice(2, 9)}`;
         <p class="quiz-subtitle">{subtitle}</p>
       </div>
 
-      {mode === 'chapter' && (
-        <button type="button" class="share-btn quiz-shuffle-btn" title="Load a new random set of 8 questions">
-          ↻ New Random 8
+      <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+        {mode === 'chapter' && (
+          <button type="button" class="share-btn quiz-shuffle-btn" title="Load a new random set of 8 questions">
+            ↻ New Random 8
+          </button>
+        )}
+        <button type="button" class="share-btn quiz-close-btn" title="Hide quiz">
+          ✕ Hide Quiz
         </button>
-      )}
+      </div>
     </div>
 
     {/* Questions render dynamically here */}
@@ -84,6 +88,23 @@ const quizId = `quiz-${Math.random().toString(36).slice(2, 9)}`;
 )}
 
 <script>
+  // Wire up any [data-open-quiz="<quizId>"] button on the page to open & scroll to the quiz
+  document.querySelectorAll<HTMLElement>('[data-open-quiz]').forEach((trigger) => {
+    trigger.addEventListener('click', (e) => {
+      e.preventDefault();
+      const targetId = trigger.getAttribute('data-open-quiz');
+      if (!targetId) return;
+      const quizBox = document.getElementById(targetId);
+      if (!quizBox) return;
+
+      const isHidden = quizBox.hasAttribute('hidden');
+      if (isHidden) {
+        quizBox.removeAttribute('hidden');
+      }
+      quizBox.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  });
+
   // Initialize every quiz widget on the page
   document.querySelectorAll<HTMLElement>('.math-quiz-box').forEach((box) => {
     const dataEl = box.querySelector('.quiz-data');
@@ -91,6 +112,7 @@ const quizId = `quiz-${Math.random().toString(36).slice(2, 9)}`;
     const submitBtn = box.querySelector<HTMLButtonElement>('.quiz-submit-btn');
     const resetBtn = box.querySelector<HTMLButtonElement>('.quiz-reset-btn');
     const shuffleBtn = box.querySelector<HTMLButtonElement>('.quiz-shuffle-btn');
+    const closeBtn = box.querySelector<HTMLButtonElement>('.quiz-close-btn');
     const scoreBanner = box.querySelector<HTMLElement>('.quiz-score-banner');
 
     if (!dataEl || !listEl || !submitBtn || !resetBtn || !scoreBanner) return;
@@ -103,7 +125,6 @@ const quizId = `quiz-${Math.random().toString(36).slice(2, 9)}`;
     let activeQuestions: any[] = [];
     let submitted = false;
 
-    // Pick 8 questions (shuffled if chapter mode, ordered if topic mode)
     function selectQuestions() {
       if (mode === 'chapter') {
         const copy = [...allQuestions];
@@ -116,7 +137,6 @@ const quizId = `quiz-${Math.random().toString(36).slice(2, 9)}`;
       return allQuestions.slice(0, maxQuestions);
     }
 
-    // Render the active 8 questions into the card
     function renderQuiz() {
       submitted = false;
       activeQuestions = selectQuestions();
@@ -160,7 +180,6 @@ const quizId = `quiz-${Math.random().toString(36).slice(2, 9)}`;
         .join('');
     }
 
-    // Grade all answers when the student clicks "Check Answers"
     submitBtn.addEventListener('click', () => {
       if (submitted) return;
       submitted = true;
@@ -176,7 +195,6 @@ const quizId = `quiz-${Math.random().toString(36).slice(2, 9)}`;
 
         if (isCorrect) correctCount++;
 
-        // Highlight right and wrong options & lock inputs
         card.querySelectorAll<HTMLElement>('.quiz-option').forEach((optLabel) => {
           const idx = Number(optLabel.dataset.optIndex);
           const input = optLabel.querySelector('input');
@@ -189,7 +207,6 @@ const quizId = `quiz-${Math.random().toString(36).slice(2, 9)}`;
           }
         });
 
-        // Show explanation underneath the question
         const feedbackEl = card.querySelector<HTMLElement>('.quiz-feedback');
         if (feedbackEl) {
           feedbackEl.style.display = 'block';
@@ -215,14 +232,17 @@ const quizId = `quiz-${Math.random().toString(36).slice(2, 9)}`;
 
     resetBtn.addEventListener('click', () => {
       renderQuiz();
-      box.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      box.scrollIntoView({ behavior: 'smooth', block: 'start' });
     });
 
     shuffleBtn?.addEventListener('click', () => {
       renderQuiz();
     });
 
-    // Initial render
+    closeBtn?.addEventListener('click', () => {
+      box.setAttribute('hidden', '');
+    });
+
     renderQuiz();
   });
 </script>
