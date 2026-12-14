@@ -1,8 +1,7 @@
 ---
 /* ==========================================================================
    TOPIC LESSON PAGE (src/pages/math/[classSlug]/[chapterSlug]/[topicSlug].astro)
-   - Excel-style tabs: Lesson | Key Concepts | Downloads & E-Book (highlighted if set)
-   - Quiz opens in a clean popup modal with Submit + Result inside the popup
+   - Segmented capsule navigation tabs: Lesson | Quiz | Downloads (when available)
    ========================================================================== */
 import BaseLayout from '../../../../layouts/BaseLayout.astro';
 import MathQuiz from '../../../../components/MathQuiz.astro';
@@ -163,7 +162,6 @@ const ADSENSE_SLOT = '';
   description={topic.data.description}
   ogImage={topic.data.heroImage || ''}
 >
-  {/* Topic Header + Excel-Style Sheet Tabs & Popup Quiz Trigger */}
   <section class="page-hero blog-post-hero">
     <div class="wrap content-wrap">
       <nav class="breadcrumbs" aria-label="Breadcrumb">
@@ -179,27 +177,27 @@ const ADSENSE_SLOT = '';
       <h1 class="post-title">{topic.data.title}</h1>
       <p class="post-lead">{topic.data.description}</p>
 
-      {/* Excel-Style Tabs + Quiz Popup Button */}
-      <div class="excel-tabs-bar" role="tablist" aria-label="Topic sections">
+      {/* Segmented Capsule Tab Navigation */}
+      <div class="segmented-tabs" role="tablist" aria-label="Topic sections">
         <button
           type="button"
           role="tab"
           aria-selected="true"
-          class="excel-tab is-active"
-          data-tab-target="tp-tab-lesson"
+          class="segmented-tab is-active"
+          data-tab-target="tp-panel-lesson"
         >
-          📖 Lesson
+          Overview
         </button>
 
-        {topic.data.keyConcepts && topic.data.keyConcepts.length > 0 && (
+        {topicQuestions.length > 0 && (
           <button
             type="button"
             role="tab"
             aria-selected="false"
-            class="excel-tab"
-            data-tab-target="tp-tab-concepts"
+            class="segmented-tab"
+            data-tab-target="tp-panel-quiz"
           >
-            💡 Key Concepts ({topic.data.keyConcepts.length})
+            Quiz
           </button>
         )}
 
@@ -208,26 +206,16 @@ const ADSENSE_SLOT = '';
             type="button"
             role="tab"
             aria-selected="false"
-            class="excel-tab is-highlighted"
-            data-tab-target="tp-tab-downloads"
+            class="segmented-tab"
+            data-tab-target="tp-panel-downloads"
           >
-            ⬇️ Downloads & E-Book
-          </button>
-        )}
-
-        {topicQuestions.length > 0 && (
-          <button
-            type="button"
-            class="excel-tab is-quiz-popup"
-            data-open-quiz-modal="topic-quiz-modal"
-          >
-            📝 Quiz (Popup)
+            Downloads
           </button>
         )}
 
         {relatedBlog && (
-          <a href={`/blog/${relatedBlog.id}/`} class="excel-tab is-link">
-            📰 Related Article
+          <a href={`/blog/${relatedBlog.id}/`} class="segmented-tab is-link">
+            Article
           </a>
         )}
       </div>
@@ -301,11 +289,10 @@ const ADSENSE_SLOT = '';
     </div>
   </section>
 
-  {/* Tabbed Topic Body */}
   <section class="section blog-body-section">
     <div class="wrap content-wrap">
-      {/* TAB 1: LESSON (Default Active) */}
-      <div id="tp-tab-lesson" class="excel-tab-panel is-active" role="tabpanel">
+      {/* OVERVIEW / LESSON TAB */}
+      <div id="tp-panel-lesson" class="segmented-panel is-active" role="tabpanel">
         {topic.data.heroImage && (
           <figure class="glass-media-frame post-cover-box post-banner-cropped">
             <img
@@ -315,6 +302,20 @@ const ADSENSE_SLOT = '';
             />
             {topic.data.heroAlt && <figcaption class="media-caption">{topic.data.heroAlt}</figcaption>}
           </figure>
+        )}
+
+        {topic.data.keyConcepts && topic.data.keyConcepts.length > 0 && (
+          <aside class="key-concepts-box" aria-label="Key Concepts">
+            <div class="key-concepts-head">
+              <span class="pill">Key Concepts</span>
+              <strong>What you will learn in this topic</strong>
+            </div>
+            <ul>
+              {topic.data.keyConcepts.map((concept) => (
+                <li set:html={concept} />
+              ))}
+            </ul>
+          </aside>
         )}
 
         <article class="prose blog-prose clearfix">
@@ -337,26 +338,23 @@ const ADSENSE_SLOT = '';
         </article>
       </div>
 
-      {/* TAB 2: KEY CONCEPTS */}
-      {topic.data.keyConcepts && topic.data.keyConcepts.length > 0 && (
-        <div id="tp-tab-concepts" class="excel-tab-panel" role="tabpanel" hidden>
-          <aside class="key-concepts-box" aria-label="Key Concepts">
-            <div class="key-concepts-head">
-              <span class="pill">Key Concepts</span>
-              <strong>Core takeaways for {topic.data.title}</strong>
-            </div>
-            <ul>
-              {topic.data.keyConcepts.map((concept) => (
-                <li set:html={concept} />
-              ))}
-            </ul>
-          </aside>
+      {/* QUIZ TAB */}
+      {topicQuestions.length > 0 && (
+        <div id="tp-panel-quiz" class="segmented-panel" role="tabpanel" hidden>
+          <MathQuiz
+            quizId="topic-tab-quiz"
+            title={`Practice Quiz: ${topic.data.title}`}
+            subtitle="Answer 5 questions one at a time, then submit to view your results."
+            questions={topicQuestions}
+            mode="topic"
+            maxQuestions={5}
+          />
         </div>
       )}
 
-      {/* TAB 3: DOWNLOADS & E-BOOK (Shown when downloadUrl or ebook link exists) */}
+      {/* DOWNLOADS & E-BOOK TAB */}
       {hasDownloadOrEbook && (
-        <div id="tp-tab-downloads" class="excel-tab-panel" role="tabpanel" hidden>
+        <div id="tp-panel-downloads" class="segmented-panel" role="tabpanel" hidden>
           <div class="math-related-grid" style="margin-top: 0;">
             {topic.data.downloadUrl && (
               <div class="glass-media-frame math-related-card">
@@ -389,20 +387,6 @@ const ADSENSE_SLOT = '';
         </div>
       )}
 
-      {/* Popup Quiz Modal */}
-      {topicQuestions.length > 0 && (
-        <MathQuiz
-          quizId="topic-quiz-modal"
-          title={`Practice Quiz: ${topic.data.title}`}
-          subtitle="Answer all 8 questions and click Submit Quiz to see your score and explanations."
-          questions={topicQuestions}
-          mode="topic"
-          maxQuestions={8}
-          variant="modal"
-        />
-      )}
-
-      {/* AdSense Slot */}
       {ADSENSE_CLIENT && ADSENSE_SLOT && (
         <aside class="glass-media-frame blog-ad-frame" aria-label="Advertisement">
           <span class="ad-disclosure-label">Advertisement</span>
@@ -420,7 +404,6 @@ const ADSENSE_SLOT = '';
         </aside>
       )}
 
-      {/* Previous / Next Topic Bar */}
       <nav class="prev-next-bar" aria-label="Topic navigation">
         {prevTopic ? (
           <a
@@ -455,7 +438,6 @@ const ADSENSE_SLOT = '';
     </div>
   </section>
 
-  {/* More Topics & Other Chapters */}
   <section class="section section-soft">
     <div class="wrap content-wrap">
       <div class="section-head" style="margin-bottom: 20px;">
@@ -508,18 +490,18 @@ const ADSENSE_SLOT = '';
   </section>
 
   <script>
-    document.querySelectorAll<HTMLButtonElement>('.excel-tab[data-tab-target]').forEach((tabBtn) => {
+    document.querySelectorAll<HTMLButtonElement>('.segmented-tab[data-tab-target]').forEach((tabBtn) => {
       tabBtn.addEventListener('click', () => {
         const targetId = tabBtn.dataset.tabTarget;
         if (!targetId) return;
 
-        document.querySelectorAll<HTMLButtonElement>('.excel-tab[data-tab-target]').forEach((b) => {
+        document.querySelectorAll<HTMLButtonElement>('.segmented-tab[data-tab-target]').forEach((b) => {
           const active = b === tabBtn;
           b.classList.toggle('is-active', active);
           b.setAttribute('aria-selected', String(active));
         });
 
-        document.querySelectorAll<HTMLElement>('.excel-tab-panel').forEach((panel) => {
+        document.querySelectorAll<HTMLElement>('.segmented-panel').forEach((panel) => {
           const match = panel.id === targetId;
           panel.classList.toggle('is-active', match);
           if (match) panel.removeAttribute('hidden');
