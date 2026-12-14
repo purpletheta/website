@@ -1,7 +1,8 @@
 ---
 /* ==========================================================================
    TOPIC LESSON PAGE (src/pages/math/[classSlug]/[chapterSlug]/[topicSlug].astro)
-   Generates: /math/class-8/squares-and-square-roots/what-is-a-square-number/
+   - Excel-style tabs: Lesson | Key Concepts | Downloads & E-Book (highlighted if set)
+   - Quiz opens in a clean popup modal with Submit + Result inside the popup
    ========================================================================== */
 import BaseLayout from '../../../../layouts/BaseLayout.astro';
 import MathQuiz from '../../../../components/MathQuiz.astro';
@@ -48,11 +49,9 @@ export async function getStaticPaths() {
       .filter((c) => c.data.classSlug === classSlug && (c.id.split('/').pop() || c.id) !== chapterSlug)
       .sort((a, b) => a.data.chapterNumber - b.data.chapterNumber);
 
-    // Related book / e-book (topic-level overrides chapter-level if provided)
     const bookSlug = topic.data.relatedBookSlug || chapter?.data.relatedBookSlug;
     const relatedBook = bookSlug ? books.find((b) => b.id === bookSlug) : undefined;
 
-    // Related blog (shown ONLY when populated on the topic)
     const relatedBlog = topic.data.relatedBlogSlug
       ? blogs.find((b) => b.id === topic.data.relatedBlogSlug)
       : undefined;
@@ -106,13 +105,12 @@ const { Content } = await render(topic);
 const classLabel = CLASS_LABELS[topic.data.classSlug] || topic.data.classSlug;
 const chapterTitle = chapter?.data.title || chapterSlug;
 
-// Resolve E-Book URL (only active when a book slug or direct ebookUrl exists)
 const ebookHref = relatedBook
   ? `/books/${relatedBook.id}/`
   : topic.data.ebookUrl || chapter?.data.ebookUrl || '';
 const ebookTitle = relatedBook ? relatedBook.data.title : 'E-Book';
+const hasDownloadOrEbook = Boolean(topic.data.downloadUrl || ebookHref);
 
-// Auto-calculate reading time from Markdown word count
 const wordCount = topic.body ? topic.body.trim().split(/\s+/).length : 300;
 const readingTime = `${Math.max(1, Math.round(wordCount / 200))} min read`;
 
@@ -156,11 +154,8 @@ const whatsappShareUrl = `https://api.whatsapp.com/send?text=${encodedTitle}%20-
 const xShareUrl = `https://twitter.com/intent/tweet?text=${encodedTitle}&url=${encodedUrl}`;
 const linkedinShareUrl = `https://www.linkedin.com/sharing/share-offsite/?url=${encodedUrl}`;
 
-// ==========================================================================
-// GOOGLE ADSENSE CONFIGURATION (Matches blog/[slug].astro)
-// ==========================================================================
-const ADSENSE_CLIENT = ''; // e.g., 'ca-pub-1234567890123456'
-const ADSENSE_SLOT = '';   // e.g., '9876543210'
+const ADSENSE_CLIENT = '';
+const ADSENSE_SLOT = '';
 ---
 
 <BaseLayout
@@ -168,9 +163,7 @@ const ADSENSE_SLOT = '';   // e.g., '9876543210'
   description={topic.data.description}
   ogImage={topic.data.heroImage || ''}
 >
-  {/* ======================================================================
-       TOPIC HEADER + TOP QUICK-ACTION BAR (Quiz, Downloads, E-Book & Article)
-       ====================================================================== */}
+  {/* Topic Header + Excel-Style Sheet Tabs & Popup Quiz Trigger */}
   <section class="page-hero blog-post-hero">
     <div class="wrap content-wrap">
       <nav class="breadcrumbs" aria-label="Breadcrumb">
@@ -186,46 +179,60 @@ const ADSENSE_SLOT = '';   // e.g., '9876543210'
       <h1 class="post-title">{topic.data.title}</h1>
       <p class="post-lead">{topic.data.description}</p>
 
-      {/* Interactive Quick-Action Bar right below Title & Teaser */}
-      <div class="math-action-bar" role="navigation" aria-label="Topic quick links">
-        {topicQuestions.length > 0 && (
+      {/* Excel-Style Tabs + Quiz Popup Button */}
+      <div class="excel-tabs-bar" role="tablist" aria-label="Topic sections">
+        <button
+          type="button"
+          role="tab"
+          aria-selected="true"
+          class="excel-tab is-active"
+          data-tab-target="tp-tab-lesson"
+        >
+          📖 Lesson
+        </button>
+
+        {topic.data.keyConcepts && topic.data.keyConcepts.length > 0 && (
           <button
             type="button"
-            class="action-pill is-primary"
-            data-open-quiz="topic-practice-quiz"
+            role="tab"
+            aria-selected="false"
+            class="excel-tab"
+            data-tab-target="tp-tab-concepts"
           >
-            📝 Practice Quiz (8 Questions)
+            💡 Key Concepts ({topic.data.keyConcepts.length})
           </button>
         )}
 
-        {/* Downloads link (renders when downloadUrl is set in frontmatter) */}
-        {topic.data.downloadUrl && (
-          <a href={topic.data.downloadUrl} download class="action-pill">
-            ⬇️ {topic.data.downloadLabel}
-          </a>
-        )}
-
-        {/* Highlighted E-Book link (renders ONLY when an e-book link is available) */}
-        {ebookHref && (
-          <a
-            href={ebookHref}
-            target={ebookHref.startsWith('http') ? '_blank' : undefined}
-            rel={ebookHref.startsWith('http') ? 'noopener noreferrer' : undefined}
-            class="action-pill is-ebook"
+        {hasDownloadOrEbook && (
+          <button
+            type="button"
+            role="tab"
+            aria-selected="false"
+            class="excel-tab is-highlighted"
+            data-tab-target="tp-tab-downloads"
           >
-            📘 E-Book: {ebookTitle}
-          </a>
+            ⬇️ Downloads & E-Book
+          </button>
         )}
 
-        {/* Optional Related Blog Article */}
+        {topicQuestions.length > 0 && (
+          <button
+            type="button"
+            class="excel-tab is-quiz-popup"
+            data-open-quiz-modal="topic-quiz-modal"
+          >
+            📝 Quiz (Popup)
+          </button>
+        )}
+
         {relatedBlog && (
-          <a href={`/blog/${relatedBlog.id}/`} class="action-pill">
-            📖 Article: {relatedBlog.data.title}
+          <a href={`/blog/${relatedBlog.id}/`} class="excel-tab is-link">
+            📰 Related Article
           </a>
         )}
       </div>
 
-      {/* Author Card + Date + Auto Reading Time + Share Bar */}
+      {/* Author + Date + Reading Time + Share */}
       <div class="post-meta-bar">
         <div class="author-chip">
           <div class="author-avatar">
@@ -294,71 +301,108 @@ const ADSENSE_SLOT = '';   // e.g., '9876543210'
     </div>
   </section>
 
-  {/* ======================================================================
-       MAIN TOPIC LESSON BODY
-       ====================================================================== */}
+  {/* Tabbed Topic Body */}
   <section class="section blog-body-section">
     <div class="wrap content-wrap">
-      {/* 1. Collapsible Topic Practice Quiz (Opens right at top when clicked) */}
-      {topicQuestions.length > 0 && (
-        <MathQuiz
-          quizId="topic-practice-quiz"
-          title={`Practice Quiz: ${topic.data.title}`}
-          subtitle="Answer all 8 questions and click Check Answers to see your score and explanations."
-          questions={topicQuestions}
-          mode="topic"
-          maxQuestions={8}
-        />
-      )}
-
-      {/* 2. Optional Cropped Banner Image */}
-      {topic.data.heroImage && (
-        <figure class="glass-media-frame post-cover-box post-banner-cropped">
-          <img
-            src={topic.data.heroImage}
-            alt={topic.data.heroAlt || topic.data.title}
-            loading="eager"
-          />
-          {topic.data.heroAlt && <figcaption class="media-caption">{topic.data.heroAlt}</figcaption>}
-        </figure>
-      )}
-
-      {/* 3. Key Concepts Summary Box */}
-      {topic.data.keyConcepts && topic.data.keyConcepts.length > 0 && (
-        <aside class="key-concepts-box" aria-label="Key Concepts">
-          <div class="key-concepts-head">
-            <span class="pill">Key Concepts</span>
-            <strong>What you will learn in this topic</strong>
-          </div>
-          <ul>
-            {topic.data.keyConcepts.map((concept) => (
-              <li set:html={concept} />
-            ))}
-          </ul>
-        </aside>
-      )}
-
-      {/* 4. Lesson Content + Optional 50% Floated Video Lesson */}
-      <article class="prose blog-prose clearfix">
-        {videoInfo.embedUrl && (
-          <figure class="glass-media-frame post-video-float">
-            <div class:list={['responsive-video-wrap', videoInfo.isShort && 'is-short-video']}>
-              <iframe
-                src={videoInfo.embedUrl}
-                title={`Video lesson: ${topic.data.title}`}
-                loading="lazy"
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                allowfullscreen
-              ></iframe>
-            </div>
-            <figcaption class="media-caption">▶ Video lesson</figcaption>
+      {/* TAB 1: LESSON (Default Active) */}
+      <div id="tp-tab-lesson" class="excel-tab-panel is-active" role="tabpanel">
+        {topic.data.heroImage && (
+          <figure class="glass-media-frame post-cover-box post-banner-cropped">
+            <img
+              src={topic.data.heroImage}
+              alt={topic.data.heroAlt || topic.data.title}
+              loading="eager"
+            />
+            {topic.data.heroAlt && <figcaption class="media-caption">{topic.data.heroAlt}</figcaption>}
           </figure>
         )}
 
-        <Content />
-      </article>
+        <article class="prose blog-prose clearfix">
+          {videoInfo.embedUrl && (
+            <figure class="glass-media-frame post-video-float">
+              <div class:list={['responsive-video-wrap', videoInfo.isShort && 'is-short-video']}>
+                <iframe
+                  src={videoInfo.embedUrl}
+                  title={`Video lesson: ${topic.data.title}`}
+                  loading="lazy"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                  allowfullscreen
+                ></iframe>
+              </div>
+              <figcaption class="media-caption">▶ Video lesson</figcaption>
+            </figure>
+          )}
 
-      {/* 5. Single Google AdSense Slot */}
+          <Content />
+        </article>
+      </div>
+
+      {/* TAB 2: KEY CONCEPTS */}
+      {topic.data.keyConcepts && topic.data.keyConcepts.length > 0 && (
+        <div id="tp-tab-concepts" class="excel-tab-panel" role="tabpanel" hidden>
+          <aside class="key-concepts-box" aria-label="Key Concepts">
+            <div class="key-concepts-head">
+              <span class="pill">Key Concepts</span>
+              <strong>Core takeaways for {topic.data.title}</strong>
+            </div>
+            <ul>
+              {topic.data.keyConcepts.map((concept) => (
+                <li set:html={concept} />
+              ))}
+            </ul>
+          </aside>
+        </div>
+      )}
+
+      {/* TAB 3: DOWNLOADS & E-BOOK (Shown when downloadUrl or ebook link exists) */}
+      {hasDownloadOrEbook && (
+        <div id="tp-tab-downloads" class="excel-tab-panel" role="tabpanel" hidden>
+          <div class="math-related-grid" style="margin-top: 0;">
+            {topic.data.downloadUrl && (
+              <div class="glass-media-frame math-related-card">
+                <span class="mini-label">Study Download</span>
+                <h3>{topic.data.downloadLabel}</h3>
+                <p>Download the practice sheet or reference notes for this topic.</p>
+                <a href={topic.data.downloadUrl} download class="button" style="width: fit-content;">
+                  Download File →
+                </a>
+              </div>
+            )}
+
+            {ebookHref && (
+              <div class="glass-media-frame math-related-card">
+                <span class="mini-label">Related E-Book</span>
+                <h3>{ebookTitle}</h3>
+                {relatedBook && <p>{relatedBook.data.description}</p>}
+                <a
+                  href={ebookHref}
+                  target={ebookHref.startsWith('http') ? '_blank' : undefined}
+                  rel={ebookHref.startsWith('http') ? 'noopener noreferrer' : undefined}
+                  class="button"
+                  style="width: fit-content;"
+                >
+                  Open E-Book →
+                </a>
+              </div>
+            )}
+          </div>
+        </div>
+      )}
+
+      {/* Popup Quiz Modal */}
+      {topicQuestions.length > 0 && (
+        <MathQuiz
+          quizId="topic-quiz-modal"
+          title={`Practice Quiz: ${topic.data.title}`}
+          subtitle="Answer all 8 questions and click Submit Quiz to see your score and explanations."
+          questions={topicQuestions}
+          mode="topic"
+          maxQuestions={8}
+          variant="modal"
+        />
+      )}
+
+      {/* AdSense Slot */}
       {ADSENSE_CLIENT && ADSENSE_SLOT && (
         <aside class="glass-media-frame blog-ad-frame" aria-label="Advertisement">
           <span class="ad-disclosure-label">Advertisement</span>
@@ -376,7 +420,7 @@ const ADSENSE_SLOT = '';   // e.g., '9876543210'
         </aside>
       )}
 
-      {/* 6. Previous / Next Topic Navigation Bar */}
+      {/* Previous / Next Topic Bar */}
       <nav class="prev-next-bar" aria-label="Topic navigation">
         {prevTopic ? (
           <a
@@ -411,9 +455,7 @@ const ADSENSE_SLOT = '';   // e.g., '9876543210'
     </div>
   </section>
 
-  {/* ======================================================================
-       MORE TOPICS IN THIS CHAPTER & OTHER CHAPTERS DIRECTORY
-       ====================================================================== */}
+  {/* More Topics & Other Chapters */}
   <section class="section section-soft">
     <div class="wrap content-wrap">
       <div class="section-head" style="margin-bottom: 20px;">
@@ -466,6 +508,26 @@ const ADSENSE_SLOT = '';   // e.g., '9876543210'
   </section>
 
   <script>
+    document.querySelectorAll<HTMLButtonElement>('.excel-tab[data-tab-target]').forEach((tabBtn) => {
+      tabBtn.addEventListener('click', () => {
+        const targetId = tabBtn.dataset.tabTarget;
+        if (!targetId) return;
+
+        document.querySelectorAll<HTMLButtonElement>('.excel-tab[data-tab-target]').forEach((b) => {
+          const active = b === tabBtn;
+          b.classList.toggle('is-active', active);
+          b.setAttribute('aria-selected', String(active));
+        });
+
+        document.querySelectorAll<HTMLElement>('.excel-tab-panel').forEach((panel) => {
+          const match = panel.id === targetId;
+          panel.classList.toggle('is-active', match);
+          if (match) panel.removeAttribute('hidden');
+          else panel.setAttribute('hidden', '');
+        });
+      });
+    });
+
     const copyBtn = document.getElementById('copyTopicLinkBtn');
     copyBtn?.addEventListener('click', async () => {
       const url = copyBtn.getAttribute('data-url') || window.location.href;
