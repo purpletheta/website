@@ -99,6 +99,7 @@ const mathChapters = defineCollection({
 
     // Optional related Book & Blog (use the file slug, e.g., "why-square-numbers")
     relatedBookSlug: z.string().optional(),
+    ebookUrl: z.string().optional(),          // Optional direct e-book URL
     relatedBlogSlug: z.string().optional(),
 
     // Optional path to this chapter's quiz JSON inside src/data/quizzes/
@@ -135,6 +136,10 @@ const mathTopics = defineCollection({
     // Key Concepts box shown prominently on the topic page (supports LaTeX!)
     keyConcepts: z.array(z.string()).default([]),
 
+   // Optional Downloadable PDF / Worksheet (e.g., "/downloads/class-8/squares-worksheet.pdf")
+    downloadUrl: z.string().optional(),
+    downloadLabel: z.string().default('Download Worksheet (PDF)'),
+    
     // Optional Related Book & Blog (leave empty if none; inherits chapter book if blank)
     relatedBookSlug: z.string().optional(),
     relatedBlogSlug: z.string().optional(),
