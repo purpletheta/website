@@ -1,9 +1,11 @@
 ---
 /* ==========================================================================
    INTERACTIVE MATH QUIZ COMPONENT (src/components/MathQuiz.astro)
-   - Supports popup modal mode (default when opened via [data-open-quiz-modal])
-     with submit, score banner, retry, and close button right inside the popup.
-   - Also supports inline rendering when variant="inline".
+   - Inline tab experience (no popup, no close button)
+   - Shows 1 question at a time (5 questions per quiz session)
+   - Supports Previous & Next navigation, allows skipping unanswered questions
+   - Shows full Results view with correct, wrong, and unanswered items + explanation
+   - Reshuffles from question bank on Retake (both Topic & Chapter)
    ========================================================================== */
 
 export interface QuizQuestion {
@@ -23,276 +25,278 @@ interface Props {
   questions: QuizQuestion[];
   mode: 'topic' | 'chapter';
   maxQuestions?: number;
-  variant?: 'modal' | 'inline';
 }
 
 const {
   quizId = `quiz-${Math.random().toString(36).slice(2, 9)}`,
   title,
-  subtitle = 'Test your understanding with 8 quick questions.',
+  subtitle = 'Answer 5 questions one at a time, then submit to review your results.',
   questions = [],
   mode = 'topic',
-  maxQuestions = 8,
-  variant = 'modal',
+  maxQuestions = 5,
 } = Astro.props;
-
-const isModal = variant === 'modal';
 ---
 
 {questions.length > 0 && (
-  <div
-    class:list={['math-quiz-wrapper', isModal && 'quiz-modal-backdrop']}
+  <section
+    class="glass-media-frame math-quiz-box"
     id={quizId}
-    data-variant={variant}
-    role={isModal ? 'dialog' : undefined}
-    aria-modal={isModal ? 'true' : undefined}
+    data-mode={mode}
+    data-max={maxQuestions}
     aria-label={title}
-    hidden={isModal ? true : undefined}
   >
-    <section
-      class:list={['glass-media-frame math-quiz-box', isModal && 'quiz-modal-card']}
-      data-mode={mode}
-      data-max={maxQuestions}
-    >
-      <script
-        type="application/json"
-        class="quiz-data"
-        set:html={JSON.stringify(questions)}
-      />
+    <script
+      type="application/json"
+      class="quiz-data"
+      set:html={JSON.stringify(questions)}
+    />
 
-      <div class="quiz-header">
-        <div>
-          <span class="eyebrow" style="margin-bottom: 10px;">
-            {mode === 'chapter'
-              ? 'Chapter Master Quiz · 8 Random Questions'
-              : 'Topic Practice Quiz · 8 Questions'}
-          </span>
-          <h2 class="quiz-title">{title}</h2>
-          <p class="quiz-subtitle">{subtitle}</p>
-        </div>
-
-        <div class="quiz-header-actions">
-          {mode === 'chapter' && (
-            <button
-              type="button"
-              class="share-btn quiz-shuffle-btn"
-              title="Load a new random set of 8 questions"
-            >
-              ↻ New Random 8
-            </button>
-          )}
-          {isModal && (
-            <button
-              type="button"
-              class="share-btn quiz-close-btn"
-              aria-label="Close quiz popup"
-            >
-              ✕ Close
-            </button>
-          )}
-        </div>
+    <div class="quiz-header">
+      <div>
+        <span class="eyebrow" style="margin-bottom: 10px;">
+          {mode === 'chapter'
+            ? `Chapter Master Quiz · ${maxQuestions} Questions`
+            : `Topic Practice Quiz · ${maxQuestions} Questions`}
+        </span>
+        <h2 class="quiz-title">{title}</h2>
+        <p class="quiz-subtitle">{subtitle}</p>
       </div>
+    </div>
 
-      {/* Questions render dynamically here */}
-      <div class="quiz-questions-list"></div>
+    {/* Active single-question or results stage */}
+    <div class="quiz-stage"></div>
 
-      {/* Submit / Reset Controls & Score Banner inside Popup/Card */}
-      <div class="quiz-footer">
-        <div class="quiz-actions">
-          <button type="button" class="button quiz-submit-btn">Submit Quiz</button>
-          <button type="button" class="share-btn quiz-reset-btn" style="display: none;">
-            Try Again
-          </button>
-          {isModal && (
-            <button type="button" class="share-btn quiz-close-footer-btn">
-              Close Popup
-            </button>
-          )}
-        </div>
-        <div class="quiz-score-banner" aria-live="polite"></div>
+    {/* Navigation & Submit / Retake Controls */}
+    <div class="quiz-footer">
+      <div class="quiz-nav-group">
+        <button type="button" class="share-btn quiz-prev-btn">← Previous</button>
+        <button type="button" class="share-btn quiz-next-btn">Next →</button>
+        <button type="button" class="button quiz-submit-btn">Submit Quiz</button>
+        <button type="button" class="button quiz-retake-btn" style="display: none;">
+          ↻ Retake Quiz (Shuffle)
+        </button>
       </div>
-    </section>
-  </div>
+      <div class="quiz-progress-label" aria-live="polite"></div>
+    </div>
+  </section>
 )}
 
 <script>
-  // Open quiz popup when any [data-open-quiz-modal="<id>"] button is clicked
-  document.querySelectorAll<HTMLElement>('[data-open-quiz-modal]').forEach((trigger) => {
-    trigger.addEventListener('click', (e) => {
-      e.preventDefault();
-      const targetId = trigger.getAttribute('data-open-quiz-modal');
-      if (!targetId) return;
-      const modalEl = document.getElementById(targetId);
-      if (!modalEl) return;
+  document.querySelectorAll<HTMLElement>('.math-quiz-box').forEach((box) => {
+    const dataEl = box.querySelector('.quiz-data');
+    const stageEl = box.querySelector<HTMLElement>('.quiz-stage');
+    const prevBtn = box.querySelector<HTMLButtonElement>('.quiz-prev-btn');
+    const nextBtn = box.querySelector<HTMLButtonElement>('.quiz-next-btn');
+    const submitBtn = box.querySelector<HTMLButtonElement>('.quiz-submit-btn');
+    const retakeBtn = box.querySelector<HTMLButtonElement>('.quiz-retake-btn');
+    const progressEl = box.querySelector<HTMLElement>('.quiz-progress-label');
 
-      modalEl.removeAttribute('hidden');
-      document.body.style.overflow = 'hidden';
-      modalEl.scrollTop = 0;
-    });
-  });
+    if (!dataEl || !stageEl || !prevBtn || !nextBtn || !submitBtn || !retakeBtn || !progressEl) {
+      return;
+    }
 
-  // Initialize every quiz instance
-  document.querySelectorAll<HTMLElement>('.math-quiz-wrapper').forEach((wrapper) => {
-    const box = wrapper.querySelector<HTMLElement>('.math-quiz-box');
-    const dataEl = wrapper.querySelector('.quiz-data');
-    const listEl = wrapper.querySelector('.quiz-questions-list');
-    const submitBtn = wrapper.querySelector<HTMLButtonElement>('.quiz-submit-btn');
-    const resetBtn = wrapper.querySelector<HTMLButtonElement>('.quiz-reset-btn');
-    const shuffleBtn = wrapper.querySelector<HTMLButtonElement>('.quiz-shuffle-btn');
-    const closeBtns = wrapper.querySelectorAll<HTMLButtonElement>('.quiz-close-btn, .quiz-close-footer-btn');
-    const scoreBanner = wrapper.querySelector<HTMLElement>('.quiz-score-banner');
-    const isModal = wrapper.dataset.variant === 'modal';
-
-    if (!box || !dataEl || !listEl || !submitBtn || !resetBtn || !scoreBanner) return;
-
-    const allQuestions = JSON.parse(dataEl.textContent || '[]');
+    const questionBank: any[] = JSON.parse(dataEl.textContent || '[]');
     const mode = box.dataset.mode || 'topic';
-    const maxQuestions = Number(box.dataset.max || 8);
-    const quizUid = wrapper.id;
+    const maxQuestions = Number(box.dataset.max || 5);
+    const quizUid = box.id;
 
-    let activeQuestions: any[] = [];
-    let submitted = false;
+    let sessionQuestions: any[] = [];
+    let answers: number[] = []; // -1 means unanswered
+    let currentIndex = 0;
+    let isSubmitted = false;
 
-    function closePopup() {
-      if (!isModal) return;
-      wrapper.setAttribute('hidden', '');
-      document.body.style.overflow = '';
-    }
-
-    function selectQuestions() {
-      if (mode === 'chapter') {
-        const copy = [...allQuestions];
-        for (let i = copy.length - 1; i > 0; i--) {
-          const j = Math.floor(Math.random() * (i + 1));
-          [copy[i], copy[j]] = [copy[j], copy[i]];
-        }
-        return copy.slice(0, maxQuestions);
+    function shuffleArray(items: any[]) {
+      const copy = [...items];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
       }
-      return allQuestions.slice(0, maxQuestions);
+      return copy;
     }
 
-    function renderQuiz() {
-      submitted = false;
-      activeQuestions = selectQuestions();
-      scoreBanner!.innerHTML = '';
-      scoreBanner!.className = 'quiz-score-banner';
+    function startSession(shouldShuffle: boolean) {
+      isSubmitted = false;
+      currentIndex = 0;
+      const pool = shouldShuffle ? shuffleArray(questionBank) : [...questionBank];
+      sessionQuestions = pool.slice(0, Math.min(maxQuestions, pool.length));
+      answers = new Array(sessionQuestions.length).fill(-1);
+
+      prevBtn!.style.display = 'inline-flex';
+      nextBtn!.style.display = 'inline-flex';
       submitBtn!.style.display = 'inline-flex';
-      resetBtn!.style.display = 'none';
+      retakeBtn!.style.display = 'none';
 
-      listEl!.innerHTML = activeQuestions
-        .map((q, qIndex) => {
+      renderQuestion();
+    }
+
+    function renderQuestion() {
+      const q = sessionQuestions[currentIndex];
+      if (!q) return;
+
+      const letters = ['A', 'B', 'C', 'D'];
+      const selectedOpt = answers[currentIndex];
+
+      const topicBadge =
+        mode === 'chapter' && q.topicTitle
+          ? `<span class="quiz-topic-badge">${q.topicTitle}</span>`
+          : '';
+
+      const optionsHtml = q.options
+        .map((opt: string, optIdx: number) => {
+          const checkedAttr = selectedOpt === optIdx ? 'checked' : '';
+          const selectedClass = selectedOpt === optIdx ? 'is-selected' : '';
+          return `
+            <label class="quiz-option ${selectedClass}" data-opt-index="${optIdx}">
+              <input
+                type="radio"
+                name="${quizUid}-q-${currentIndex}"
+                value="${optIdx}"
+                ${checkedAttr}
+              />
+              <span class="quiz-opt-letter">${letters[optIdx] || optIdx + 1}</span>
+              <span class="quiz-opt-text">${opt}</span>
+            </label>
+          `;
+        })
+        .join('');
+
+      stageEl!.innerHTML = `
+        <div class="quiz-question-card">
+          <div class="quiz-q-top">
+            <span class="quiz-q-num">Question ${currentIndex + 1} of ${sessionQuestions.length}</span>
+            ${topicBadge}
+          </div>
+          <p class="quiz-q-text">${q.question}</p>
+          <div class="quiz-options-grid">${optionsHtml}</div>
+        </div>
+      `;
+
+      // Record answer selection without blocking navigation if skipped
+      stageEl!.querySelectorAll<HTMLInputElement>('input[type="radio"]').forEach((radio) => {
+        radio.addEventListener('change', () => {
+          answers[currentIndex] = Number(radio.value);
+          stageEl!.querySelectorAll<HTMLElement>('.quiz-option').forEach((lbl) => {
+            lbl.classList.toggle('is-selected', Number(lbl.dataset.optIndex) === answers[currentIndex]);
+          });
+          updateProgress();
+        });
+      });
+
+      prevBtn!.disabled = currentIndex === 0;
+      nextBtn!.disabled = currentIndex === sessionQuestions.length - 1;
+      updateProgress();
+    }
+
+    function updateProgress() {
+      const answeredCount = answers.filter((a) => a !== -1).length;
+      const unansweredCount = sessionQuestions.length - answeredCount;
+      progressEl!.textContent = `Answered: ${answeredCount}/${sessionQuestions.length} · Unanswered: ${unansweredCount}`;
+    }
+
+    function renderResults() {
+      isSubmitted = true;
+
+      let correctCount = 0;
+      let wrongCount = 0;
+      let unansweredCount = 0;
+
+      const itemsHtml = sessionQuestions
+        .map((q, idx) => {
+          const chosen = answers[idx];
           const letters = ['A', 'B', 'C', 'D'];
-          const optionsHtml = q.options
-            .map(
-              (opt: string, optIndex: number) => `
-              <label class="quiz-option" data-opt-index="${optIndex}">
-                <input type="radio" name="${quizUid}-q-${qIndex}" value="${optIndex}" />
-                <span class="quiz-opt-letter">${letters[optIndex] || optIndex + 1}</span>
-                <span class="quiz-opt-text">${opt}</span>
-              </label>
-            `
-            )
-            .join('');
+          let status = 'unanswered';
+          let statusLabel = 'Unanswered';
 
-          const topicTag =
-            mode === 'chapter' && q.topicTitle
-              ? `<span class="quiz-topic-badge">${q.topicTitle}</span>`
-              : '';
+          if (chosen === -1) {
+            unansweredCount++;
+          } else if (chosen === q.correctIndex) {
+            correctCount++;
+            status = 'correct';
+            statusLabel = '✓ Correct';
+          } else {
+            wrongCount++;
+            status = 'wrong';
+            statusLabel = '✕ Wrong';
+          }
+
+          const userAnswerText =
+            chosen === -1
+              ? 'No option selected'
+              : `${letters[chosen]}. ${q.options[chosen]}`;
+          const correctAnswerText = `${letters[q.correctIndex]}. ${q.options[q.correctIndex]}`;
 
           return `
-            <div class="quiz-question-card" data-q-index="${qIndex}">
-              <div class="quiz-q-top">
-                <span class="quiz-q-num">Question ${qIndex + 1} of ${activeQuestions.length}</span>
-                ${topicTag}
+            <div class="quiz-result-item is-${status}">
+              <div class="quiz-result-top">
+                <span class="quiz-q-num">Question ${idx + 1}</span>
+                <span class="quiz-result-badge is-${status}">${statusLabel}</span>
               </div>
-              <p class="quiz-q-text">${q.question}</p>
-              <div class="quiz-options-grid">${optionsHtml}</div>
-              <div class="quiz-feedback" style="display: none;"></div>
+              <p class="quiz-q-text" style="margin-bottom: 8px;">${q.question}</p>
+              <p class="quiz-result-meta">
+                <strong>Your Answer:</strong> ${userAnswerText}<br />
+                <strong>Correct Answer:</strong> ${correctAnswerText}
+              </p>
+              ${q.explanation ? `<p class="quiz-result-explanation"><strong>Explanation:</strong> ${q.explanation}</p>` : ''}
             </div>
           `;
         })
         .join('');
+
+      const total = sessionQuestions.length;
+      const percentage = total > 0 ? Math.round((correctCount / total) * 100) : 0;
+
+      stageEl!.innerHTML = `
+        <div class="quiz-results-panel">
+          <div class="quiz-score-summary">
+            <div>
+              <span class="eyebrow" style="margin-bottom: 6px;">Quiz Results</span>
+              <h3 style="margin: 0; font-family: 'Manrope', sans-serif; font-size: 22px;">
+                Score: ${correctCount} / ${total} (${percentage}%)
+              </h3>
+            </div>
+            <div class="quiz-counts-row">
+              <span class="count-pill is-correct">Correct: ${correctCount}</span>
+              <span class="count-pill is-wrong">Wrong: ${wrongCount}</span>
+              <span class="count-pill is-unanswered">Unanswered: ${unansweredCount}</span>
+            </div>
+          </div>
+          <div class="quiz-results-list">${itemsHtml}</div>
+        </div>
+      `;
+
+      prevBtn!.style.display = 'none';
+      nextBtn!.style.display = 'none';
+      submitBtn!.style.display = 'none';
+      retakeBtn!.style.display = 'inline-flex';
+      progressEl!.textContent = `Completed · ${correctCount} Correct, ${wrongCount} Wrong, ${unansweredCount} Unanswered`;
     }
+
+    prevBtn.addEventListener('click', () => {
+      if (currentIndex > 0) {
+        currentIndex--;
+        renderQuestion();
+      }
+    });
+
+    nextBtn.addEventListener('click', () => {
+      if (currentIndex < sessionQuestions.length - 1) {
+        currentIndex++;
+        renderQuestion();
+      }
+    });
 
     submitBtn.addEventListener('click', () => {
-      if (submitted) return;
-      submitted = true;
-
-      let correctCount = 0;
-      const cards = listEl.querySelectorAll<HTMLElement>('.quiz-question-card');
-
-      cards.forEach((card, qIndex) => {
-        const q = activeQuestions[qIndex];
-        const selectedInput = card.querySelector<HTMLInputElement>('input[type="radio"]:checked');
-        const chosenIndex = selectedInput ? Number(selectedInput.value) : -1;
-        const isCorrect = chosenIndex === q.correctIndex;
-
-        if (isCorrect) correctCount++;
-
-        card.querySelectorAll<HTMLElement>('.quiz-option').forEach((optLabel) => {
-          const idx = Number(optLabel.dataset.optIndex);
-          const input = optLabel.querySelector('input');
-          if (input) input.disabled = true;
-
-          if (idx === q.correctIndex) {
-            optLabel.classList.add('is-correct');
-          } else if (idx === chosenIndex && !isCorrect) {
-            optLabel.classList.add('is-wrong');
-          }
-        });
-
-        const feedbackEl = card.querySelector<HTMLElement>('.quiz-feedback');
-        if (feedbackEl) {
-          feedbackEl.style.display = 'block';
-          feedbackEl.className = `quiz-feedback ${isCorrect ? 'feedback-correct' : 'feedback-wrong'}`;
-          const statusText =
-            chosenIndex === -1
-              ? 'Not answered'
-              : isCorrect
-              ? '✓ Correct!'
-              : '✕ Incorrect';
-          feedbackEl.innerHTML = `<strong>${statusText}</strong> ${q.explanation || ''}`;
-        }
-      });
-
-      const total = activeQuestions.length;
-      const percent = Math.round((correctCount / total) * 100);
-      scoreBanner.className = 'quiz-score-banner is-visible';
-      scoreBanner.innerHTML = `Result: <strong>${correctCount} / ${total}</strong> (${percent}%)`;
-
-      submitBtn.style.display = 'none';
-      resetBtn.style.display = 'inline-flex';
-      if (isModal) wrapper.scrollTop = 0;
+      renderResults();
+      box.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
     });
 
-    resetBtn.addEventListener('click', () => {
-      renderQuiz();
-      if (isModal) wrapper.scrollTop = 0;
+    // Always reshuffle from the question bank when Retake is clicked (Topic & Chapter)
+    retakeBtn.addEventListener('click', () => {
+      startSession(true);
+      box.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
     });
 
-    shuffleBtn?.addEventListener('click', () => {
-      renderQuiz();
-    });
-
-    closeBtns.forEach((btn) => btn.addEventListener('click', closePopup));
-
-    // Close when clicking the dark backdrop outside the quiz card
-    if (isModal) {
-      wrapper.addEventListener('click', (e) => {
-        if (e.target === wrapper) closePopup();
-      });
-    }
-
-    renderQuiz();
-  });
-
-  // Allow Escape key to close any open quiz modal
-  document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape') {
-      document.querySelectorAll<HTMLElement>('.quiz-modal-backdrop:not([hidden])').forEach((el) => {
-        el.setAttribute('hidden', '');
-        document.body.style.overflow = '';
-      });
-    }
+    // Topic starts in order on first load; Chapter shuffles from the start
+    startSession(mode === 'chapter');
   });
 </script>
