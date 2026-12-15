@@ -4,6 +4,15 @@ description: "Understand square numbers, their visual geometry, key digit patter
 classSlug: "class-8"
 chapterNumber: 1
 
+# Optional Downloadable PDF / Worksheet
+# downloadUrl: "/downloads/class-8/squares-worksheet.pdf"
+# downloadLabel: "Download Worksheet (PDF)"
+
+# Optional Related Book & Blog
+# relatedBookSlug: "your-book-slug"
+# ebookUrl: ""
+relatedBlogSlug: "why-square-numbers"
+
 # Optional banner image (uncomment once you upload an image to public/images/math/...)
 # heroImage: "/images/math/class-8/squares-and-square-roots/banner.jpg"
 # heroAlt: "Geometric square grids illustrating square numbers"
