@@ -1982,11 +1982,20 @@ a:hover {
   color: var(--ink);
 }
 
-/* Ensure KaTeX display formulas scroll cleanly on narrow mobile screens */
+/* Center KaTeX display formulas and scroll cleanly on narrow mobile screens */
 .katex-display {
+  display: block;
+  width: 100%;
+  text-align: center;
   overflow-x: auto;
   overflow-y: hidden;
   padding: 6px 0;
+  margin: 12px 0;
+}
+
+.katex-display > .katex {
+  display: inline-block;
+  text-align: center;
 }
 
 @media (max-width: 680px) {
