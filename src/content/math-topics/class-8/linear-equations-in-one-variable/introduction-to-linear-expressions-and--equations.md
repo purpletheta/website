@@ -1,16 +1,15 @@
 ---
-title: "Properties & Patterns of Square Numbers"
-description: "Learn the units-digit rule, ending zeros pattern, and how consecutive odd numbers add up to form every perfect square."
+title: "Introduction to Linear Expressions & Equations"
+description: "What you'll learn: The core difference between an algebraic expression and an equation, the power rule of variables (degree 1), and how the Balance Scale Principle keeps equations in equilibrium."
 classSlug: "class-8"
-chapterSlug: "squares-and-square-roots"
-topicOrder: 2
+chapterSlug: "linear-equations-in-one-variable"
+topicOrder: 1
 pubDate: 2026-12-05
 
 keyConcepts:
-  - "Every perfect square ends only in the digits <strong>0, 1, 4, 5, 6, or 9</strong>."
-  - "Any number ending in <strong>2, 3, 7, or 8</strong> can never be a perfect square."
-  - "A square number always ends with an <strong>even number of zeros</strong> (for example, $10^2 = 100$, $20^2 = 400$)."
-  - "The sum of the first $n$ odd natural numbers is always equal to $n^2$."
+  - "<strong>Linear Expression:</strong> A combination of numbers, variables, and operators <strong>without an equals sign</strong>, where the variable's highest power is <strong>1</strong>. If the power is greater than 1, it is <strong>not linear</strong>."
+  - "<strong>Linear Equation:</strong> An algebraic statement with an <strong>equals sign (=)</strong> showing that the <strong>Left-Hand Side (LHS)</strong> and <strong>Right-Hand Side (RHS)</strong> are equal."
+  - "<strong>The Balance Principle:</strong> An equation functions like a <strong>balance scale</strong>. To <strong>isolate the variable</strong>, you must perform the <strong>exact same arithmetic operation on both sides</strong>."
 
 draft: false
 ---
