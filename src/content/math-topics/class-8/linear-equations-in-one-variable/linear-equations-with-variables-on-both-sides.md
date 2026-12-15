@@ -1,13 +1,12 @@
 ---
-title: "Introduction to Linear Expressions & Equations"
-description: "You will learn the core difference between an algebraic expression and an equation, the power rule of variables (degree 1), and how the Balance Scale Principle keeps equations in equilibrium."
+title: "Linear Equations with Variables on Both Sides"
+description: "Master linear equations with variables on both sides! Learn how to group terms, clear fractional denominators using LCM, and keep your equations perfectly balanced."
 classSlug: "class-8"
 chapterSlug: "linear-equations-in-one-variable"
-topicOrder: 1
-pubDate: 2026-12-05
+topicOrder: 2
+pubDate: 2026-12-15
 
-keyConcepts:
-  - "<strong>Linear Expression:</strong> A combination of numbers, variables, and operators <strong>without an equals sign</strong>, where the variable's highest power is <strong>1</strong>. If the power is greater than 1, it is <strong>not linear</strong>."
+key Concepts:
   - "<strong>Linear Equation:</strong> An algebraic statement with an <strong>equals sign (=)</strong> showing that the <strong>Left-Hand Side (LHS)</strong> and <strong>Right-Hand Side (RHS)</strong> are equal."
   - "<strong>The Balance Principle:</strong> An equation functions like a <strong>balance scale</strong>. To <strong>isolate the variable</strong>, you must perform the <strong>exact same arithmetic operation on both sides</strong>."
 
