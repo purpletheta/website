@@ -1,6 +1,6 @@
 ---
 title: "Linear Equations in One Variable"
-description: "Learn how to solve mathematical puzzles by finding the value of an unknown variable. Master everything from simple one-step equations to complex algebraic fractions with brackets."
+description: "Solve mathematical puzzles by finding the value of an unknown variable. Master everything from simple one-step equations to complex algebraic fractions with brackets."
 classSlug: "class-8"
 chapterNumber: 1
 
