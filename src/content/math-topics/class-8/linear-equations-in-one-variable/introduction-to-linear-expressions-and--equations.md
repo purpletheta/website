@@ -14,51 +14,37 @@ keyConcepts:
 draft: false
 ---
 
-## 1. The Units Digit Rule
+## What is a Linear Expression?
 
-Look closely at the last digit of the squares from $1^2$ to $10^2$:
+A linear expression is a combination of numbers, variables, and operators that **does not contain an equals sign**. In any linear expression, the **highest power of the variable is strictly 1**.
 
-* $1^2 = 1$ and $9^2 = 81$ $\rightarrow$ both end in **$1$**
-* $2^2 = 4$ and $8^2 = 64$ $\rightarrow$ both end in **$4$**
-* $3^2 = 9$ and $7^2 = 49$ $\rightarrow$ both end in **$9$**
-* $4^2 = 16$ and $6^2 = 36$ $\rightarrow$ both end in **$6$**
-* $5^2 = 25$ $\rightarrow$ ends in **$5$**
-* $10^2 = 100$ $\rightarrow$ ends in **$0$**
+* Linear Expression Examples: $5x$, $8y - 7$, and $\frac{3}{2}(z - 1) + 7$.
+* Non-Examples: Expressions where the variable power is greater than 1 (such as $x^2 - 5$, $7 + y^2$, or $z^2 + z^3 + 1$) are not linear2
 
 No matter how large a whole number is, its square can **never** end in **$2, 3, 7,$ or $8$**. That gives you an instant shortcut to rule out non-squares like $1,057$ or $7,928$ without calculating anything!
 
-## 2. Even Number of Trailing Zeros
+## What is a Linear Equation?
 
-When you square a number ending in zero, the number of zeros doubles:
+An **algebraic equation** contains an **equality sign (=)** showing that the Left-Hand Side (LHS) and Right-Hand Side (RHS) are equal, acting just like a **balance scale**.
 
-$$
-10^2 = 100 \quad (2\text{ zeros})
-$$
+* **LHS (Left-Hand Side):** The expression written before the equals sign.
+* **RHS (Right-Hand Side):** The expression written after the equals sign
+* **Examples:** In the equation $3x - 5 = 4$, the LHS is $3x - 5$ and the RHS is $4$. Other examples include $4x = 24$ and $5y - 2 = 8$.
 
-$$
-300^2 = 90,000 \quad (4\text{ zeros})
-$$
+## How to Solve Equations: The Balance Scale Rule
 
-Therefore, a number ending with an **odd** number of zeros—such as $1,000$ or $40,000$? Wait: $40,000$ has $4$ zeros ($200^2$), whereas $4,000$ has $3$ zeros and cannot be a perfect square.
+When solving equations where the variable appears on one side, treat the equation like a balance scale. To isolate the variable, perform the exact same operation (adding, subtracting, multiplying, or dividing) on both sides to keep the balance intact:
 
-## 3. Sum of Consecutive Odd Numbers
+1. **Example:** ($3x + 4 = 19$):
+   * Subtract 4 from both sides to isolate the variable term: $3x = 15$.
+   * Divide both sides by 3 to find the variable value: $x = 5$.
 
-Every perfect square equals the sum of consecutive odd numbers starting from $1$:
+1. **Example:** ($4y - 5 = 11$):
+   * Add 5 to both sides to balance the constant: $4y = 16$.
+   * Divide both sides by 4: $y = 4$.
 
-$$
-1 = 1^2
-$$
-
-$$
-1 + 3 = 4 = 2^2
-$$
-
-$$
-1 + 3 + 5 = 9 = 3^2
-$$
-
-$$
-1 + 3 + 5 + 7 = 16 = 4^2
-$$
-
-In general, adding the first $n$ odd numbers always gives $n^2$.
+> Key Takeaways
+> * **Expressions** do not have an equals sign.
+> * **Equations** contain an **equals sign (=)** and can be solved.
+> * **Linear equations** contain a single variable with a maximum power of 1.
+> * **Golden Rule of Algebra:** Whatever arithmetic operation you do to one side of an equation, you must do to the other side.
