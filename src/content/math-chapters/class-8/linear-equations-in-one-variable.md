@@ -14,7 +14,7 @@ chapterNumber: 1
 # relatedBlogSlug: "why-square-numbers"
 
 # Optional banner image (uncomment once you upload an image to public/images/math/...)
-# heroImage: "/images/math/class-8/squares-and-square-roots/banner.jpg"
+heroImage: "/images/math/class-8/linear-equations-in-one-variable/linear-equations-in-one-variable.jpg"
 # heroAlt: "Geometric square grids illustrating square numbers"
 
 # Optional chapter overview YouTube video (replace with your playlist or summary video)
