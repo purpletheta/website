@@ -21,20 +21,24 @@ chapterNumber: 1
 # youtubeUrl: "https://www.youtube.com/watch?v=Rz86f6xX2bI"
 
 # Links to your existing blog post (leave blank if none)
-relatedBlogSlug: "why-square-numbers"
+# relatedBlogSlug: "why-square-numbers"
 # relatedBookSlug: "your-book-slug-here"
 
-# Points to src/data/quizzes/class-8/squares-and-square-roots.json
-quizFile: "class-8/squares-and-square-roots"
+# Points to src/data/quizzes/class-8/linear-equations-in-one-variable.json
+quizFile: "class-8/linear-equations-in-one-variable"
 draft: false
 ---
 
-When you multiply a number by itself, you get a **square number**—literally the area of a square whose side has that length.
+***Welcome to Linear Equations in One Variable!***
 
-For any number $n$, its square is written as:
+At its core, algebra is about finding unknown values. Think of a linear equation as a **balanced scale**: the expression on the left-hand side (LHS) weighs exactly the same as the expression on the right-hand side (RHS). In this chapter, you will learn how to solve equations where an unknown variable (like $x$ or $y$) appears with a maximum power of 1.
 
-$$
-n \times n = n^2
-$$
+The primary goal of this chapter is to teach you how to systematically **isolate the unknown variable** and determine its exact numerical value while keeping the equation in perfect equilibrium.
 
-In this chapter, you will explore why square numbers behave the way they do, how to spot non-squares at a glance using their units digit, and how to reverse the process to find $\sqrt{n}$.
+Throughout this chapter, you will explore:
+
+* **The Balance Scale Rule:** How performing identical operations on both sides preserves equality
+* **Transposing Terms:** Moving variables to one side and numerical constants to the other
+* **Handling Complex Equations:** Removing parentheses using the distributive property and clearing fractional denominators using the Least Common Multiple (LCM) 
+
+Whether you are starting with basic single-step equations or tackling advanced multi-step rational fractions, this chapter provides step-by-step guidance to build your confidence and mastery in algebra!
