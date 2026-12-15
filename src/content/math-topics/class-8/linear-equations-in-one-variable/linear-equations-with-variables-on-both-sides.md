@@ -6,7 +6,7 @@ chapterSlug: "linear-equations-in-one-variable"
 topicOrder: 2
 pubDate: 2026-12-15
 
-key Concepts:
+keyConcepts:
   - "<strong>Linear Equation:</strong> An algebraic statement with an <strong>equals sign (=)</strong> showing that the <strong>Left-Hand Side (LHS)</strong> and <strong>Right-Hand Side (RHS)</strong> are equal."
   - "<strong>The Balance Principle:</strong> An equation functions like a <strong>balance scale</strong>. To <strong>isolate the variable</strong>, you must perform the <strong>exact same arithmetic operation on both sides</strong>."
 
