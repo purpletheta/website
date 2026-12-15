@@ -1,49 +1,41 @@
 ---
 title: "Linear Equations with Variables on Both Sides"
-description: "Master linear equations with variables on both sides! Learn how to group terms, clear fractional denominators using LCM, and keep your equations perfectly balanced."
+description: "Master linear equations with variables on both sides. Learn how to group terms, clear fractional denominators using LCM, and keep your equations perfectly balanced."
 classSlug: "class-8"
 chapterSlug: "linear-equations-in-one-variable"
 topicOrder: 2
 pubDate: 2026-12-15
 
 keyConcepts:
-  - "<strong>Linear Equation:</strong> An algebraic statement with an <strong>equals sign (=)</strong> showing that the <strong>Left-Hand Side (LHS)</strong> and <strong>Right-Hand Side (RHS)</strong> are equal."
-  - "<strong>The Balance Principle:</strong> An equation functions like a <strong>balance scale</strong>. To <strong>isolate the variable</strong>, you must perform the <strong>exact same arithmetic operation on both sides</strong>."
+  - "The main goal when solving these equations is to <strong>group all variable terms on one side</strong> (LHS or RHS) and <strong>relocate all constant numbers to the opposite side</strong>."
+  - "Because variables represent real numbers, adding or subtracting a term containing a variable across both sides is entirely valid and equivalent to <strong>transposing</strong> the term."
 
 draft: false
 ---
 
-## What is a Linear Expression?
+An **equation** is a mathematical statement establishing that two expressions are **equal in value** across an equals sign (=), separating the **Left-Hand Side (LHS)** from the **Right-Hand Side (RHS)**. While introductory equations only feature an unknown variable on one side, many linear equations contain variable expressions on **both sides of the equation** (such as $2x - 3 = x + 2$ or $3x - 2 = x + 6$).
 
-A linear expression is a combination of numbers, variables, and operators that **does not contain an equals sign**. In any linear expression, the **highest power of the variable is strictly 1**.
+## Step-by-Step Solution Guide
 
-* Linear Expression Examples: $5x$, $8y - 7$, and $\frac{3}{2}(z - 1) + 7$.
-* Non-Examples: Expressions where the variable power is greater than 1 (such as $x^2 - 5$, $7 + y^2$, or $z^2 + z^3 + 1$) are not linear2
+#### Basic Equations (Variables on Both Sides)
 
-No matter how large a whole number is, its square can **never** end in **$2, 3, 7,$ or $8$**. That gives you an instant shortcut to rule out non-squares like $1,057$ or $7,928$ without calculating anything!
+Solve: $3x - 2 = x + 6$
 
-## What is a Linear Equation?
+* Step 1 (Group Variables): Subtract $x$ from both sides to remove the variable from the RHS: $$3x - x - 2 = x - x + 6 \implies 2x - 2 = 6$$
+* Step 2 (Group Constants): Add $2$ to both sides to move the numerical constant to the RHS: $$2x - 2 + 2 = 6 + 2 \implies 2x = 8$$
+* Step 3 (Solve): Divide both sides by $2$ to isolate $x$: $$x = \frac{8}{2} \implies {x = 4}$$
 
-An **algebraic equation** contains an **equality sign (=)** showing that the Left-Hand Side (LHS) and Right-Hand Side (RHS) are equal, acting just like a **balance scale**.
+#### Fractional Equations (Clearing Denominators via LCM)
 
-* **LHS (Left-Hand Side):** The expression written before the equals sign.
-* **RHS (Right-Hand Side):** The expression written after the equals sign
-* **Examples:** In the equation $3x - 5 = 4$, the LHS is $3x - 5$ and the RHS is $4$. Other examples include $4x = 24$ and $5y - 2 = 8$.
+Solve $\frac{4x + 5}{3} = \frac{2x - 7}{2}$7
 
-## How to Solve Equations: The Balance Scale Rule
-
-When solving equations where the variable appears on one side, treat the equation like a balance scale. To isolate the variable, perform the exact same operation (adding, subtracting, multiplying, or dividing) on both sides to keep the balance intact:
-
-1. **Example:** ($3x + 4 = 19$):
-   * Subtract 4 from both sides to isolate the variable term: $3x = 15$.
-   * Divide both sides by 3 to find the variable value: $x = 5$.
-
-1. **Example:** ($4y - 5 = 11$):
-   * Add 5 to both sides to balance the constant: $4y = 16$.
-   * Divide both sides by 4: $y = 4$.
+* The Rule: You cannot multiply the LHS by $3$ and the RHS by $2$, as doing different operations on opposite sides breaks the equation's balance.
+* Step 1 (Find the LCM): Find the Least Common Multiple (LCM) of the denominators $3$ and $2$, which is $6$.
+* Step 2 (Multiply Both Sides by LCM): Multiply both sides by $6$ to clear all denominators simultaneously. $$6 \cdot \left(\frac{4x + 5}{3}\right) = 6 \cdot \left(\frac{2x - 7}{2}\right) \implies 2(4x + 5) = 3(2x - 7)$$
+* Step 3 (Expand Brackets): Distribute the factors across the parentheses: $$8x + 10 = 6x - 21$$
+* Step 4 (Rearrange & Solve): Subtract $10$ and $6x$ from both sides, then divide by $2$: $$2x = -31 \implies {x = -\frac{31}{2}}$$
 
 > Key Takeaways
-> * **Expressions** do not have an equals sign.
-> * **Equations** contain an **equals sign (=)** and can be solved.
-> * **Linear equations** contain a single variable with a maximum power of 1.
-> * **Golden Rule of Algebra:** Whatever arithmetic operation you do to one side of an equation, you must do to the other side.
+> * **Keep the Balance:** Always perform the exact same arithmetic operation on both sides of the equals sign
+> * **Transpose Terms:** Move all variable terms to one side and all constant numbers to the other side
+> **Clear Denominators:** When equations contain fractions with different denominators, multiply every term by their LCM before solving
