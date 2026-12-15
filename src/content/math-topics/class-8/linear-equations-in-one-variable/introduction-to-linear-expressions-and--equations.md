@@ -1,6 +1,6 @@
 ---
 title: "Introduction to Linear Expressions & Equations"
-description: "What you'll learn: The core difference between an algebraic expression and an equation, the power rule of variables (degree 1), and how the Balance Scale Principle keeps equations in equilibrium."
+description: "You will learn the core difference between an algebraic expression and an equation, the power rule of variables (degree 1), and how the Balance Scale Principle keeps equations in equilibrium."
 classSlug: "class-8"
 chapterSlug: "linear-equations-in-one-variable"
 topicOrder: 1
