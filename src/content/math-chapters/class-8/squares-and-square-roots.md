@@ -2,7 +2,7 @@
 title: "Squares and Square Roots"
 description: "Understand square numbers, their visual geometry, key digit patterns, and how to find square roots using prime factorisation and long division."
 classSlug: "class-8"
-chapterNumber: 1
+chapterNumber: 2
 
 # Optional banner image (uncomment once you upload an image to public/images/math/...)
 # heroImage: "/images/math/class-8/squares-and-square-roots/banner.jpg"

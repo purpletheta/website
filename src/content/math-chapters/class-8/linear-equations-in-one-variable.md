@@ -1,5 +1,5 @@
 ---
-title: "Squares and Square Roots"
+title: "Linear Equations in One Variable"
 description: "Understand square numbers, their visual geometry, key digit patterns, and how to find square roots using prime factorisation and long division."
 classSlug: "class-8"
 chapterNumber: 1
