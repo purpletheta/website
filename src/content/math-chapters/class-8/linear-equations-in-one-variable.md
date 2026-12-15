@@ -11,7 +11,7 @@ chapterNumber: 1
 # Optional Related Book & Blog
 # relatedBookSlug: "your-book-slug"
 # ebookUrl: ""
-relatedBlogSlug: "why-square-numbers"
+# relatedBlogSlug: "why-square-numbers"
 
 # Optional banner image (uncomment once you upload an image to public/images/math/...)
 # heroImage: "/images/math/class-8/squares-and-square-roots/banner.jpg"
