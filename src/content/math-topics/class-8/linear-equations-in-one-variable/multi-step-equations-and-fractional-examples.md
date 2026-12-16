@@ -68,8 +68,51 @@ The denominators present in this equation are $5$ on the LHS and $10$ on the RHS
 
 Multiply every term on both sides by $10$:
 
+  10 · <span class='b-wrap'><span class='b-left'>(</span><span class='b-inner'><span class='frac'><span>4x</span><span>5</span></span> + 2</span><span class='b-right'>)</span></span> = 10 · <span class='b-wrap'><span class='b-left'>(</span><span class='b-inner'><span class='frac'><span>3x</span><span>10</span></span> + 1</span><span class='b-right'>)</span></span>
+
+Distribute $10$ across each individual term:
+
+  10 x <span class='b-wrap'><span class='b-left'>(</span><span class='b-inner'><span class='frac'><span>4x</span><span>5</span></span></span><span class='b-right'>)</span></span> + 10 x 2 = 10 x <span class='b-wrap'><span class='b-left'>(</span><span class='b-inner'><span class='frac'><span>3x</span><span>10</span></span></span><span class='b-right'>)</span></span> + 10 x 1
+
+Now simplify each term:
+
+* LHS Term 1: 10 x <span class='b-wrap'><span class='b-left'>(</span><span class='b-inner'><span class='frac'><span>4x</span><span>5</span></span></span><span class='b-right'>)</span></span> = 2 x 4x = 8x
+* LHS Term 2: $10 \times 2 = 20$
+* RHS Term 1: 10 x <span class='b-wrap'><span class='b-left'>(</span><span class='b-inner'><span class='frac'><span>3x</span><span>10</span></span></span><span class='b-right'>)</span></span> = 1 x 3x = 3x
+* RHS Term 2: $10 \times 1 = 10$
+
+This yields a clean, whole-number equation:
+
+  $$8x + 20 = 3x + 10$$
+
+#### Step 2: Move Variable Terms to One Side
+
+To collect all variable terms on the LHS, subtract $3x$ from both sides:
+
+  $$8x - 3x + 20 = 3x - 3x + 10$$
+
+  $$5x + 20 = 10$$
+
+#### Step 3: Move Constant Terms to the Opposite Side
+
+Next, isolate the variable term by moving the constant $20$ to the RHS. Subtract $20$ from both sides:
+
+$$5x + 20 - 20 = 10 - 20$$
+
+$$5x = -10$$
+
+#### Step 4: Solve for $x$
+
+Finally, divide both sides by $5$ to find the value of $x$:
+
+  $$x = − <span class='frac'><span>10</span><span>5</span></span>
+
+  $$x = -2$$
+
 > Key Takeaways
-> * **Expressions** do not have an equals sign.
-> * **Equations** contain an **equals sign (=)** and can be solved.
-> * **Linear equations** contain a single variable with a maximum power of 1.
-> * **Golden Rule of Algebra:** Whatever arithmetic operation you do to one side of an equation, you must do to the other side.
+> Mastering linear equations becomes straightforward when you follow this reliable 5-step checklist:
+> * **Clear Fractions First:** Multiply every term on both sides by the LCM of all denominators to eliminate fractional coefficients.
+> * **Expand Brackets:** Apply the distributive property to remove parentheses.
+> * **Gather Variable Terms:** Transpose all variable terms to one side of the equation (LHS or RHS) by adding or subtracting them across both sides.
+> * **Gather Constant Terms:** Transpose all numerical constants to the opposite side.
+> * **Isolate the Variable:** Divide by the final variable coefficient to obtain the exact solution.
