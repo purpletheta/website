@@ -1982,11 +1982,12 @@ a:hover {
   color: var(--ink);
 }
 
-/* Center KaTeX display formulas and scroll cleanly on narrow mobile screens */
-.prose .katex-display {
-  display: flex;
-  justify-content: center;
+/* Center display equations and standalone equations inside lesson bullet lists */
+.prose .katex-display,
+.prose li > p > .katex:last-child:not(:first-child) {
+  display: block;
   width: 100%;
+  text-align: center;
   margin: 12px 0;
   overflow-x: auto;
   overflow-y: hidden;
