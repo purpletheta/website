@@ -42,7 +42,6 @@ Solve $\frac{4x + 5}{3} = \frac{2x - 7}{2}$
 - **Step 1 (Find the LCM):** Find the Least Common Multiple (LCM) of the denominators $3$ and $2$, which is $6$.
 
 - **Step 2 (Multiply Both Sides by LCM):** Multiply both sides by $6$ to clear all denominators simultaneously.
- 
  $$6 \cdot \left(\frac{4x + 5}{3}\right) = 6 \cdot \left(\frac{2x - 7}{2}\right) \implies 2(4x + 5) = 3(2x - 7)$$
 
 - **Step 3 (Expand Brackets):** Distribute the factors across the parentheses: 
