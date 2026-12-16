@@ -1983,12 +1983,8 @@ a:hover {
 }
 
 /* Center display equations and standalone equations inside lesson bullet lists */
-.prose .katex-display,
-.prose li > p > .katex:last-child:not(:first-child) {
-  display: block;
-  width: 100%;
-  text-align: center;
-  margin: 12px 0;
+/* Ensure KaTeX display formulas scroll cleanly on narrow mobile screens */
+.katex-display {
   overflow-x: auto;
   overflow-y: hidden;
   padding: 6px 0;
