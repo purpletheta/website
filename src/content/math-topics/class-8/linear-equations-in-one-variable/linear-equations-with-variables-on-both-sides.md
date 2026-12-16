@@ -35,7 +35,7 @@ Solve: $3x - 2 = x + 6$
 
 #### Fractional Equations (Clearing Denominators via LCM)
 
-Solve $\frac{4x + 5}{3} = \frac{2x - 7}{2}$7
+Solve $\frac{4x + 5}{3} = \frac{2x - 7}{2}$
 
 - **The Rule:** You cannot multiply the LHS by $3$ and the RHS by $2$, as doing different operations on opposite sides breaks the equation's balance.
 
