@@ -22,12 +22,15 @@ An **equation** is a mathematical statement establishing that two expressions ar
 Solve: $3x - 2 = x + 6$
 
 - **Step 1 (Group Variables):** Subtract $x$ from both sides to remove the variable from the RHS:
+
   $$3x - x - 2 = x - x + 6 \implies 2x - 2 = 6$$
 
 - **Step 2 (Group Constants):** Add $2$ to both sides to move the numerical constant to the RHS:
+
   $$2x - 2 + 2 = 6 + 2 \implies 2x = 8$$
 
 - **Step 3 (Solve):** Divide both sides by $2$ to isolate $x$:
+
   $$x = \frac{8}{2} \implies x = 4$$
 
 #### Fractional Equations (Clearing Denominators via LCM)
@@ -39,12 +42,15 @@ Solve $\frac{4x + 5}{3} = \frac{2x - 7}{2}$
 - **Step 1 (Find the LCM):** Find the Least Common Multiple (LCM) of the denominators $3$ and $2$, which is $6$.
 
 - **Step 2 (Multiply Both Sides by LCM):** Multiply both sides by $6$ to clear all denominators simultaneously.
+
   $$6 \cdot \left(\frac{4x + 5}{3}\right) = 6 \cdot \left(\frac{2x - 7}{2}\right) \implies 2(4x + 5) = 3(2x - 7)$$
 
 - **Step 3 (Expand Brackets):** Distribute the factors across the parentheses: 
+
   $$8x + 10 = 6x - 21$$
 
 - **Step 4 (Rearrange & Solve):** Subtract $10$ and $6x$ from both sides, then divide by $2$: 
+
   $$2x = -31 \implies {x = -\frac{31}{2}}$$
 
 > Key Takeaways
