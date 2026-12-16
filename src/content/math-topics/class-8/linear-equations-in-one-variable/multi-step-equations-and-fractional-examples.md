@@ -1,12 +1,13 @@
 ---
-title: "Introduction to Linear Expressions & Equations"
-description: "You will learn the core difference between an algebraic expression and an equation, the power rule of variables (degree 1), and how the Balance Scale Principle keeps equations in equilibrium."
+title: "Multi-Step Equations & Fractional Examples"
+description: "Struggling with fractions and brackets in algebra? Learn how to clear denominators using LCM, expand brackets smoothly, and solve linear equations with variables on both sides step by step!"
 classSlug: "class-8"
 chapterSlug: "linear-equations-in-one-variable"
-topicOrder: 1
-pubDate: 2026-12-05
+topicOrder: 3
+pubDate: 2026-12-16
 
 keyConcepts:
+  - "Before diving into complex problem-solving, let us establish the core mathematical principles that govern linear equations:"
   - "<strong>Linear Expression:</strong> A combination of numbers, variables, and operators <strong>without an equals sign</strong>, where the variable's highest power is <strong>1</strong>. If the power is greater than 1, it is <strong>not linear</strong>."
   - "<strong>Linear Equation:</strong> An algebraic statement with an <strong>equals sign (=)</strong> showing that the <strong>Left-Hand Side (LHS)</strong> and <strong>Right-Hand Side (RHS)</strong> are equal."
   - "<strong>The Balance Principle:</strong> An equation functions like a <strong>balance scale</strong>. To <strong>isolate the variable</strong>, you must perform the <strong>exact same arithmetic operation on both sides</strong>."
