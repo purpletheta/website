@@ -2014,6 +2014,31 @@ a:hover {
   padding: 2px 4px 0;
 }
 
+/* Tall auto-stretching brackets around stacked fractions in quizzes */
+.b-wrap {
+  display: inline-flex;
+  align-items: stretch;
+  vertical-align: middle;
+  margin: 0 2px;
+}
+
+.b-left,
+.b-right {
+  display: inline-flex;
+  align-items: center;
+  font-weight: 300;
+  transform: scaleY(1.85);
+  transform-origin: center;
+  padding: 0 2px;
+  line-height: 1;
+}
+
+.b-inner {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+}
+
 @media (max-width: 680px) {
   .topic-row-card {
     flex-direction: column;
