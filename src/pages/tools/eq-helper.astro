@@ -363,7 +363,7 @@ const pageTitle = "Math Quiz Equation Helper";
       </section>
     </main>
 
-    <script>
+<script>
       const inputEl = document.getElementById("math-input");
       const previewEl = document.getElementById("preview-output");
       const codeEl = document.getElementById("code-output");
@@ -397,7 +397,7 @@ const pageTitle = "Math Quiz Equation Helper";
         return -1;
       }
 
-      // Check if an expression is purely "(something)" with matching outer parens
+      // Remove one pair of outer parentheses if they wrap the whole string
       function unwrapOuterParens(str) {
         const s = str.trim();
         if (s.startsWith("(") && findClosingBracket(s, 0) === s.length - 1) {
@@ -406,8 +406,8 @@ const pageTitle = "Math Quiz Equation Helper";
         return s;
       }
 
-      // Split top-level terms around + and - (outside brackets)
-      function splitTopLevelTerms(expr) {
+      // Split top-level expression around +, -, = (outside brackets)
+      function splitTopLevelAddSub(expr) {
         const parts = [];
         let depth = 0;
         let current = "";
@@ -429,16 +429,85 @@ const pageTitle = "Math Quiz Equation Helper";
         return parts;
       }
 
-      // Find top-level '/' inside a single term (not inside brackets)
-      function findTopLevelSlash(term) {
+      // Split a single additive term around multiplication/dot operators:
+      // *, spaced ' x ', spaced ' . ', or digit-dot-bracket like '10.('
+      function splitMultiplicativeFactors(term) {
+        const tokens = [];
         let depth = 0;
-        for (let i = 0; i < term.length; i++) {
+        let current = "";
+        let i = 0;
+
+        while (i < term.length) {
           const ch = term[i];
           if (ch === "(" || ch === "[" || ch === "{") depth++;
           else if (ch === ")" || ch === "]" || ch === "}") depth--;
+
+          if (depth === 0) {
+            // Check spaced ' x ' or ' * '
+            const rest = term.slice(i);
+            const mulMatch = rest.match(/^\s+(\*|x)\s+/i);
+            if (mulMatch && current.trim() !== "") {
+              tokens.push({ type: "factor", value: current });
+              tokens.push({ type: "op", value: " × " });
+              current = "";
+              i += mulMatch[0].length;
+              continue;
+            }
+
+            // Check unspaced '*'
+            if (ch === "*" && current.trim() !== "") {
+              tokens.push({ type: "factor", value: current });
+              tokens.push({ type: "op", value: " × " });
+              current = "";
+              i++;
+              continue;
+            }
+
+            // Check spaced dot ' . '
+            const dotMatch = rest.match(/^\s+\.\s+/);
+            if (dotMatch && current.trim() !== "") {
+              tokens.push({ type: "factor", value: current });
+              tokens.push({ type: "op", value: " · " });
+              current = "";
+              i += dotMatch[0].length;
+              continue;
+            }
+
+            // Check '10.(' or '10.[' (dot right after a digit before a bracket or variable)
+            if (
+              ch === "." &&
+              i > 0 &&
+              /\d/.test(term[i - 1]) &&
+              term[i + 1] &&
+              /[\(\[a-zA-Z]/.test(term[i + 1])
+            ) {
+              tokens.push({ type: "factor", value: current });
+              tokens.push({ type: "op", value: " · " });
+              current = "";
+              i++;
+              continue;
+            }
+          }
+
+          current += ch;
+          i++;
+        }
+
+        if (current) {
+          tokens.push({ type: "factor", value: current });
+        }
+        return tokens;
+      }
+
+      // Find top-level '/' inside a single factor (not inside brackets)
+      function findTopLevelSlash(factor) {
+        let depth = 0;
+        for (let i = 0; i < factor.length; i++) {
+          const ch = factor[i];
+          if (ch === "(" || ch === "[" || ch === "{") depth++;
+          else if (ch === ")" || ch === "]" || ch === "}") depth--;
           else if (ch === "/" && depth === 0) {
-            // Ignore spaced division operator " / " if used as divide sign
-            if (term[i - 1] === " " && term[i + 1] === " ") continue;
+            if (factor[i - 1] === " " && factor[i + 1] === " ") continue;
             return i;
           }
         }
@@ -459,7 +528,6 @@ const pageTitle = "Math Quiz Equation Helper";
         return `${nWrap}/${dWrap}`;
       }
 
-      // Process bracket groups (...) and [...] so brackets containing stacked fractions stretch tall
       function processBrackets(str, stacked) {
         let out = "";
         let i = 0;
@@ -500,35 +568,30 @@ const pageTitle = "Math Quiz Equation Helper";
         text = text.replace(/_\(([^()]+)\)/g, "<sub>$1</sub>");
         text = text.replace(/_([a-zA-Z0-9]+)/g, "<sub>$1</sub>");
 
-        // Multiplication dot: "10 . (" or "10.(" or "a . b", without touching decimals like 2.5
-        text = text.replace(/\s+\.\s+/g, " · ");
-        text = text.replace(/(\d)\.(?=\s*[\(\[a-zA-Z])/g, "$1 · ");
-
         // Operators and math symbols
         text = text.replace(/\s\+\-\s/g, " ± ");
         text = text.replace(/<=/g, "≤");
         text = text.replace(/>=/g, "≥");
         text = text.replace(/!=/g, "≠");
         text = text.replace(/\s-\s/g, " − ");
-        text = text.replace(/\s\*\s/g, " × ");
         text = text.replace(/\s\/\s/g, " ÷ ");
         text = text.replace(/\bpi\b/g, "π");
 
         return text;
       }
 
-      function parseTerm(term, stacked) {
-        const trimmed = term.trim();
+      function parseFactor(factor, stacked) {
+        const trimmed = factor.trim();
         if (!trimmed) return "";
 
-        // Handle sqrt(...) and cbrt(...)
+        // Handle full sqrt(...) or cbrt(...)
         const rootMatch = trimmed.match(/^(sqrt|cbrt)\((.*)\)$/i);
         if (rootMatch && findClosingBracket(trimmed, rootMatch[1].length) === trimmed.length - 1) {
           const prefix = rootMatch[1].toLowerCase() === "cbrt" ? "∛" : "√";
           return `${prefix}(${parseExpression(rootMatch[2], stacked)})`;
         }
 
-        // Check for a fraction slash in this term (e.g., 4x/5 or (4x+5)/3)
+        // Check for a fraction slash in this single factor (e.g., 2/3, 4x/5, or (4x+5)/3)
         const slashIdx = findTopLevelSlash(trimmed);
         if (slashIdx !== -1) {
           const left = trimmed.slice(0, slashIdx);
@@ -536,7 +599,7 @@ const pageTitle = "Math Quiz Equation Helper";
           return renderFraction(left, right, stacked);
         }
 
-        // Otherwise process any bracket groups and inline tokens
+        // Process any bracket groups and inline tokens
         let out = "";
         let buffer = "";
         let i = 0;
@@ -544,7 +607,6 @@ const pageTitle = "Math Quiz Equation Helper";
         while (i < trimmed.length) {
           const ch = trimmed[i];
 
-          // Handle sqrt(...) / cbrt(...) embedded in a term like 2sqrt(x+1)
           const sub = trimmed.slice(i);
           const embeddedRoot = sub.match(/^(sqrt|cbrt)\(/i);
           if (embeddedRoot) {
@@ -587,11 +649,21 @@ const pageTitle = "Math Quiz Equation Helper";
         return out;
       }
 
+      function parseTerm(term, stacked) {
+        const factors = splitMultiplicativeFactors(term);
+        return factors
+          .map((item) => {
+            if (item.type === "op") return item.value;
+            return parseFactor(item.value, stacked);
+          })
+          .join("");
+      }
+
       function parseExpression(raw, stacked) {
         const text = raw.trim();
         if (!text) return "";
 
-        const pieces = splitTopLevelTerms(text);
+        const pieces = splitTopLevelAddSub(text);
         return pieces
           .map((piece, idx) => {
             if (idx % 2 === 1) {
@@ -661,5 +733,6 @@ const pageTitle = "Math Quiz Equation Helper";
       inputEl.addEventListener("input", updateOutput);
       updateOutput();
     </script>
-  </body>
+ 
+</body>
 </html>
