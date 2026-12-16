@@ -6,7 +6,7 @@
       "topicSlug": "introduction-to-linear-expressions-and-equations",
       "question": "Which of the following algebraic forms is classified as a linear expression in one variable?",
       "options": ["5x<sup>2</sup> − 3x + 2", "x<sup>2</sup> − 5", "3x − 4 = 11", "<span class='frac'><span>3</span><span>2</span></span>(z−1)+7"],
-      "correctIndex": 4,
+      "correctIndex": 3,
       "explanation": "This combination of numbers, variables, and operators feature a single variable z raised to the power of 1 and lacks the equality sign."
     },
     {
@@ -14,40 +14,40 @@
       "topicSlug": "introduction-to-linear-expressions-and-equations",
       "question": "To eliminate all denominators from the linear equation <span class='frac'><span>4</span><span>2</span></span> − <span class='frac'><span>2</span><span>3</span></span>=<span class='frac'><span>x</span><span>4</span></span>-<span class='frac'><span>2</span><span>5</span></span> both sides must be multiplied by the Least Common Multiple (LCM) of 2,3,4, and 5, which is __________",
       "options": ["30", "45", "60", "90"],
-      "correctIndex": 3,
+      "correctIndex": 2,
       "explanation": "The least common multiple of 2,3,4, and 5 is 60, which is the smallest positive integer that cancels out every fractional denominator when distributed across all terms."
     },
     {
       "id": "le-t1-q3",
       "topicSlug": "introduction-to-linear-expressions-and-equations",
       "question": "What is the solution for y in the linear equation y= <span class='frac'><span>3</span><span>4</span></span>(y+5)?",
-      "options": ["32", "49", "50", "72"],
-      "correctIndex": 1,
-      "explanation": "49 is a perfect square because 7 × 7 = 49."
+      "options": ["y = 5", "y = -15", "y = <span class='frac'><span>15</span><span>7</span></span>", "y = 15"],
+      "correctIndex": 3,
+      "explanation": "Multiplying both sides by 4 gives 4y = 3(y + 5), which expands to 4y = 3y + 15 and simplifies to y = 15 after subtracting 3y from both sides."
     },
     {
       "id": "le-t1-q4",
       "topicSlug": "introduction-to-linear-expressions-and-equations",
-      "question": "What is the value of 10 × 10?",
-      "options": ["100", "20", "10", "1000"],
+      "question": "The solution to the linear equation <span class='frac'><span>3x+2</span><span>4</span></span> − <span class='frac'><span>x-4</span><span>2</span></span> is x = ________",
+      "options": ["-10", "20", "10", "-20"],
       "correctIndex": 0,
-      "explanation": "10 × 10 = 100."
+      "explanation": "LCM(4,2) is 4. Multiply both sides by 4 to eliminate the denominators. This gives 3x + 2 = 2(x - 4), which simplifies to 3x + 2 = 2x - 8, leading to x = -10."
     },
     {
       "id": "le-t1-q5",
       "topicSlug": "introduction-to-linear-expressions-and-equations",
-      "question": "How is 15 × 15 written in exponential form?",
-      "options": ["15<sup>2</sup>", "2<sup>15</sup>", "15 × 2", "30<sup>2</sup>"],
-      "correctIndex": 0,
-      "explanation": "Multiplying a base by itself twice is written with an exponent of 2: 15<sup>2</sup>."
+      "question": "Solve for p in the equation p − <span class='frac'><span>p-3</span><span>2</span></span> = 3 − <span class='frac'><span>p+1</span><span>3</span></span>",
+      "options": ["p = <span class='frac'><span>7</span><span>11</span></span>", "p = <span class='frac'><span>7</span><span>5</span></span>", "p = 5", "p = <span class='frac'><span>11</span><span>5</span></span>"],
+      "correctIndex": 1,
+      "explanation": "Multiplying every term by 6 (LCM of 2 and 3) gives 6p - 3(p - 3) = 18 - 2(p + 1), which expands to 3p + 9 = 16 - 2p. Adding 2p to both sides yields 5p + 9 = 16. Subtracting 9 from both sides gives 5p = 7 or p = <span class='frac'><span>7</span><span>5</span></span>."
     },
     {
       "id": "le-t1-q6",
       "topicSlug": "introduction-to-linear-expressions-and-equations",
-      "question": "What is the square of 11?",
-      "options": ["111", "121", "131", "141"],
-      "correctIndex": 1,
-      "explanation": "11 × 11 = 121."
+      "question": "When solving 4x + <span class='frac'><span>5</span><span>2</span></span> = <span class='frac'><span>x</span><span>2</span></span> − 8, multiplying both sides by 2 transforms it to 8x + 5 = x − 16. Solving this simplified equation gives x = ________?",
+      "options": ["-1", "-2", "-3", "-4"],
+      "correctIndex": 2,
+      "explanation": "moving all variable terms and constant terms together gives 7x = -21, yields x = -3."
     },
     {
       "id": "le-t1-q7",
