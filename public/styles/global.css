@@ -2381,3 +2381,7 @@ a:hover {
   line-height: 1.55;
   color: var(--muted);
 }
+.prose li p {
+  margin-left: 0;
+  padding-left: 0;
+}
