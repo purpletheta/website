@@ -1983,7 +1983,8 @@ a:hover {
 }
 
 /* Center KaTeX display formulas and scroll cleanly on narrow mobile screens */
-.katex-display {
+.katex-display,
+.prose .katex-display {
   display: block;
   width: fit-content;
   max-width: 100%;
