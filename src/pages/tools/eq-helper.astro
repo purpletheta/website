@@ -36,7 +36,7 @@ const pageTitle = "Math Quiz Equation Helper";
       }
 
       .wrap {
-        max-width: 780px;
+        max-width: 820px;
         margin: 0 auto;
       }
 
@@ -102,7 +102,7 @@ const pageTitle = "Math Quiz Equation Helper";
       .toolbar {
         display: flex;
         flex-wrap: wrap;
-        gap: 8px;
+        gap: 7px;
         margin-top: 12px;
       }
 
@@ -112,13 +112,40 @@ const pageTitle = "Math Quiz Equation Helper";
         color: var(--purple-dark);
         font-size: 13px;
         font-weight: 600;
-        padding: 6px 11px;
+        padding: 6px 10px;
         border-radius: 8px;
         cursor: pointer;
       }
 
       .chip-btn:hover {
         background: #e7dffb;
+      }
+
+      .examples-row {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 8px;
+        margin-top: 12px;
+        padding-top: 12px;
+        border-top: 1px solid var(--line);
+        font-size: 12.5px;
+        color: var(--muted);
+      }
+
+      .ex-btn {
+        border: 1px solid var(--line);
+        background: #faf9fd;
+        color: var(--ink);
+        font-size: 12.5px;
+        padding: 4px 9px;
+        border-radius: 6px;
+        cursor: pointer;
+      }
+
+      .ex-btn:hover {
+        border-color: var(--purple);
+        color: var(--purple);
       }
 
       .mode-row {
@@ -153,8 +180,8 @@ const pageTitle = "Math Quiz Equation Helper";
       }
 
       .preview-box {
-        min-height: 68px;
-        padding: 16px 18px;
+        min-height: 76px;
+        padding: 18px 20px;
         border-radius: 10px;
         background: #faf9fd;
         border: 1px dashed var(--purple-border);
@@ -162,12 +189,12 @@ const pageTitle = "Math Quiz Equation Helper";
         display: flex;
         align-items: center;
         flex-wrap: wrap;
-        gap: 4px;
+        gap: 3px;
       }
 
       textarea {
         width: 100%;
-        min-height: 82px;
+        min-height: 92px;
         padding: 12px 14px;
         font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
         font-size: 13.5px;
@@ -206,7 +233,18 @@ const pageTitle = "Math Quiz Equation Helper";
         color: #15803d;
       }
 
-      /* Allow dynamically injected preview fractions to use the .frac style */
+      .tips-list {
+        margin: 0;
+        padding-left: 18px;
+        font-size: 13.5px;
+        color: var(--muted);
+      }
+
+      .tips-list li {
+        margin: 4px 0;
+      }
+
+      /* Global styles so dynamically previewed fractions and tall brackets match global.css */
       :global(.frac) {
         display: inline-flex;
         flex-direction: column;
@@ -224,6 +262,30 @@ const pageTitle = "Math Quiz Equation Helper";
       :global(.frac > span:last-child) {
         padding: 2px 4px 0;
       }
+
+      :global(.b-wrap) {
+        display: inline-flex;
+        align-items: stretch;
+        vertical-align: middle;
+        margin: 0 2px;
+      }
+
+      :global(.b-left),
+      :global(.b-right) {
+        display: inline-flex;
+        align-items: center;
+        font-weight: 300;
+        transform: scaleY(1.85);
+        transform-origin: center;
+        padding: 0 2px;
+        line-height: 1;
+      }
+
+      :global(.b-inner) {
+        display: inline-flex;
+        align-items: center;
+        gap: 2px;
+      }
     </style>
   </head>
   <body>
@@ -231,7 +293,7 @@ const pageTitle = "Math Quiz Equation Helper";
       <span class="top-note">Internal Helper · Noindex</span>
       <h1>Math Quiz Equation Helper</h1>
       <p class="subtitle">
-        Type plain math like <code>5x^3 - 3x + 3</code> or <code>(3/2)(x^2 + 1)</code> to generate clean HTML for your quiz JSON.
+        Type equations naturally—like <code>10 . (4x/5 + 2) = 10 . (3x/10 + 1)</code> or <code>(4x + 5)/3</code>—with auto-stretching tall brackets.
       </p>
 
       <section class="panel">
@@ -239,17 +301,33 @@ const pageTitle = "Math Quiz Equation Helper";
         <input
           id="math-input"
           type="text"
-          value="(3/2)(x^2 + 1)"
-          placeholder="Example: 5x^3 - 3x + 3 or (3/2)(x^2 + 1)"
+          value="10 . (4x/5 + 2) = 10 . (3x/10 + 1)"
+          placeholder="Example: 10 . (4x/5 + 2) = 10 . (3x/10 + 1)"
           autocomplete="off"
         />
 
         <div class="toolbar" aria-label="Quick math symbols">
           <button type="button" class="chip-btn" data-insert="^2">Power ^2</button>
-          <button type="button" class="chip-btn" data-insert="(a/b)">Fraction (a/b)</button>
-          <button type="button" class="chip-btn" data-insert="sqrt()">Square Root</button>
+          <button type="button" class="chip-btn" data-insert="a/b">Fraction a/b</button>
+          <button type="button" class="chip-btn" data-insert="(a + b)/c">Grouped (a+b)/c</button>
+          <button type="button" class="chip-btn" data-insert="sqrt()">√ Root</button>
+          <button type="button" class="chip-btn" data-insert=" . ">Dot ·</button>
           <button type="button" class="chip-btn" data-insert=" * ">Multiply ×</button>
+          <button type="button" class="chip-btn" data-insert=" / ">Divide ÷</button>
           <button type="button" class="chip-btn" data-insert=" - ">Minus −</button>
+          <button type="button" class="chip-btn" data-insert=" +- ">±</button>
+          <button type="button" class="chip-btn" data-insert=" <= ">≤</button>
+          <button type="button" class="chip-btn" data-insert=" >= ">≥</button>
+          <button type="button" class="chip-btn" data-insert=" != ">≠</button>
+          <button type="button" class="chip-btn" data-insert="pi">π</button>
+        </div>
+
+        <div class="examples-row">
+          <span>Try sample:</span>
+          <button type="button" class="ex-btn" data-example="10 . (4x/5 + 2) = 10 . (3x/10 + 1)">Tall Brackets + Dot</button>
+          <button type="button" class="ex-btn" data-example="10 * (4x/5) + 10 * 2 = 10 * (3x/10) + 10 * 1">Expanded Step</button>
+          <button type="button" class="ex-btn" data-example="(4x + 5)/3 - (2x - 7)/2 = 5">Grouped Fractions</button>
+          <button type="button" class="ex-btn" data-example="[(3/2)(x^2 + 1) - 4] = 0">Square + Round Brackets</button>
         </div>
       </section>
 
@@ -257,7 +335,7 @@ const pageTitle = "Math Quiz Equation Helper";
         <div class="mode-row">
           <span class="step-label" style="margin-bottom: 0;">2. Live Preview</span>
           <div class="mode-toggle" role="group" aria-label="Fraction style">
-            <button type="button" id="btn-stacked" class="active">Stacked Fraction</button>
+            <button type="button" id="btn-stacked" class="active">Stacked Fraction + Tall Brackets</button>
             <button type="button" id="btn-inline">One-Line Slash</button>
           </div>
         </div>
@@ -271,6 +349,17 @@ const pageTitle = "Math Quiz Equation Helper";
           <button type="button" id="copy-btn" class="copy-btn">Copy Quiz Code</button>
           <span id="status-msg" class="status-msg" role="status"></span>
         </div>
+      </section>
+
+      <section class="panel">
+        <span class="step-label">Quick Typing Guide</span>
+        <ul class="tips-list">
+          <li><strong>Simple fractions:</strong> Type <code>4x/5</code> or <code>3/2</code> directly—no extra parentheses needed.</li>
+          <li><strong>Multi-term fractions:</strong> Wrap numerator or denominator in parentheses, like <code>(4x + 5)/3</code> or <code>(x + 1)/(x - 2)</code>.</li>
+          <li><strong>Tall brackets:</strong> Any <code>(...)</code> or <code>[...]</code> containing a fraction automatically stretches tall to wrap it.</li>
+          <li><strong>Multiplication dot:</strong> Type <code>10 . (</code> or <code>10.(</code> for a centered dot <code>·</code> (decimals like <code>2.5</code> stay normal).</li>
+          <li><strong>Powers & Subscripts:</strong> Type <code>x^2</code> or <code>x^(n+1)</code> for superscripts, and <code>x_1</code> for subscripts.</li>
+        </ul>
       </section>
     </main>
 
@@ -292,12 +381,15 @@ const pageTitle = "Math Quiz Equation Helper";
           .replace(/>/g, ">");
       }
 
-      // Finds matching closing parenthesis starting from index of '('
-      function findClosingParen(str, openIndex) {
+      // Find matching closing bracket for '(' or '[' or '{'
+      function findClosingBracket(str, openIdx) {
+        const openChar = str[openIdx];
+        const closeChar = openChar === "(" ? ")" : openChar === "[" ? "]" : "}";
         let depth = 0;
-        for (let i = openIndex; i < str.length; i++) {
-          if (str[i] === "(") depth++;
-          else if (str[i] === ")") {
+
+        for (let i = openIdx; i < str.length; i++) {
+          if (str[i] === openChar) depth++;
+          else if (str[i] === closeChar) {
             depth--;
             if (depth === 0) return i;
           }
@@ -305,79 +397,217 @@ const pageTitle = "Math Quiz Equation Helper";
         return -1;
       }
 
-      // Converts (numerator/denominator) into stacked .frac span or inline (num/den)
-      function convertFractions(expr, stacked) {
+      // Check if an expression is purely "(something)" with matching outer parens
+      function unwrapOuterParens(str) {
+        const s = str.trim();
+        if (s.startsWith("(") && findClosingBracket(s, 0) === s.length - 1) {
+          return s.slice(1, -1).trim();
+        }
+        return s;
+      }
+
+      // Split top-level terms around + and - (outside brackets)
+      function splitTopLevelTerms(expr) {
+        const parts = [];
+        let depth = 0;
+        let current = "";
+
+        for (let i = 0; i < expr.length; i++) {
+          const ch = expr[i];
+          if (ch === "(" || ch === "[" || ch === "{") depth++;
+          else if (ch === ")" || ch === "]" || ch === "}") depth--;
+
+          if (depth === 0 && (ch === "+" || ch === "-" || ch === "=") && i > 0) {
+            parts.push(current);
+            parts.push(ch);
+            current = "";
+          } else {
+            current += ch;
+          }
+        }
+        if (current) parts.push(current);
+        return parts;
+      }
+
+      // Find top-level '/' inside a single term (not inside brackets)
+      function findTopLevelSlash(term) {
+        let depth = 0;
+        for (let i = 0; i < term.length; i++) {
+          const ch = term[i];
+          if (ch === "(" || ch === "[" || ch === "{") depth++;
+          else if (ch === ")" || ch === "]" || ch === "}") depth--;
+          else if (ch === "/" && depth === 0) {
+            // Ignore spaced division operator " / " if used as divide sign
+            if (term[i - 1] === " " && term[i + 1] === " ") continue;
+            return i;
+          }
+        }
+        return -1;
+      }
+
+      function renderFraction(numRaw, denRaw, stacked) {
+        const numClean = unwrapOuterParens(numRaw);
+        const denClean = unwrapOuterParens(denRaw);
+        const numHtml = parseExpression(numClean, stacked);
+        const denHtml = parseExpression(denClean, stacked);
+
+        if (stacked) {
+          return `<span class='frac'><span>${numHtml}</span><span>${denHtml}</span></span>`;
+        }
+        const nWrap = /[+\-\s]/.test(numClean) ? `(${numHtml})` : numHtml;
+        const dWrap = /[+\-\s]/.test(denClean) ? `(${denHtml})` : denHtml;
+        return `${nWrap}/${dWrap}`;
+      }
+
+      // Process bracket groups (...) and [...] so brackets containing stacked fractions stretch tall
+      function processBrackets(str, stacked) {
         let out = "";
         let i = 0;
 
-        while (i < expr.length) {
-          if (expr[i] === "(") {
-            const closeIdx = findClosingParen(expr, i);
+        while (i < str.length) {
+          const ch = str[i];
+          if (ch === "(" || ch === "[") {
+            const closeIdx = findClosingBracket(str, i);
             if (closeIdx !== -1) {
-              const inside = expr.slice(i + 1, closeIdx);
-              const slashIdx = findTopLevelSlash(inside);
-              if (slashIdx !== -1) {
-                const numRaw = inside.slice(0, slashIdx).trim();
-                const denRaw = inside.slice(slashIdx + 1).trim();
-                const numHtml = convertMath(numRaw, stacked);
-                const denHtml = convertMath(denRaw, stacked);
+              const closeChar = ch === "(" ? ")" : "]";
+              const insideRaw = str.slice(i + 1, closeIdx);
+              const insideHtml = parseExpression(insideRaw, stacked);
 
-                if (stacked) {
-                  out += `<span class='frac'><span>${numHtml}</span><span>${denHtml}</span></span>`;
-                } else {
-                  out += `(${numHtml}/${denHtml})`;
-                }
-                i = closeIdx + 1;
-                continue;
+              if (stacked && insideHtml.includes("class='frac'")) {
+                out += `<span class='b-wrap'><span class='b-left'>${ch}</span><span class='b-inner'>${insideHtml}</span><span class='b-right'>${closeChar}</span></span>`;
+              } else {
+                out += `${ch}${insideHtml}${closeChar}`;
               }
+              i = closeIdx + 1;
+              continue;
             }
           }
-          out += expr[i];
+          out += ch;
           i++;
         }
 
         return out;
       }
 
-      function findTopLevelSlash(str) {
-        let depth = 0;
-        for (let i = 0; i < str.length; i++) {
-          if (str[i] === "(") depth++;
-          else if (str[i] === ")") depth--;
-          else if (str[i] === "/" && depth === 0) return i;
-        }
-        return -1;
-      }
+      function formatInlineTokens(str) {
+        let text = escapeHtml(str);
 
-      function convertMath(raw, stacked) {
-        let text = raw.trim();
-        if (!text) return "";
-
-        // Handle sqrt(...) first
-        text = text.replace(/sqrt\(([^()]+)\)/gi, (_, inner) => {
-          return `√(${convertMath(inner, stacked)})`;
-        });
-
-        // Handle fractions in parentheses like (3/2) or (4x + 5)/(2x - 7)
-        text = convertFractions(text, stacked);
-
-        // Escape any leftover < or > before adding HTML tags
-        text = escapeHtml(text);
-
-        // Convert powers: x^2 or x^(n+1)
+        // Superscripts: x^(n+1) or x^2
         text = text.replace(/\^\(([^()]+)\)/g, "<sup>$1</sup>");
-        text = text.replace(/\^([a-zA-Z0-9]+)/g, "<sup>$1</sup>");
+        text = text.replace(/\^([a-zA-Z0-9+-]+)/g, "<sup>$1</sup>");
 
-        // Nicer math minus and multiplication signs
+        // Subscripts: x_(1) or x_1
+        text = text.replace(/_\(([^()]+)\)/g, "<sub>$1</sub>");
+        text = text.replace(/_([a-zA-Z0-9]+)/g, "<sub>$1</sub>");
+
+        // Multiplication dot: "10 . (" or "10.(" or "a . b", without touching decimals like 2.5
+        text = text.replace(/\s+\.\s+/g, " · ");
+        text = text.replace(/(\d)\.(?=\s*[\(\[a-zA-Z])/g, "$1 · ");
+
+        // Operators and math symbols
+        text = text.replace(/\s\+\-\s/g, " ± ");
+        text = text.replace(/<=/g, "≤");
+        text = text.replace(/>=/g, "≥");
+        text = text.replace(/!=/g, "≠");
         text = text.replace(/\s-\s/g, " − ");
         text = text.replace(/\s\*\s/g, " × ");
+        text = text.replace(/\s\/\s/g, " ÷ ");
+        text = text.replace(/\bpi\b/g, "π");
 
         return text;
       }
 
+      function parseTerm(term, stacked) {
+        const trimmed = term.trim();
+        if (!trimmed) return "";
+
+        // Handle sqrt(...) and cbrt(...)
+        const rootMatch = trimmed.match(/^(sqrt|cbrt)\((.*)\)$/i);
+        if (rootMatch && findClosingBracket(trimmed, rootMatch[1].length) === trimmed.length - 1) {
+          const prefix = rootMatch[1].toLowerCase() === "cbrt" ? "∛" : "√";
+          return `${prefix}(${parseExpression(rootMatch[2], stacked)})`;
+        }
+
+        // Check for a fraction slash in this term (e.g., 4x/5 or (4x+5)/3)
+        const slashIdx = findTopLevelSlash(trimmed);
+        if (slashIdx !== -1) {
+          const left = trimmed.slice(0, slashIdx);
+          const right = trimmed.slice(slashIdx + 1);
+          return renderFraction(left, right, stacked);
+        }
+
+        // Otherwise process any bracket groups and inline tokens
+        let out = "";
+        let buffer = "";
+        let i = 0;
+
+        while (i < trimmed.length) {
+          const ch = trimmed[i];
+
+          // Handle sqrt(...) / cbrt(...) embedded in a term like 2sqrt(x+1)
+          const sub = trimmed.slice(i);
+          const embeddedRoot = sub.match(/^(sqrt|cbrt)\(/i);
+          if (embeddedRoot) {
+            if (buffer) {
+              out += formatInlineTokens(buffer);
+              buffer = "";
+            }
+            const fnLen = embeddedRoot[1].length;
+            const closeIdx = findClosingBracket(trimmed, i + fnLen);
+            if (closeIdx !== -1) {
+              const prefix = embeddedRoot[1].toLowerCase() === "cbrt" ? "∛" : "√";
+              const inner = trimmed.slice(i + fnLen + 1, closeIdx);
+              out += `${prefix}(${parseExpression(inner, stacked)})`;
+              i = closeIdx + 1;
+              continue;
+            }
+          }
+
+          if (ch === "(" || ch === "[") {
+            if (buffer) {
+              out += formatInlineTokens(buffer);
+              buffer = "";
+            }
+            const closeIdx = findClosingBracket(trimmed, i);
+            if (closeIdx !== -1) {
+              out += processBrackets(trimmed.slice(i, closeIdx + 1), stacked);
+              i = closeIdx + 1;
+              continue;
+            }
+          }
+
+          buffer += ch;
+          i++;
+        }
+
+        if (buffer) {
+          out += formatInlineTokens(buffer);
+        }
+
+        return out;
+      }
+
+      function parseExpression(raw, stacked) {
+        const text = raw.trim();
+        if (!text) return "";
+
+        const pieces = splitTopLevelTerms(text);
+        return pieces
+          .map((piece, idx) => {
+            if (idx % 2 === 1) {
+              if (piece === "-") return " − ";
+              if (piece === "+") return " + ";
+              if (piece === "=") return " = ";
+            }
+            return parseTerm(piece, stacked);
+          })
+          .join("");
+      }
+
       function updateOutput() {
-        const html = convertMath(inputEl.value, useStackedFraction);
-        previewEl.innerHTML = html || "<span style='color:#888;font-size:15px;'>Type an expression above to preview...</span>";
+        const html = parseExpression(inputEl.value, useStackedFraction);
+        previewEl.innerHTML =
+          html || "<span style='color:#888;font-size:15px;'>Type an expression above to preview...</span>";
         codeEl.value = html;
         statusEl.textContent = "";
       }
@@ -403,6 +633,14 @@ const pageTitle = "Math Quiz Equation Helper";
           const end = inputEl.selectionEnd ?? inputEl.value.length;
           inputEl.value =
             inputEl.value.slice(0, start) + insertText + inputEl.value.slice(end);
+          inputEl.focus();
+          updateOutput();
+        });
+      });
+
+      document.querySelectorAll(".ex-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          inputEl.value = btn.getAttribute("data-example") || "";
           inputEl.focus();
           updateOutput();
         });
