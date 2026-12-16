@@ -25,11 +25,9 @@ Solve: $3x - 2 = x + 6$
   $$3x - x - 2 = x - x + 6 \implies 2x - 2 = 6$$
 
 - **Step 2 (Group Constants):** Add $2$ to both sides to move the numerical constant to the RHS:
-  
   $$2x - 2 + 2 = 6 + 2 \implies 2x = 8$$
 
 - **Step 3 (Solve):** Divide both sides by $2$ to isolate $x$:
-  
   $$x = \frac{8}{2} \implies x = 4$$
 
 #### Fractional Equations (Clearing Denominators via LCM)
