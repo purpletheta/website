@@ -2039,6 +2039,18 @@ a:hover {
   gap: 2px;
 }
 
+/* Classic math font for quiz fractions, brackets, and math expressions */
+.frac,
+.b-wrap,
+.quiz-math {
+  font-family: "KaTeX_Main", "Latin Modern Math", "STIX Two Math", "Cambria Math", Georgia, serif;
+}
+
+.frac span,
+.b-inner {
+  font-family: "KaTeX_Main", "Latin Modern Math", "STIX Two Math", "Cambria Math", Georgia, serif;
+}
+
 @media (max-width: 680px) {
   .topic-row-card {
     flex-direction: column;
