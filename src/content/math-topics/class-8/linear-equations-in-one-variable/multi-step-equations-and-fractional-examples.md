@@ -32,7 +32,7 @@ Working with fractions inside brackets can lead to calculation errors. To elimin
 
   3  ×  x = 3  ×  <span class='frac'><span>2</span><span>3</span></span>(x+7)
 
-On the LHS, $3 \times x = 3x$. On the RHS, the factor $3$ cancels out the denominator $3$ ($3 \times \<span class='frac'><span>2</span><span>3</span></span> = 2$), leaving:
+On the LHS, $3 \times x = 3x$. On the RHS, the factor $3$ cancels out the denominator 3 · <span class='b-wrap'><span class='b-left'>(</span><span class='b-inner'>3 × <span class='frac'><span>2</span><span>3</span></span></span><span class='b-right'>)</span></span> = 2, leaving:
 
   $$3x = 2(x + 7)$$
 
