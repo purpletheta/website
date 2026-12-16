@@ -3,31 +3,31 @@
   "questions": [
     {
       "id": "le-t1-q1",
-      "topicSlug": "introduction-to-linear-expressions-and--equations",
+      "topicSlug": "introduction-to-linear-expressions-and-equations",
       "question": "Which of the following algebraic forms is classified as a linear expression in one variable?",
-      "options": ["32", "49", "50", "72"],
-      "correctIndex": 1,
-      "explanation": "49 is a perfect square because 7 × 7 = 49."
+      "options": ["5x<sup>2</sup> − 3x + 2", "x<sup>2</sup> − 5", "3x − 4 = 11", "<span class='frac'><span>3</span><span>2</span></span>(z−1)+7"],
+      "correctIndex": 4,
+      "explanation": "This combination of numbers, variables, and operators feature a single variable z raised to the power of 1 and lacks the equality sign."
     },
     {
       "id": "le-t1-q2",
-      "topicSlug": "introduction-to-linear-expressions-and--equations",
-      "question": "What is the value of 12<sup>2</sup>?",
-      "options": ["24", "122", "144", "169"],
-      "correctIndex": 2,
-      "explanation": "12<sup>2</sup> means 12 × 12, which equals 144."
+      "topicSlug": "introduction-to-linear-expressions-and-equations",
+      "question": "To eliminate all denominators from the linear equation <span class='frac'><span>4</span><span>2</span></span> − <span class='frac'><span>2</span><span>3</span></span>=<span class='frac'><span>x</span><span>4</span></span>-<span class='frac'><span>2</span><span>5</span></span> both sides must be multiplied by the Least Common Multiple (LCM) of 2,3,4, and 5, which is __________",
+      "options": ["30", "45", "60", "90"],
+      "correctIndex": 3,
+      "explanation": "The least common multiple of 2,3,4, and 5 is 60, which is the smallest positive integer that cancels out every fractional denominator when distributed across all terms."
     },
     {
       "id": "le-t1-q3",
-      "topicSlug": "introduction-to-linear-expressions-and--equations",
-      "question": "Which of the following is a linear equation in one variable?",
+      "topicSlug": "introduction-to-linear-expressions-and-equations",
+      "question": "What is the solution for y in the linear equation y= <span class='frac'><span>3</span><span>4</span></span>(y+5)?",
       "options": ["32", "49", "50", "72"],
       "correctIndex": 1,
       "explanation": "49 is a perfect square because 7 × 7 = 49."
     },
     {
       "id": "le-t1-q4",
-      "topicSlug": "introduction-to-linear-expressions-and--equations",
+      "topicSlug": "introduction-to-linear-expressions-and-equations",
       "question": "What is the value of 10 × 10?",
       "options": ["100", "20", "10", "1000"],
       "correctIndex": 0,
@@ -35,7 +35,7 @@
     },
     {
       "id": "le-t1-q5",
-      "topicSlug": "introduction-to-linear-expressions-and--equations",
+      "topicSlug": "introduction-to-linear-expressions-and-equations",
       "question": "How is 15 × 15 written in exponential form?",
       "options": ["15<sup>2</sup>", "2<sup>15</sup>", "15 × 2", "30<sup>2</sup>"],
       "correctIndex": 0,
@@ -43,7 +43,7 @@
     },
     {
       "id": "le-t1-q6",
-      "topicSlug": "introduction-to-linear-expressions-and--equations",
+      "topicSlug": "introduction-to-linear-expressions-and-equations",
       "question": "What is the square of 11?",
       "options": ["111", "121", "131", "141"],
       "correctIndex": 1,
@@ -51,7 +51,7 @@
     },
     {
       "id": "le-t1-q7",
-      "topicSlug": "introduction-to-linear-expressions-and--equations",
+      "topicSlug": "introduction-to-linear-expressions-and-equations",
       "question": "How many square tiles are needed to build a solid 6 × 6 square grid?",
       "options": ["12", "24", "36", "42"],
       "correctIndex": 2,
@@ -59,7 +59,7 @@
     },
     {
       "id": "le-t1-q8",
-      "topicSlug": "introduction-to-linear-expressions-and--equations",
+      "topicSlug": "introduction-to-linear-expressions-and-equations",
       "question": "Which two consecutive whole numbers does 40 lie between when squared?",
       "options": ["5 and 6", "6 and 7", "7 and 8", "8 and 9"],
       "correctIndex": 1,
