@@ -1,0 +1,427 @@
+---
+const pageTitle = "Math Quiz Equation Helper";
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>{pageTitle}</title>
+    <style>
+      :root {
+        --bg: #f8f7fc;
+        --card: #ffffff;
+        --ink: #1e1b2e;
+        --muted: #5c5675;
+        --line: #e4dff2;
+        --purple: #5b21b6;
+        --purple-dark: #3b0764;
+        --purple-soft: #f3efff;
+        --purple-border: #d8cbf5;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        padding: 28px 16px 60px;
+        font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        background: var(--bg);
+        color: var(--ink);
+        line-height: 1.55;
+      }
+
+      .wrap {
+        max-width: 780px;
+        margin: 0 auto;
+      }
+
+      .top-note {
+        display: inline-block;
+        font-size: 12px;
+        font-weight: 600;
+        color: var(--purple-dark);
+        background: var(--purple-soft);
+        border: 1px solid var(--purple-border);
+        padding: 4px 10px;
+        border-radius: 999px;
+        margin-bottom: 10px;
+      }
+
+      h1 {
+        margin: 0 0 6px;
+        font-size: 26px;
+        color: var(--ink);
+      }
+
+      .subtitle {
+        margin: 0 0 22px;
+        color: var(--muted);
+        font-size: 15px;
+      }
+
+      .panel {
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        padding: 20px;
+        margin-bottom: 18px;
+        box-shadow: 0 2px 10px rgba(30, 27, 46, 0.04);
+      }
+
+      .step-label {
+        display: block;
+        font-size: 13px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        color: var(--purple);
+        margin-bottom: 8px;
+      }
+
+      input[type="text"] {
+        width: 100%;
+        padding: 12px 14px;
+        font-size: 16px;
+        border: 1.5px solid var(--purple-border);
+        border-radius: 10px;
+        color: var(--ink);
+        background: #fff;
+      }
+
+      input[type="text"]:focus {
+        outline: none;
+        border-color: var(--purple);
+        box-shadow: 0 0 0 3px rgba(91, 33, 182, 0.12);
+      }
+
+      .toolbar {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-top: 12px;
+      }
+
+      .chip-btn {
+        border: 1px solid var(--purple-border);
+        background: var(--purple-soft);
+        color: var(--purple-dark);
+        font-size: 13px;
+        font-weight: 600;
+        padding: 6px 11px;
+        border-radius: 8px;
+        cursor: pointer;
+      }
+
+      .chip-btn:hover {
+        background: #e7dffb;
+      }
+
+      .mode-row {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        margin-bottom: 12px;
+      }
+
+      .mode-toggle {
+        display: inline-flex;
+        border: 1px solid var(--purple-border);
+        border-radius: 8px;
+        overflow: hidden;
+      }
+
+      .mode-toggle button {
+        border: 0;
+        background: #fff;
+        color: var(--muted);
+        padding: 6px 12px;
+        font-size: 13px;
+        font-weight: 600;
+        cursor: pointer;
+      }
+
+      .mode-toggle button.active {
+        background: var(--purple);
+        color: #fff;
+      }
+
+      .preview-box {
+        min-height: 68px;
+        padding: 16px 18px;
+        border-radius: 10px;
+        background: #faf9fd;
+        border: 1px dashed var(--purple-border);
+        font-size: 20px;
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 4px;
+      }
+
+      textarea {
+        width: 100%;
+        min-height: 82px;
+        padding: 12px 14px;
+        font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+        font-size: 13.5px;
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        background: #1b1829;
+        color: #f4f1ff;
+        resize: vertical;
+      }
+
+      .actions-row {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-top: 12px;
+      }
+
+      .copy-btn {
+        background: var(--purple);
+        color: #fff;
+        border: 0;
+        padding: 10px 18px;
+        font-size: 14px;
+        font-weight: 600;
+        border-radius: 9px;
+        cursor: pointer;
+      }
+
+      .copy-btn:hover {
+        background: var(--purple-dark);
+      }
+
+      .status-msg {
+        font-size: 13.5px;
+        font-weight: 600;
+        color: #15803d;
+      }
+
+      /* Allow dynamically injected preview fractions to use the .frac style */
+      :global(.frac) {
+        display: inline-flex;
+        flex-direction: column;
+        align-items: center;
+        vertical-align: middle;
+        line-height: 1.1;
+        margin: 0 3px;
+      }
+
+      :global(.frac > span:first-child) {
+        border-bottom: 1.5px solid currentColor;
+        padding: 0 4px 2px;
+      }
+
+      :global(.frac > span:last-child) {
+        padding: 2px 4px 0;
+      }
+    </style>
+  </head>
+  <body>
+    <main class="wrap">
+      <span class="top-note">Internal Helper · Noindex</span>
+      <h1>Math Quiz Equation Helper</h1>
+      <p class="subtitle">
+        Type plain math like <code>5x^3 - 3x + 3</code> or <code>(3/2)(x^2 + 1)</code> to generate clean HTML for your quiz JSON.
+      </p>
+
+      <section class="panel">
+        <label class="step-label" for="math-input">1. Type Your Math Expression</label>
+        <input
+          id="math-input"
+          type="text"
+          value="(3/2)(x^2 + 1)"
+          placeholder="Example: 5x^3 - 3x + 3 or (3/2)(x^2 + 1)"
+          autocomplete="off"
+        />
+
+        <div class="toolbar" aria-label="Quick math symbols">
+          <button type="button" class="chip-btn" data-insert="^2">Power ^2</button>
+          <button type="button" class="chip-btn" data-insert="(a/b)">Fraction (a/b)</button>
+          <button type="button" class="chip-btn" data-insert="sqrt()">Square Root</button>
+          <button type="button" class="chip-btn" data-insert=" * ">Multiply ×</button>
+          <button type="button" class="chip-btn" data-insert=" - ">Minus −</button>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="mode-row">
+          <span class="step-label" style="margin-bottom: 0;">2. Live Preview</span>
+          <div class="mode-toggle" role="group" aria-label="Fraction style">
+            <button type="button" id="btn-stacked" class="active">Stacked Fraction</button>
+            <button type="button" id="btn-inline">One-Line Slash</button>
+          </div>
+        </div>
+        <div id="preview-output" class="preview-box"></div>
+      </section>
+
+      <section class="panel">
+        <label class="step-label" for="code-output">3. Copy for Quiz JSON</label>
+        <textarea id="code-output" readonly></textarea>
+        <div class="actions-row">
+          <button type="button" id="copy-btn" class="copy-btn">Copy Quiz Code</button>
+          <span id="status-msg" class="status-msg" role="status"></span>
+        </div>
+      </section>
+    </main>
+
+    <script>
+      const inputEl = document.getElementById("math-input");
+      const previewEl = document.getElementById("preview-output");
+      const codeEl = document.getElementById("code-output");
+      const copyBtn = document.getElementById("copy-btn");
+      const statusEl = document.getElementById("status-msg");
+      const btnStacked = document.getElementById("btn-stacked");
+      const btnInline = document.getElementById("btn-inline");
+
+      let useStackedFraction = true;
+
+      function escapeHtml(text) {
+        return text
+          .replace(/&/g, "&")
+          .replace(/</g, "<")
+          .replace(/>/g, ">");
+      }
+
+      // Finds matching closing parenthesis starting from index of '('
+      function findClosingParen(str, openIndex) {
+        let depth = 0;
+        for (let i = openIndex; i < str.length; i++) {
+          if (str[i] === "(") depth++;
+          else if (str[i] === ")") {
+            depth--;
+            if (depth === 0) return i;
+          }
+        }
+        return -1;
+      }
+
+      // Converts (numerator/denominator) into stacked .frac span or inline (num/den)
+      function convertFractions(expr, stacked) {
+        let out = "";
+        let i = 0;
+
+        while (i < expr.length) {
+          if (expr[i] === "(") {
+            const closeIdx = findClosingParen(expr, i);
+            if (closeIdx !== -1) {
+              const inside = expr.slice(i + 1, closeIdx);
+              const slashIdx = findTopLevelSlash(inside);
+              if (slashIdx !== -1) {
+                const numRaw = inside.slice(0, slashIdx).trim();
+                const denRaw = inside.slice(slashIdx + 1).trim();
+                const numHtml = convertMath(numRaw, stacked);
+                const denHtml = convertMath(denRaw, stacked);
+
+                if (stacked) {
+                  out += `<span class='frac'><span>${numHtml}</span><span>${denHtml}</span></span>`;
+                } else {
+                  out += `(${numHtml}/${denHtml})`;
+                }
+                i = closeIdx + 1;
+                continue;
+              }
+            }
+          }
+          out += expr[i];
+          i++;
+        }
+
+        return out;
+      }
+
+      function findTopLevelSlash(str) {
+        let depth = 0;
+        for (let i = 0; i < str.length; i++) {
+          if (str[i] === "(") depth++;
+          else if (str[i] === ")") depth--;
+          else if (str[i] === "/" && depth === 0) return i;
+        }
+        return -1;
+      }
+
+      function convertMath(raw, stacked) {
+        let text = raw.trim();
+        if (!text) return "";
+
+        // Handle sqrt(...) first
+        text = text.replace(/sqrt\(([^()]+)\)/gi, (_, inner) => {
+          return `√(${convertMath(inner, stacked)})`;
+        });
+
+        // Handle fractions in parentheses like (3/2) or (4x + 5)/(2x - 7)
+        text = convertFractions(text, stacked);
+
+        // Escape any leftover < or > before adding HTML tags
+        text = escapeHtml(text);
+
+        // Convert powers: x^2 or x^(n+1)
+        text = text.replace(/\^\(([^()]+)\)/g, "<sup>$1</sup>");
+        text = text.replace(/\^([a-zA-Z0-9]+)/g, "<sup>$1</sup>");
+
+        // Nicer math minus and multiplication signs
+        text = text.replace(/\s-\s/g, " − ");
+        text = text.replace(/\s\*\s/g, " × ");
+
+        return text;
+      }
+
+      function updateOutput() {
+        const html = convertMath(inputEl.value, useStackedFraction);
+        previewEl.innerHTML = html || "<span style='color:#888;font-size:15px;'>Type an expression above to preview...</span>";
+        codeEl.value = html;
+        statusEl.textContent = "";
+      }
+
+      btnStacked.addEventListener("click", () => {
+        useStackedFraction = true;
+        btnStacked.classList.add("active");
+        btnInline.classList.remove("active");
+        updateOutput();
+      });
+
+      btnInline.addEventListener("click", () => {
+        useStackedFraction = false;
+        btnInline.classList.add("active");
+        btnStacked.classList.remove("active");
+        updateOutput();
+      });
+
+      document.querySelectorAll(".chip-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const insertText = btn.getAttribute("data-insert") || "";
+          const start = inputEl.selectionStart ?? inputEl.value.length;
+          const end = inputEl.selectionEnd ?? inputEl.value.length;
+          inputEl.value =
+            inputEl.value.slice(0, start) + insertText + inputEl.value.slice(end);
+          inputEl.focus();
+          updateOutput();
+        });
+      });
+
+      copyBtn.addEventListener("click", async () => {
+        if (!codeEl.value) return;
+        try {
+          await navigator.clipboard.writeText(codeEl.value);
+          statusEl.textContent = "Copied!";
+        } catch {
+          codeEl.select();
+          document.execCommand("copy");
+          statusEl.textContent = "Copied!";
+        }
+      });
+
+      inputEl.addEventListener("input", updateOutput);
+      updateOutput();
+    </script>
+  </body>
+</html>
