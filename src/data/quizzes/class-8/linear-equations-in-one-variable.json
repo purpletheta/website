@@ -47,87 +47,87 @@
       "question": "When solving 4x + <span class='frac'><span>5</span><span>2</span></span> = <span class='frac'><span>x</span><span>2</span></span> − 8, multiplying both sides by 2 transforms it to 8x + 5 = x − 16. Solving this simplified equation gives x = ________?",
       "options": ["-1", "-2", "-3", "-4"],
       "correctIndex": 2,
-      "explanation": "moving all variable terms and constant terms together gives 7x = -21, yields x = -3."
+      "explanation": "Subtracting x from both sides gives 7x + 5 = −16, and subtracting 5 gives 7x = −21, which yields x = −3 when divided by 7."
     },
     {
       "id": "le-t1-q7",
       "topicSlug": "introduction-to-linear-expressions-and-equations",
-      "question": "How many square tiles are needed to build a solid 6 × 6 square grid?",
-      "options": ["12", "24", "36", "42"],
-      "correctIndex": 2,
-      "explanation": "A 6 × 6 grid contains 6<sup>2</sup> = 36 tiles."
+      "question": "When working with the linear equation 8x+10=6x−21, which of the following operations correctly maintains the equality of both sides?",
+      "options": ["Subtracting 6x from both the left-hand side and the right-hand side.", "Multiplying only the left-hand side by 2.", "Subtracting 10 from the left-hand side while adding 10 to the right-hand side.", "Dividing the left-hand side by 8 and the right-hand side by 6."],
+      "correctIndex": 0,
+      "explanation": "Performing the exact same mathematical operation on both sides of an equation keeps the balance intact."
     },
     {
       "id": "le-t1-q8",
       "topicSlug": "introduction-to-linear-expressions-and-equations",
-      "question": "Which two consecutive whole numbers does 40 lie between when squared?",
-      "options": ["5 and 6", "6 and 7", "7 and 8", "8 and 9"],
-      "correctIndex": 1,
-      "explanation": "6<sup>2</sup> = 36 and 7<sup>2</sup> = 49, so 40 lies between 6<sup>2</sup> and 7<sup>2</sup>."
-    },
-    {
-      "id": "sq-t2-q1",
-      "topicSlug": "properties-of-square-numbers",
-      "question": "Which digit can NEVER appear in the units place of a perfect square?",
-      "options": ["1", "4", "6", "7"],
+      "question": "The solution to the linear equation <span class='frac'><span>m+1</span><span>2</span></span> + <span class='frac'><span>m-2</span><span>3</span></span> = 1 is m = ________",
+      "options": ["<span class='frac'><span>1</span><span>5</span></span>", "<span class='frac'><span>6</span><span>5</span></span>", "<span class='frac'><span>4</span><span>5</span></span>", "<span class='frac'><span>7</span><span>5</span></span>"],
       "correctIndex": 3,
-      "explanation": "Perfect squares only end in 0, 1, 4, 5, 6, or 9—never in 2, 3, 7, or 8."
+      "explanation": "Multiplying all terms by 6 gives 3(m+1)+2(m−2)=6, which simplifies to 5m−1=6 and solves to m = 7/5."
     },
     {
-      "id": "sq-t2-q2",
-      "topicSlug": "properties-of-square-numbers",
-      "question": "What will be the units digit of the square of 239?",
-      "options": ["1", "3", "6", "9"],
+      "id": "le-t2-q1",
+      "topicSlug": "linear-equations-with-variables-on-both-sides",
+      "question": "When solving a linear equation with variables on both sides, such as 3x−2=x+6, why is subtracting x from both sides a mathematically valid step?",
+      "options": ["It is only valid to subtract constants, not terms containing variables, from an equation.", "Since variables represent numbers, subtracting the same variable term from both sides maintains equality while consolidating variable terms onto one side.", "Subtracting x changes the overall quantitative value of the equation to zero.", "Subtracting x eliminates the variable from the left-hand side while keeping the right-hand side unchanged."],
+      "correctIndex": 1,
+      "explanation": "Because variables represent numerical values, the balance property of equality allows subtracting a variable term from both sides just like a constant."
+    },
+    {
+      "id": "le-t2-q2",
+      "topicSlug": "linear-equations-with-variables-on-both-sides",
+      "question": "Consider the equation <span class='frac'><span>4x+5</span><span>3</span></span> = <span class='frac'><span>2x-7</span><span>2</span></span>. Why is it mathematically incorrect to multiply only the left-hand side by 3 and only the right-hand side by 2?",
+      "options": ["Doing different operations on opposite sides breaks the fundamental balance of the equation.", "Denominators must be cleared by subtracting them from both sides rather than multiplying.", "The left-hand side must always be multiplied by a smaller integer than the right-hand side.", "Multiplying by denominators increases the overall degree of the linear equation."],
       "correctIndex": 0,
-      "explanation": "Since 239 ends in 9 and 9<sup>2</sup> = 81, the square of 239 ends in 1."
+      "explanation": "An equation represents an equality, so any operation performed on one side must also be applied to the other side to preserve that equality."
     },
     {
-      "id": "sq-t2-q3",
-      "topicSlug": "properties-of-square-numbers",
-      "question": "Without calculating, which of these is definitely NOT a perfect square?",
-      "options": ["1,024", "2,401", "5,483", "6,561"],
+      "id": "le-t2-q3",
+      "topicSlug": "linear-equations-with-variables-on-both-sides",
+      "question": "To clear the denominators in the equation <span class='frac'><span>4x+5</span><span>3</span></span> = <span class='frac'><span>2x-7</span><span>2</span></span>, both sides are multiplied by the LCM of 3 and 2, which is 6. What is the resulting simplified equation before expanding the parentheses?",
+      "options": ["3(4x + 5) = 2(2x − 7)", "6(4x + 5) = 6(2x − 7)", "4x + 5 = 2x − 7", "2(4x + 5) = 3(2x − 7)"],
+      "correctIndex": 3,
+      "explanation": "Multiplying <span class='frac'><span>4x+5</span><span>3</span></span> by 6 gives 2(4x + 5), and multiplying <span class='frac'><span>2x-7</span><span>2</span></span> by 6 gives 3(2x − 7)."
+    },
+    {
+      "id": "le-t2-q4",
+      "topicSlug": "linear-equations-with-variables-on-both-sides",
+      "question": "What is the solution to the linear equation 5x + <span class='frac'><span>7</span><span>2</span></span> = <span class='frac'><span>3x</span><span>2</span></span> − 14?",
+      "options": ["x = -3", "x = 5", "x = -5", "x = 3"],
       "correctIndex": 2,
-      "explanation": "5,483 ends in 3, and no perfect square can end in 3."
+      "explanation": "Multiplying by 2 gives 10x + 7 = 3x − 28, transposing 3x yields 7x + 7 = −28, subtracting 7 gives 7x = −35, and dividing by 7 yields x = −5."
     },
     {
-      "id": "sq-t2-q4",
-      "topicSlug": "properties-of-square-numbers",
-      "question": "How many trailing zeros does 400<sup>2</sup> have?",
-      "options": ["2", "3", "4", "6"],
+      "id": "le-t2-q5",
+      "topicSlug": "linear-equations-with-variables-on-both-sides",
+      "question": "If you begin with the equation 3x − 4 = x + 8 and perform the step of subtracting x from both sides, what is the resulting equation?",
+      "options": ["2x − 4 = x + 8", "4x − 4 = 8", "2x − 4 = 8", "3x − 4 = 8"],
       "correctIndex": 2,
-      "explanation": "400 has 2 zeros, so 400<sup>2</sup> = 160,000 has double that: 4 zeros."
+      "explanation": "Subtracting x from 3x on the left gives 2x, and subtracting x from x on the right cancels the variable term, leaving 8."
     },
     {
-      "id": "sq-t2-q5",
-      "topicSlug": "properties-of-square-numbers",
-      "question": "What is the sum of the first 6 odd natural numbers (1 + 3 + 5 + 7 + 9 + 11)?",
-      "options": ["25", "30", "36", "49"],
-      "correctIndex": 2,
-      "explanation": "The sum of the first n odd numbers is n<sup>2</sup>. For n = 6, 6<sup>2</sup> = 36."
-    },
-    {
-      "id": "sq-t2-q6",
-      "topicSlug": "properties-of-square-numbers",
-      "question": "The square of an odd number is always:",
-      "options": ["Even", "Odd", "Divisible by 10", "Ending in 4"],
+      "id": "le-t2-q6",
+      "topicSlug": "linear-equations-with-variables-on-both-sides",
+      "question": "Starting from the equation 8x+10=6x−21, what is the simplified form after transposing 6x to the left-hand side and 10 to the right-hand side?",
+      "options": ["14x = −11", "2x = −31", "2x = −11", "2x = 31"],
       "correctIndex": 1,
-      "explanation": "Odd × Odd is always odd (for example, 5<sup>2</sup> = 25, 7<sup>2</sup> = 49)."
+      "explanation": "Subtracting 6x from 8x yields 2x, and subtracting 10 from −21 yields −31."
     },
     {
-      "id": "sq-t2-q7",
-      "topicSlug": "properties-of-square-numbers",
-      "question": "Which of these numbers ending in zeros can be a perfect square?",
-      "options": ["90", "900", "9,000", "900,000"],
-      "correctIndex": 1,
-      "explanation": "A perfect square must end with an even number of zeros. 900 = 30<sup>2</sup> has 2 zeros."
+      "id": "le-t2-q7",
+      "topicSlug": "linear-equations-with-variables-on-both-sides",
+      "question": "In the process of solving linear equations, what does the technique of 'transposing' a term mean?",
+      "options": ["Moving a term to the opposite side of the equal sign by applying its inverse arithmetic operation.", "Flipping the numerator and denominator of fractions on both sides of the equation.", "Replacing the variable with a constant number to test if the solution is valid.", "Dividing both sides of the equation by zero to remove unwanted coefficients."],
+      "correctIndex": 0,
+      "explanation": "Transposing is a shorthand for balancing an equation by performing inverse operations to move terms across the equal sign."
     },
     {
-      "id": "sq-t2-q8",
-      "topicSlug": "properties-of-square-numbers",
-      "question": "What is the units digit of 84<sup>2</sup>?",
-      "options": ["2", "4", "6", "8"],
-      "correctIndex": 2,
-      "explanation": "84 ends in 4, and 4<sup>2</sup> = 16, so 84<sup>2</sup> ends in 6."
+      "id": "le-t2-q8",
+      "topicSlug": "linear-equations-with-variables-on-both-sides",
+      "question": "To eliminate the fractional denominators in the equation <span class='frac'><span>2x+1</span><span>5</span></span> = <span class='frac'><span>x-3</span><span>2</span></span> while maintaining equality, by what number should both sides of the equation be multiplied?",
+      "options": ["12", "15", "8", "10"],
+      "correctIndex": 3,
+      "explanation": "The Least Common Multiple (LCM) of the denominators 5 and 2 is 10, which efficiently clears both fractions."
     }
   ]
 }
