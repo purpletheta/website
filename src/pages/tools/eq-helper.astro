@@ -514,6 +514,8 @@ const pageTitle = "Math Quiz & Markdown Equation Helper";
           else if (ch === ")" || ch === "]" || ch === "}") depth--;
           else if (ch === "/" && depth === 0) {
             if (factor[i - 1] === " " && factor[i + 1] === " ") continue;
+            // Stop denominator before a space + opening bracket, e.g., "2/3 (x+7)"
+            if (/\s[\(\[]/.test(factor.slice(i + 1))) return -1;
             return i;
           }
         }
@@ -535,7 +537,7 @@ const pageTitle = "Math Quiz & Markdown Equation Helper";
         return `${nWrap}/${dWrap}`;
       }
 
-      function processHtmlBrackets(str, stacked) {
+function processHtmlBrackets(str, stacked) {
         let out = "";
         let i = 0;
 
@@ -549,7 +551,18 @@ const pageTitle = "Math Quiz & Markdown Equation Helper";
               const insideHtml = parseHtmlExpression(insideRaw, stacked);
 
               if (stacked && insideHtml.includes("class='frac'")) {
-                out += `<span class='b-wrap'><span class='b-left'>${ch}</span><span class='b-inner'>${insideHtml}</span><span class='b-right'>${closeChar}</span></span>`;
+                // If parentheses wrap ONLY a single .frac, keep just the fraction
+                const isBareSingleFrac =
+                  ch === "(" &&
+                  insideHtml.startsWith("<span class='frac'>") &&
+                  insideHtml.endsWith("</span>") &&
+                  insideHtml.indexOf("<span class='frac'>", 1) === -1;
+
+                if (isBareSingleFrac) {
+                  out += insideHtml;
+                } else {
+                  out += `<span class='b-wrap'><span class='b-left'>${ch}</span><span class='b-inner'>${insideHtml}</span><span class='b-right'>${closeChar}</span></span>`;
+                }
               } else {
                 out += `${ch}${insideHtml}${closeChar}`;
               }
@@ -563,7 +576,6 @@ const pageTitle = "Math Quiz & Markdown Equation Helper";
 
         return out;
       }
-
       function formatHtmlTokens(str) {
         let text = escapeHtml(str);
         text = text.replace(/\^\(([^()]+)\)/g, "<sup>$1</sup>");
@@ -675,7 +687,7 @@ const pageTitle = "Math Quiz & Markdown Equation Helper";
         return text;
       }
 
-      function processLatexBrackets(str) {
+function processLatexBrackets(str) {
         let out = "";
         let i = 0;
 
@@ -689,7 +701,15 @@ const pageTitle = "Math Quiz & Markdown Equation Helper";
               const insideLatex = parseLatexExpression(insideRaw);
 
               if (insideLatex.includes("\\frac")) {
-                out += `\\left${ch}${insideLatex}\\right${closeChar}`;
+                const isBareSingleFrac =
+                  ch === "(" &&
+                  /^\\frac\{[^{}]+\}\{[^{}]+\}$/.test(insideLatex.trim());
+
+                if (isBareSingleFrac) {
+                  out += insideLatex.trim();
+                } else {
+                  out += `\\left${ch}${insideLatex}\\right${closeChar}`;
+                }
               } else {
                 out += `${ch}${insideLatex}${closeChar}`;
               }
