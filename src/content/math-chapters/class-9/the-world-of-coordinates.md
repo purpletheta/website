@@ -30,6 +30,12 @@ Have you ever wondered how Google Maps knows exactly where you are? Or how a com
 
 In this chapter, we will explore how mathematics helps us describe the exact position of objects and places. We will begin with simple grids and gradually discover the Cartesian Coordinate System, where two number lines work together to locate any point on a flat surface.
 
+<!-- Image slot for 16x9 image -->
+<figure class="blog-feature-figure is-wide">
+  <img src="/images/math/class-9/the-world-of-coordinates/banner-introduction.jpg" alt="A journey through positions, patterns and geometry." />
+  <figcaption>A journey through positions, patterns and geometry.</figcaption>
+</figure>
+
 You will learn about the **x-axis, y-axis, origin and four quadrants,** and understand how positive and negative numbers help us identify positions in different directions.
 
 But there is much more to coordinates than simply locating points!
