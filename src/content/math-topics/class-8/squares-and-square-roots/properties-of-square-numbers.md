@@ -6,12 +6,28 @@ chapterSlug: "squares-and-square-roots"
 topicOrder: 2
 pubDate: 2026-12-05
 
+# Author defaults to PurpleTheta (/images/authors/purpletheta.png) automatically
+
+# 2. Media (Optional - uncomment when ready)
+# heroImage: "/images/math/class-8/chapter-slug/topic-slug.jpg"
+# heroAlt: "Clear description of the topic image"
+# youtubeUrl: "https://www.youtube.com/watch?v=VIDEO_ID"
+
+# 3. Downloads (Optional - uncomment when PDF is ready)
+# downloadUrl: "/downloads/class-8/chapter-slug/topic-slug.pdf"
+# downloadLabel: "Download Topic Notes (PDF)"
+
+# 4. Related Content (Optional - uncomment when linking)
+# relatedBlogSlug: "blog-post-slug"
+
+# 5. Key Concepts Box (Shown above the lesson)
 keyConcepts:
   - "Every perfect square ends only in the digits <strong>0, 1, 4, 5, 6, or 9</strong>."
   - "Any number ending in <strong>2, 3, 7, or 8</strong> can never be a perfect square."
   - "A square number always ends with an <strong>even number of zeros</strong> (for example, $10^2 = 100$, $20^2 = 400$)."
   - "The sum of the first $n$ odd natural numbers is always equal to $n^2$."
 
+# 6. Publishing Status (Required)
 draft: false
 ---
 

@@ -4,26 +4,21 @@ description: "Solve mathematical puzzles by finding the value of an unknown vari
 classSlug: "class-8"
 chapterNumber: 1
 
-# Optional Downloadable PDF / Worksheet
-# downloadUrl: "/downloads/class-8/squares-worksheet.pdf"
+# 2. Media (Optional - leave commented out if not ready)
+# heroImage: "/images/math/class-8/chapter-slug/banner.jpg"
+# heroAlt: "Short description of the banner image"
+# youtubeUrl: "https://www.youtube.com/watch?v=VIDEO_ID"
+
+# 3. Downloads (Optional - uncomment when PDF is ready)
+# downloadUrl: "/downloads/class-8/chapter-slug.pdf"
 # downloadLabel: "Download Worksheet (PDF)"
 
-# Optional Related Book & Blog
-# relatedBookSlug: "your-book-slug"
+# 4. Related Content (Optional - remove # when linking)
+# relatedBlogSlug: "blog-post-slug"
+# relatedBookSlug: "book-slug"
 # ebookUrl: ""
-# relatedBlogSlug: "why-square-numbers"
 
-# Optional banner image (uncomment once you upload an image to public/images/math/...)
-# heroImage: "/images/math/class-8/linear-equations-in-one-variable/linear-equations-in-one-variable.jpg"
-# heroAlt: "Geometric square grids illustrating square numbers"
-
-# Optional chapter overview YouTube video (replace with your playlist or summary video)
-# youtubeUrl: "https://www.youtube.com/watch?v=Rz86f6xX2bI"
-
-# Links to your existing blog post (leave blank if none)
-# relatedBlogSlug: "why-square-numbers"
-# relatedBookSlug: "your-book-slug-here"
-
+# 5. Quiz & Publishing (Required)
 # Points to src/data/quizzes/class-8/linear-equations-in-one-variable.json
 quizFile: "class-8/linear-equations-in-one-variable"
 draft: false

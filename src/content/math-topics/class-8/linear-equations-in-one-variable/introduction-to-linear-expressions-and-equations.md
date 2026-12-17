@@ -6,6 +6,8 @@ chapterSlug: "linear-equations-in-one-variable"
 topicOrder: 1
 pubDate: 2026-12-05
 
+# Author defaults to PurpleTheta (/images/authors/purpletheta.png) automatically
+
 # 2. Media (Optional - uncomment when ready)
 # heroImage: "/images/math/class-8/chapter-slug/topic-slug.jpg"
 # heroAlt: "Clear description of the topic image"

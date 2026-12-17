@@ -4,17 +4,21 @@ description: "Understand square numbers, their visual geometry, key digit patter
 classSlug: "class-8"
 chapterNumber: 2
 
-# Optional banner image (uncomment once you upload an image to public/images/math/...)
-# heroImage: "/images/math/class-8/squares-and-square-roots/banner.jpg"
-# heroAlt: "Geometric square grids illustrating square numbers"
-
-# Optional chapter overview YouTube video (replace with your playlist or summary video)
+# 2. Media (Optional - leave commented out if not ready)
+# heroImage: "/images/math/class-8/chapter-slug/banner.jpg"
+# heroAlt: "Short description of the banner image"
 youtubeUrl: "https://www.youtube.com/watch?v=Rz86f6xX2bI"
 
-# Links to your existing blog post (leave blank if none)
-relatedBlogSlug: "why-square-numbers"
-# relatedBookSlug: "your-book-slug-here"
+# 3. Downloads (Optional - uncomment when PDF is ready)
+# downloadUrl: "/downloads/class-8/chapter-slug.pdf"
+# downloadLabel: "Download Worksheet (PDF)"
 
+# 4. Related Content (Optional - remove # when linking)
+# relatedBlogSlug: "why-square-numbers"
+# relatedBookSlug: "book-slug"
+# ebookUrl: ""
+
+# 5. Quiz & Publishing (Required)
 # Points to src/data/quizzes/class-8/squares-and-square-roots.json
 quizFile: "class-8/squares-and-square-roots"
 draft: false

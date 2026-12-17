@@ -8,19 +8,23 @@ pubDate: 2026-12-05
 
 # Author defaults to PurpleTheta (/images/authors/purpletheta.png) automatically
 
-# Optional banner image & YouTube lesson link
-# heroImage: "/images/math/class-8/squares-and-square-roots/what-is-a-square-number.jpg"
-# heroAlt: "Visual representation of 1 squared, 2 squared, 3 squared, and 4 squared"
-youtubeUrl: "https://www.youtube.com/watch?v=Rz86f6xX2bI"
+# 2. Media (Optional - uncomment when ready)
+# heroImage: "/images/math/class-8/chapter-slug/topic-slug.jpg"
+# heroAlt: "Clear description of the topic image"
+# youtubeUrl: "https://www.youtube.com/watch?v=VIDEO_ID"
 
-# Key Concepts box shown above the lesson
+# 3. Downloads (Optional - uncomment when PDF is ready)
+# downloadUrl: "/downloads/class-8/chapter-slug/topic-slug.pdf"
+# downloadLabel: "Download Topic Notes (PDF)"
+
+# 4. Related Content (Optional - uncomment when linking)
+# relatedBlogSlug: "blog-post-slug"
+
+# 5. Key Concepts Box (Shown above the lesson)
 keyConcepts:
   - "A <strong>square number</strong> (or perfect square) is the product of an integer multiplied by itself: $n^2 = n \\times n$."
   - "Geometrically, $n^2$ represents the area of a square with side length $n$ units."
   - "The first five perfect squares are $1^2 = 1$, $2^2 = 4$, $3^2 = 9$, $4^2 = 16$, and $5^2 = 25$."
-
-# Optional related blog post (links directly to your real blog post!)
-relatedBlogSlug: "why-square-numbers"
 
 # 6. Publishing Status (Required)
 draft: false

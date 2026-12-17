@@ -6,10 +6,26 @@ chapterSlug: "linear-equations-in-one-variable"
 topicOrder: 2
 pubDate: 2026-12-15
 
+# Author defaults to PurpleTheta (/images/authors/purpletheta.png) automatically
+
+# 2. Media (Optional - uncomment when ready)
+# heroImage: "/images/math/class-8/chapter-slug/topic-slug.jpg"
+# heroAlt: "Clear description of the topic image"
+# youtubeUrl: "https://www.youtube.com/watch?v=VIDEO_ID"
+
+# 3. Downloads (Optional - uncomment when PDF is ready)
+# downloadUrl: "/downloads/class-8/chapter-slug/topic-slug.pdf"
+# downloadLabel: "Download Topic Notes (PDF)"
+
+# 4. Related Content (Optional - uncomment when linking)
+# relatedBlogSlug: "blog-post-slug"
+
+# 5. Key Concepts Box (Shown above the lesson)
 keyConcepts:
   - "The main goal when solving these equations is to <strong>group all variable terms on one side</strong> (LHS or RHS) and <strong>relocate all constant numbers to the opposite side</strong>."
   - "Because variables represent real numbers, adding or subtracting a term containing a variable across both sides is entirely valid and equivalent to <strong>transposing</strong> the term."
 
+# 6. Publishing Status (Required)
 draft: false
 ---
 
