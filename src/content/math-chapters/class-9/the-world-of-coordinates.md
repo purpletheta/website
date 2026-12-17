@@ -5,8 +5,8 @@ classSlug: "class-9"
 chapterNumber: 1
 
 # 2. Media (Optional - leave commented out if not ready)
-heroImage: "/images/math/class-9/the-world-of-coordinates/banner-introduction.jpg"
-heroAlt: "A journey through positions, patterns and geometry."
+# heroImage: "/images/math/class-9/the-world-of-coordinates/banner-introduction.jpg"
+# heroAlt: "A journey through positions, patterns and geometry."
 # youtubeUrl: "https://youtu.be/zwvhzBd_zoM"
 
 # 3. Downloads (Optional - uncomment when PDF is ready)
