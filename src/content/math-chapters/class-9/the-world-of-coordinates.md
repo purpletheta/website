@@ -36,7 +36,7 @@ In this chapter, we will explore how mathematics helps us describe the exact pos
   <figcaption>A journey through positions, patterns and geometry.</figcaption>
 </figure>
 
-You will learn about the **x-axis, y-axis, origin and four quadrants,** and understand how positive and negative numbers help us identify positions in different directions.
+You will learn about the **$x$-axis, $y$-axis, origin and four quadrants,** and understand how positive and negative numbers help us identify positions in different directions.
 
 But there is much more to coordinates than simply locating points!
 
