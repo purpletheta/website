@@ -83,7 +83,7 @@ Now simplify each term:
 * LHS Term 1: $$10 \times \frac{4x}{5} = 2 \times 4x = 8x$$
 * LHS Term 2: $10 \times 2 = 20$
 * RHS Term 1: $$10 \times \frac{3x}{10} = 1 \times 3x = 3x$$
-* RHS Term 2: $10 \times 1 = 10$
+* RHS Term 1: $10 \times 1 = 10$
 
 This yields a clean, whole-number equation:
 
