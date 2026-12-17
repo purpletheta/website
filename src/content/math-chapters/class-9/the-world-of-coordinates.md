@@ -5,8 +5,8 @@ classSlug: "class-9"
 chapterNumber: 1
 
 # 2. Media (Optional - leave commented out if not ready)
-# heroImage: "/images/math/class-8/chapter-slug/banner.jpg"
-# heroAlt: "Short description of the banner image"
+heroImage: "/images/math/class-9/the-world-of-coordinates/banner-introduction.jpg""
+heroAlt: "A journey through positions, patterns and geometry."
 # youtubeUrl: "https://youtu.be/zwvhzBd_zoM"
 
 # 3. Downloads (Optional - uncomment when PDF is ready)
@@ -29,12 +29,6 @@ draft: false
 Have you ever wondered how Google Maps knows exactly where you are? Or how a computer knows where to display an image on your screen? Behind many of these everyday technologies is a fascinating mathematical idea called **Coordinates**.
 
 In this chapter, we will explore how mathematics helps us describe the exact position of objects and places. We will begin with simple grids and gradually discover the Cartesian Coordinate System, where two number lines work together to locate any point on a flat surface.
-
-<figure class="blog-feature-figure is-wide">
-  <img src="/images/math/class-9/the-world-of-coordinates/banner-introduction.jpg" alt="A journey through positions, patterns and geometry." />
-  <figcaption>A journey through positions, patterns and geometry.</figcaption>
-</figure>
-
 
 You will learn about the **x-axis, y-axis, origin and four quadrants,** and understand how positive and negative numbers help us identify positions in different directions.
 
