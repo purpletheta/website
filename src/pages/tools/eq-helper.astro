@@ -743,8 +743,20 @@ function processLatexBrackets(str) {
 
         const slashIdx = findTopLevelSlash(trimmed);
         if (slashIdx !== -1) {
-          const numClean = unwrapOuterParens(trimmed.slice(0, slashIdx));
-          const denClean = unwrapOuterParens(trimmed.slice(slashIdx + 1));
+          const left = trimmed.slice(0, slashIdx);
+          const rightAll = trimmed.slice(slashIdx + 1);
+          const spaceBracketMatch = rightAll.match(/^([^\s]+)(\s+[\(\[].*)$/);
+
+          if (spaceBracketMatch) {
+            const numClean = unwrapOuterParens(left);
+            const denClean = unwrapOuterParens(spaceBracketMatch[1]);
+            const fracTex = `\\frac{${parseLatexExpression(numClean)}}{${parseLatexExpression(denClean)}}`;
+            const restTex = parseLatexExpression(spaceBracketMatch[2]);
+            return `${fracTex} ${restTex}`;
+          }
+
+          const numClean = unwrapOuterParens(left);
+          const denClean = unwrapOuterParens(rightAll);
           return `\\frac{${parseLatexExpression(numClean)}}{${parseLatexExpression(denClean)}}`;
         }
 
