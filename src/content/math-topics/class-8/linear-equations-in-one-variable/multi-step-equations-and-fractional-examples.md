@@ -24,15 +24,19 @@ Let us work through two distinct examples from the ground up to master these tec
 
 Consider the equation where a variable appears on the LHS as a standalone term and on the RHS inside a bracket multiplied by a fraction:
 
-  $$x = <span class='frac'><span>2</span><span>3</span></span>(x+7)$$
+  $$x = \frac{2}{3} (x + 7)$$
 
 #### Step 1: Eliminate the Fractional Denominator
 
 Working with fractions inside brackets can lead to calculation errors. To eliminate the denominator $3$, we multiply both sides of the equation by $3$:
 
-  3  ×  x = 3  ×  <span class='frac'><span>2</span><span>3</span></span>(x+7)
+  $$3 \times x = 3 \times \frac{2}{3} (x + 7)$$
 
-On the LHS, $3 \times x = 3x$. On the RHS, the factor $3$ cancels out the denominator 3 · <span class='b-wrap'><span class='b-left'>(</span><span class='b-inner'>3 × <span class='frac'><span>2</span><span>3</span></span></span><span class='b-right'>)</span></span> = 2, leaving:
+On the LHS, $3 \times x = 3x$. On the RHS, the factor $3$ cancels out the denominator $3$. 
+
+  $$3 \times \frac{2}{3} = 2$$
+
+leaving:
 
   $$3x = 2(x + 7)$$
 
@@ -60,7 +64,7 @@ Simplifying both sides gives the final solution:
 
 Now, let us examine a more complex scenario where fractions with different denominators appear on both sides of the equation:
 
-  <span class='frac'><span>4x</span><span>5</span></span> + 2 = <span class='frac'><span>3x</span><span>10</span></span> + 1
+  $$\frac{4x}{5} + 2 = \frac{3x}{10} + 1$$
 
 #### Step 1: Eliminate All Fractions Using the LCM
 
@@ -68,17 +72,17 @@ The denominators present in this equation are $5$ on the LHS and $10$ on the RHS
 
 Multiply every term on both sides by $10$:
 
-  10 · <span class='b-wrap'><span class='b-left'>(</span><span class='b-inner'><span class='frac'><span>4x</span><span>5</span></span> + 2</span><span class='b-right'>)</span></span> = 10 · <span class='b-wrap'><span class='b-left'>(</span><span class='b-inner'><span class='frac'><span>3x</span><span>10</span></span> + 1</span><span class='b-right'>)</span></span>
+  $$10 \cdot \left(\frac{4x}{5} + 2\right) = 10 \cdot \left(\frac{3x}{10} +\right)$$
 
 Distribute $10$ across each individual term:
 
-  10 x <span class='b-wrap'><span class='b-left'>(</span><span class='b-inner'><span class='frac'><span>4x</span><span>5</span></span></span><span class='b-right'>)</span></span> + 10 x 2 = 10 x <span class='b-wrap'><span class='b-left'>(</span><span class='b-inner'><span class='frac'><span>3x</span><span>10</span></span></span><span class='b-right'>)</span></span> + 10 x 1
+  $$10 \times \frac{4x}{5} + 10 \times 2 = 10 \times \frac{3x}{10} + 10 \times 1$$
 
 Now simplify each term:
 
-* LHS Term 1: 10 x <span class='b-wrap'><span class='b-left'>(</span><span class='b-inner'><span class='frac'><span>4x</span><span>5</span></span></span><span class='b-right'>)</span></span> = 2 x 4x = 8x
+* LHS Term 1: $$10 \times \frac{4x}{5} = 2 \times 4x = 8x$$
 * LHS Term 2: $10 \times 2 = 20$
-* RHS Term 1: 10 x <span class='b-wrap'><span class='b-left'>(</span><span class='b-inner'><span class='frac'><span>3x</span><span>10</span></span></span><span class='b-right'>)</span></span> = 1 x 3x = 3x
+* RHS Term 1: $$10 \times \frac{3x}{10} = 1 \times 3x = 3x$$
 * RHS Term 2: $10 \times 1 = 10$
 
 This yields a clean, whole-number equation:
@@ -105,7 +109,7 @@ $$5x = -10$$
 
 Finally, divide both sides by $5$ to find the value of $x$:
 
-  $$x = − <span class='frac'><span>10</span><span>5</span></span>
+  $$x - - \frac{10}{5}$$
 
   $$x = -2$$
 
