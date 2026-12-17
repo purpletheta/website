@@ -21,6 +21,8 @@ keyConcepts:
 
 # Optional related blog post (links directly to your real blog post!)
 relatedBlogSlug: "why-square-numbers"
+
+# 6. Publishing Status (Required)
 draft: false
 ---
 

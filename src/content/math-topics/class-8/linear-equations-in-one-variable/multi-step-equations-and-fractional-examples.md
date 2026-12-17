@@ -6,11 +6,25 @@ chapterSlug: "linear-equations-in-one-variable"
 topicOrder: 3
 pubDate: 2026-12-16
 
+# 2. Media (Optional - uncomment when ready)
+# heroImage: "/images/math/class-8/chapter-slug/topic-slug.jpg"
+# heroAlt: "Clear description of the topic image"
+# youtubeUrl: "https://www.youtube.com/watch?v=VIDEO_ID"
+
+# 3. Downloads (Optional - uncomment when PDF is ready)
+# downloadUrl: "/downloads/class-8/chapter-slug/topic-slug.pdf"
+# downloadLabel: "Download Topic Notes (PDF)"
+
+# 4. Related Content (Optional - uncomment when linking)
+# relatedBlogSlug: "blog-post-slug"
+
+# 5. Key Concepts Box (Shown above the lesson)
 keyConcepts:
   - "<strong>Balance Scale Rule:</strong> Perform identical arithmetic operations on both sides of the equation to maintain equality."
   - "<strong>Clear Fractions First:</strong> Multiply every term by the LCM of all denominators to eliminate fractions in a single step."
   - "<strong>Isolate Variables:</strong> Group all variable terms on one side and constant numbers on the other to solve for the unknown."
-  
+
+# 6. Publishing Status (Required)
 draft: false
 ---
 
