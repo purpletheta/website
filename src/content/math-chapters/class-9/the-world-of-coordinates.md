@@ -23,7 +23,6 @@ chapterNumber: 1
 quizFile: "class-9/the-world-of-coordinates"
 draft: false
 ---
-
 ## **A Mathematical Way to Find Your Place**
 
 Have you ever wondered how Google Maps knows exactly where you are? Or how a computer knows where to display an image on your screen? Behind many of these everyday technologies is a fascinating mathematical idea called **Coordinates**.
