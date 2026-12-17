@@ -11,7 +11,7 @@ pubDate: 2026-12-16
 # 2. Media (Optional - uncomment when ready)
 # heroImage: "/images/math/class-8/chapter-slug/topic-slug.jpg"
 # heroAlt: "Clear description of the topic image"
-# youtubeUrl: "https://www.youtube.com/watch?v=VIDEO_ID"
+youtubeUrl: "https://youtu.be/0NCxO-3mZo0"
 
 # 3. Downloads (Optional - uncomment when PDF is ready)
 # downloadUrl: "/downloads/class-8/chapter-slug/topic-slug.pdf"
