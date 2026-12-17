@@ -514,8 +514,6 @@ const pageTitle = "Math Quiz & Markdown Equation Helper";
           else if (ch === ")" || ch === "]" || ch === "}") depth--;
           else if (ch === "/" && depth === 0) {
             if (factor[i - 1] === " " && factor[i + 1] === " ") continue;
-            // Stop denominator before a space + opening bracket, e.g., "2/3 (x+7)"
-            if (/\s[\(\[]/.test(factor.slice(i + 1))) return -1;
             return i;
           }
         }
