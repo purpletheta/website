@@ -602,7 +602,16 @@ function processHtmlBrackets(str, stacked) {
 
         const slashIdx = findTopLevelSlash(trimmed);
         if (slashIdx !== -1) {
-          return renderHtmlFraction(trimmed.slice(0, slashIdx), trimmed.slice(slashIdx + 1), stacked);
+          const left = trimmed.slice(0, slashIdx);
+          const rightAll = trimmed.slice(slashIdx + 1);
+          const spaceBracketMatch = rightAll.match(/^([^\s]+)(\s+[\(\[].*)$/);
+
+          if (spaceBracketMatch) {
+            const fracHtml = renderHtmlFraction(left, spaceBracketMatch[1], stacked);
+            const restHtml = parseHtmlExpression(spaceBracketMatch[2], stacked);
+            return `${fracHtml} ${restHtml}`;
+          }
+          return renderHtmlFraction(left, rightAll, stacked);
         }
 
         let out = "";
