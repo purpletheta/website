@@ -24,7 +24,7 @@ Let us work through two distinct examples from the ground up to master these tec
 
 Consider the equation where a variable appears on the LHS as a standalone term and on the RHS inside a bracket multiplied by a fraction:
 
-  x = <span class='frac'><span>2</span><span>3</span></span>(x+7)
+  $$x = <span class='frac'><span>2</span><span>3</span></span>(x+7)$$
 
 #### Step 1: Eliminate the Fractional Denominator
 
