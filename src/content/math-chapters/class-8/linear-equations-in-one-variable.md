@@ -24,7 +24,7 @@ quizFile: "class-8/linear-equations-in-one-variable"
 draft: false
 ---
 
-***Welcome to Linear Equations in One Variable!***
+**Welcome to Linear Equations in One Variable!**
 
 At its core, algebra is about finding unknown values. Think of a linear equation as a **balanced scale**: the expression on the left-hand side (LHS) weighs exactly the same as the expression on the right-hand side (RHS). In this chapter, you will learn how to solve equations where an unknown variable (like $x$ or $y$) appears with a maximum power of 1.
 
