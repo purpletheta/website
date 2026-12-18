@@ -1,8 +1,8 @@
 ---
-title: "The World of Coordinates"
-description: "Discover how two numbers can pinpoint any location, measure distances and reveal fascinating patterns in the world of mathematics."
+title: "The Cartesian Plane: Understanding the 2-D coordinate system"
+description: "What if two numbers could tell you the exact position of a point on a flat surface? Meet the Cartesian plane, one of the most useful ideas in coordinate geometry."
 classSlug: "class-9"
-chapterNumber: 1
+chapterNumber: 2
 
 # 2. Media (Optional - leave commented out if not ready)
 # heroImage: "/images/math/class-9/the-world-of-coordinates/banner-introduction.jpg"
