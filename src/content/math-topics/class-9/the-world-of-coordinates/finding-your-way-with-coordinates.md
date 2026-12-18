@@ -39,7 +39,7 @@ Let's look at an example.
 
 <!-- 4x3 (1200 x 900 aspect ratio) image -->
 <figure class="blog-feature-figure is-vertical">
-  <img src="/images/class-9/the-world-of-coordinates/a-park-divided-into-a-grid.jpg" alt="Grid references: column first, row second" loading="lazy" />
+  <img src="/images/math/class-9/the-world-of-coordinates/a-park-divided-into-a-grid.jpg" alt="Grid references: column first, row second" loading="lazy" />
   <figcaption>A Park Map Using a Letter-and-Number Grid.</figcaption>
 </figure>
 
