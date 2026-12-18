@@ -51,7 +51,8 @@ Interestingly, the idea of locating places through organised directions has a lo
 
 **The big idea:** Coordinates replace vague descriptions with a structured and more precise way of identifying locations.
 
-> Key Takeaways
+> Key Takeaways:
+
 > A coordinate system helps us describe the exact position of an object.
 > Grids make locating places easier and more organised.
 > A location can be identified using two references.
