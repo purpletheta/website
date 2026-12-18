@@ -36,7 +36,9 @@ draft: false
 Imagine you have $84$ building blocks. You can arrange them into groups in several ways:
 
 $84 = 2 × 42$
+
 $84 = 3 × 28$
+
 $84 = 4 × 21$
 
 Each expression represents the same number, but the factors are different.
