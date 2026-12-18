@@ -33,31 +33,26 @@ In this chapter, you will explore prime factorisation, understand why every comp
 
 ### What will you learn?
 
-- 1. Prime Numbers and Their Unique Building Blocks
-
+- **1. Prime Numbers and Their Unique Building Blocks**
 Every composite number can be broken down into prime factors. Discover the Fundamental Theorem of Arithmetic and understand why this factorisation is unique.
 
-- 2. HCF and LCM: Finding the Connection
-
+- **2. HCF and LCM: Finding the Connection**
 Learn how prime factorisation makes finding the Highest Common Factor (HCF) and Lowest Common Multiple (LCM) easier. Explore how these two concepts are mathematically connected.
 
-- 3. Understanding the Mystery of Irrational Numbers
-
+- **3. Understanding the Mystery of Irrational Numbers**
 Why can't certain square roots be expressed as fractions? Explore mathematical reasoning and learn how to prove that the square roots of prime numbers are irrational.
-
-- 4. Working with Rational and Irrational Numbers
-
+- **4. Working with Rational and Irrational Numbers**
 What happens when rational and irrational numbers are combined? Understand their important properties through mathematical examples and logical proofs.
 
 ### Why is this chapter important?
 
 Real Numbers is more than just another mathematics chapter. It introduces you to the importance of mathematical reasoning and proof.
 
-You will learn to:
-- Break down numbers into their prime building blocks.
-- Identify common factors and multiples.
-- Understand the uniqueness of prime factorisation.
-- Distinguish between rational and irrational numbers.
-- Construct mathematical proofs using logical reasoning.
+> **You will learn to:**
+> - Break down numbers into their prime building blocks.
+> - Identify common factors and multiples.
+> - Understand the uniqueness of prime factorisation.
+> - Distinguish between rational and irrational numbers.
+> - Construct mathematical proofs using logical reasoning.
 
-> **Ready to explore?** Start with the first topic and build your understanding..
+**Ready to explore?** Start with the first topic and build your understanding..
