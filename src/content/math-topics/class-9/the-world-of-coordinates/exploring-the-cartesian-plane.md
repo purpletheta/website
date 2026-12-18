@@ -99,7 +99,6 @@ There are also special cases:
   <figcaption>Understanding the Special Coordinates - When One Coordinate is Zero</figcaption>
 </figure>
 
-
 **The big idea:** Every point on a two-dimensional plane can be identified using an ordered pair of numbers.
 
 > **Key Takeaways:**

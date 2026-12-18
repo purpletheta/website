@@ -31,7 +31,7 @@ keyConcepts:
 draft: false
 ---
 
-## Every Number Has a Building Structure
+## 1. Every Number Has a Building Structure
 
 Imagine you have $84$ building blocks. You can arrange them into groups in several ways:
 
@@ -55,24 +55,77 @@ Now we have reached the basic building blocks of 84: its prime factors.
 > 
 > A **composite number** has more than two positive factors and can be expressed as a product of smaller natural numbers.
 
+## 2. Discovering Prime Factorisation
 
+Prime factorisation means expressing a composite number as a product of prime numbers.
 
+Let's take a completely new example: 360.
 
+We can break it down using a factor tree until only prime numbers remain.
 
+<!-- 4x3 (1200 x 900 aspect ratio) image -->
+<figure class="blog-feature-figure is-vertical">
+  <img src="/images/math/class-10/real-numbers/prime-factor-tree-of-360.jpg" alt="Breaking Down 360 into Prime Factors" loading="lazy" />
+  <figcaption>Breaking Down 360 into Prime Factors.</figcaption>
+</figure>
 
+Collecting all the prime factors gives:
+$360 = 2 × 2 × 2 × 3 × 3 × 5$
 
+Using powers, we can write:
 
+$$2^{3} \times 3^{2} \times 5$$
 
+This is the prime factorisation of 360.
 
+## 3. The Fundamental Theorem of Arithmetic
 
+Here comes the interesting part!
 
+You might have noticed that we can break a number down in several different ways. However, when we reach the prime factors, something remarkable happens.
 
+No matter which factorisation route we choose, the final collection of prime factors remains the same.
 
-**The big idea:** Every point on a two-dimensional plane can be identified using an ordered pair of numbers.
+This leads us to one of the most important results in number theory: the Fundamental Theorem of Arithmetic.
+
+**It states:** 
+*Every composite number can be expressed as a product of prime numbers, and this factorisation is unique, apart from the order in which the prime factors appear.*
+
+For example:
+
+$84 = 2 × 2 × 3 × 7$
+
+We could also write:
+
+$84 = 7 × 3 × 2 × 2$
+
+The order is different, but the prime factors are exactly the same.
+
+That is the uniqueness property!
+
+### 4. Why Does This Matter?
+
+Prime factorisation is not just a way to break numbers apart. It is a powerful mathematical technique.
+
+It helps us:
+
+- Calculate HCF and LCM efficiently.
+- Understand divisibility between numbers.
+- Establish important mathematical results.
+- Prove why certain numbers are irrational.
+
+In fact, the next topic will use this very idea to explore the relationship between HCF and LCM.
 
 > **Key Takeaways:**
-> * The Cartesian plane has two perpendicular axes: x and y.
-> * The origin is the point (0, 0).
-> * Positive and negative values indicate directions along the axes.
-> * Coordinates are always written in the order (x, y).
-> * A point on either axis has one coordinate equal to zero.
+> 1. Prime numbers are the basic building blocks of composite numbers.
+> 2. Prime factorisation expresses a composite number as a product of primes.
+> 3. Every composite number has exactly one prime factorisation, apart from the order of its factors.
+> 4. The Fundamental Theorem of Arithmetic forms the foundation for several important results in number theory.
+
+**Think About It!**
+
+Suppose two students use completely different factor trees to break down 420.
+
+Will they always end up with the same prime factors?
+
+Try it yourself before moving to the next topic!
