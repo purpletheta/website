@@ -1,6 +1,6 @@
 ---
-title: "The World of Coordinates"
-description: "Discover how two numbers can pinpoint any location, measure distances and reveal fascinating patterns in the world of mathematics."
+title: "Real Numbers"
+description: "Explore prime factorisation, the Fundamental Theorem of Arithmetic, HCF and LCM, and the properties of irrational numbers."
 classSlug: "class-9"
 chapterNumber: 1
 
@@ -20,27 +20,44 @@ chapterNumber: 1
 
 # 5. Quiz & Publishing (Required)
 # Points to src/data/quizzes/class-8/linear-equations-in-one-variable.json
-quizFile: "class-9/the-world-of-coordinates"
+# quizFile: "class-9/the-world-of-coordinates"
 draft: false
 ---
 ## **A Mathematical Way to Find Your Place**
 
-Have you ever wondered how Google Maps knows exactly where you are? Or how a computer knows where to display an image on your screen? Behind many of these everyday technologies is a fascinating mathematical idea called **Coordinates**.
+Numbers are everywhere — from measuring distances and calculating costs to solving complex mathematical problems. But have you ever wondered how numbers are connected, how they can be broken down into simpler parts, or why some numbers can never be expressed as fractions?
 
-In this chapter, we will explore how mathematics helps us describe the exact position of objects and places. We will begin with simple grids and gradually discover the Cartesian Coordinate System, where two number lines work together to locate any point on a flat surface.
+Welcome to the world of Real Numbers, where we explore the fascinating properties of numbers and discover the mathematical principles that connect them.
 
-<!-- Image slot for 16x9 image -->
-<figure class="blog-feature-figure is-wide">
-  <img src="/images/math/class-9/the-world-of-coordinates/banner-introduction.jpg" alt="A journey through positions, patterns and geometry." />
-  <figcaption>A journey through positions, patterns and geometry.</figcaption>
-</figure>
+In this chapter, you will explore prime factorisation, understand why every composite number has a unique prime factorisation, learn how to calculate HCF and LCM, and discover how mathematicians prove that certain numbers are irrational.
 
-You will learn about the **$x$-axis, $y$-axis, origin and four quadrants,** and understand how positive and negative numbers help us identify positions in different directions.
+### What will you learn?
 
-But there is much more to coordinates than simply locating points!
+- 1. Prime Numbers and Their Unique Building Blocks
 
-We will also explore how to calculate the distance between two points, understand how shapes behave when reflected across an axis, and use coordinates to investigate interesting geometric relationships.
+Every composite number can be broken down into prime factors. Discover the Fundamental Theorem of Arithmetic and understand why this factorisation is unique.
 
-Along the way, you will discover how these mathematical ideas connect to real-world applications such as maps, city planning, computer graphics and designing spaces. 
+- 2. HCF and LCM: Finding the Connection
 
-So, are you ready to think like a mathematician, explore the coordinate plane and discover what two numbers can tell us? Let's get started.
+Learn how prime factorisation makes finding the Highest Common Factor (HCF) and Lowest Common Multiple (LCM) easier. Explore how these two concepts are mathematically connected.
+
+- 3. Understanding the Mystery of Irrational Numbers
+
+Why can't certain square roots be expressed as fractions? Explore mathematical reasoning and learn how to prove that the square roots of prime numbers are irrational.
+
+- 4. Working with Rational and Irrational Numbers
+
+What happens when rational and irrational numbers are combined? Understand their important properties through mathematical examples and logical proofs.
+
+### Why is this chapter important?
+
+Real Numbers is more than just another mathematics chapter. It introduces you to the importance of mathematical reasoning and proof.
+
+You will learn to:
+- Break down numbers into their prime building blocks.
+- Identify common factors and multiples.
+- Understand the uniqueness of prime factorisation.
+- Distinguish between rational and irrational numbers.
+- Construct mathematical proofs using logical reasoning.
+
+> **Ready to explore?** Start with the first topic and build your understanding..
