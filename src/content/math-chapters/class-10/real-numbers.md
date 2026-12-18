@@ -1,7 +1,7 @@
 ---
 title: "Real Numbers"
 description: "Explore prime factorisation, the Fundamental Theorem of Arithmetic, HCF and LCM, and the properties of irrational numbers."
-classSlug: "class-9"
+classSlug: "class-10"
 chapterNumber: 1
 
 # 2. Media (Optional - leave commented out if not ready)
