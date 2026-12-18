@@ -2,45 +2,109 @@
 title: "The Cartesian Plane: Understanding the 2-D coordinate system"
 description: "What if two numbers could tell you the exact position of a point on a flat surface? Meet the Cartesian plane, one of the most useful ideas in coordinate geometry."
 classSlug: "class-9"
-chapterNumber: 2
+chapterSlug: "the-world-of-coordinates"
+topicOrder: 2
+pubDate: 2026-12-18
 
-# 2. Media (Optional - leave commented out if not ready)
-# heroImage: "/images/math/class-9/the-world-of-coordinates/banner-introduction.jpg"
-# heroAlt: "A journey through positions, patterns and geometry."
-# youtubeUrl: "https://youtu.be/zwvhzBd_zoM"
+# 2. Media (Optional - uncomment when ready)
+# heroImage: "/images/math/class-8/chapter-slug/topic-slug.jpg"
+# heroAlt: "Clear description of the topic image"
+# youtubeUrl: "https://youtu.be/0NCxO-3mZo0"
 
 # 3. Downloads (Optional - uncomment when PDF is ready)
-# downloadUrl: "/downloads/class-8/chapter-slug.pdf"
-# downloadLabel: "Download Worksheet (PDF)"
+# downloadUrl: "/downloads/class-8/chapter-slug/topic-slug.pdf"
+# downloadLabel: "Download Topic Notes (PDF)"
 
-# 4. Related Content (Optional - remove # when linking)
+# 4. Related Content (Optional - uncomment when linking)
 # relatedBlogSlug: "blog-post-slug"
-# relatedBookSlug: "book-slug"
-# ebookUrl: ""
 
-# 5. Quiz & Publishing (Required)
-# Points to src/data/quizzes/class-8/linear-equations-in-one-variable.json
-quizFile: "class-9/the-world-of-coordinates"
+# 5. Key Concepts Box (Shown above the lesson)
+keyConcepts:
+  - "The Cartesian coordinate system."
+  - "The x-axis and y-axis."
+  - "The origin (0, 0)."
+  - "Positive and negative directions."
+  - "Ordered pairs (x, y)."
+
+# 6. Publishing Status (Required)
 draft: false
 ---
-## **A Mathematical Way to Find Your Place**
 
-Have you ever wondered how Google Maps knows exactly where you are? Or how a computer knows where to display an image on your screen? Behind many of these everyday technologies is a fascinating mathematical idea called **Coordinates**.
+## Think of a treasure hunt on a giant graph paper.
 
-In this chapter, we will explore how mathematics helps us describe the exact position of objects and places. We will begin with simple grids and gradually discover the Cartesian Coordinate System, where two number lines work together to locate any point on a flat surface.
+You are given a clue: the treasure is 3 steps to the right and 2 steps down from the starting point.
 
-<!-- Image slot for 16x9 image -->
-<figure class="blog-feature-figure is-wide">
-  <img src="/images/math/class-9/the-world-of-coordinates/banner-introduction.jpg" alt="A journey through positions, patterns and geometry." />
-  <figcaption>A journey through positions, patterns and geometry.</figcaption>
+How would you mark its location?
+
+To solve this, we need two reference lines that meet at a common point. This is exactly how the two-dimensional Cartesian coordinate system works.
+
+### 1. Meet the two axes
+
+The Cartesian plane consists of two number lines that intersect at right angles (90°).
+
+* The horizontal line is called the x-axis.
+* The vertical line is called the y-axis.
+* Their intersection is called the origin, represented by (0, 0).
+
+<!-- 4x3 (1200 x 900 aspect ratio) image -->
+<figure class="blog-feature-figure is-vertical">
+  <img src="/images/math/class-9/the-world-of-coordinates/understanding-the-coordinate-plane.jpg" alt="Understanding the coordinate plane" loading="lazy" />
+  <figcaption>The Two Perpendicular Axes Intersect at the Origin.</figcaption>
 </figure>
 
-You will learn about the **$x$-axis, $y$-axis, origin and four quadrants,** and understand how positive and negative numbers help us identify positions in different directions.
+### 2. Understanding positive and negative directions
 
-But there is much more to coordinates than simply locating points!
+The origin divides each axis into two directions.
 
-We will also explore how to calculate the distance between two points, understand how shapes behave when reflected across an axis, and use coordinates to investigate interesting geometric relationships.
+- On the x-axis, values to the right are positive and values to the left are negative.
 
-Along the way, you will discover how these mathematical ideas connect to real-world applications such as maps, city planning, computer graphics and designing spaces. 
+- On the y-axis, values above the origin are positive and values below it are negative.
 
-So, are you ready to think like a mathematician, explore the coordinate plane and discover what two numbers can tell us? Let's get started.
+This allows us to represent positions in all four directions.
+
+### 3. How do we write coordinates?
+
+The position of a point is represented using an ordered pair (x, y).
+
+The first number tells us how far to move horizontally. The second number tells us how far to move vertically.
+
+#### Example 1: consider point P (3, −2).
+- Start at the origin (0, 0).
+- Move 3 units to the right.
+- Move 2 units down.
+- You have reached point P (3, −2).
+
+#### Example 2: consider point Q (-2, 3).
+- Start at the origin (0, 0).
+- Move 2 units to the left.
+- Move 3 units up.
+- You have reached point Q (-2, 3).
+
+<!-- 4x3 (1200 x 900 aspect ratio) image -->
+<figure class="blog-feature-figure is-vertical">
+  <img src="/images/math/class-9/the-world-of-coordinates/locate-point-on-graph.jpg" alt="locating a point by moving horizontally first and vertically second." loading="lazy" />
+  <figcaption>Locating a Point by Moving Horizontally First and Vertically Second.</figcaption>
+</figure>
+
+Notice that the order of the numbers matters. The coordinates (3, −2) and (−2, 3) represent two completely different locations.
+
+There are also special cases:
+- A point on the x-axis has a y-coordinate of zero. Example: (4, 0).
+- A point on the y-axis has an x-coordinate of zero. Example: (0, −3).
+- The origin has both coordinates equal to zero: (0, 0).
+
+<!-- 16x9 (1200 x 675 aspect ratio) image -->
+<figure class="blog-feature-figure is-wide">
+  <img src="/images/math/class-9/the-world-of-coordinates/special-case-coordinates.jpg" alt="Special Case Coordinates" />
+  <figcaption>Understanding the Special Coordinates - When One Coordinate is Zero</figcaption>
+</figure>
+
+
+**The big idea:** Every point on a two-dimensional plane can be identified using an ordered pair of numbers.
+
+> **Key Takeaways:**
+> * The Cartesian plane has two perpendicular axes: x and y.
+> * The origin is the point (0, 0).
+> * Positive and negative values indicate directions along the axes.
+> * Coordinates are always written in the order (x, y).
+> * A point on either axis has one coordinate equal to zero.
