@@ -49,6 +49,7 @@ const books = defineCollection({
     gallery: z.array(z.string()).default([]),
     amazonUrl: z.string().optional(),
     googlePlayUrl: z.string().optional(),
+    indiaBuyUrl: z.string().optional(),
     websiteUrl: z.string().optional(),
     websiteLabel: z.string().default('Read on PurpleTheta'),
     readingAge: z.string().optional(),
