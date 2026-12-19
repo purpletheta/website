@@ -125,6 +125,7 @@ const ADSENSE_SLOT = '';
   title={post.data.title}
   description={post.data.description}
   ogImage={post.data.heroImage || ''}
+  <script type="application/ld+json" set:html={JSON.stringify(articleSchema)} />
 >
   <section class="page-hero blog-post-hero">
     <div class="wrap content-wrap">
