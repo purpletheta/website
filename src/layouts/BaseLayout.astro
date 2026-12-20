@@ -1,13 +1,12 @@
 ---
-/* ==========================================================================
-   PAGE SETTINGS & NAVIGATION LINKS
-   To add a new link to the top menu, simply add a new line inside 'nav' below.
-   ========================================================================== */
 const {
   title = 'PurpleTheta',
-  description = 'Mathematics, made meaningful. Learn mathematics, explore ideas and discover useful knowledge with PurpleTheta.',
+  description = 'Mathematics, made meaningful. Learn CBSE/NCERT Class 8, Class 9, and Class 10 mathematics, watch video lessons, read educational blogs, and explore books on PurpleTheta.',
   canonical = '',
-  ogImage = '', // Optional social preview image for blog posts & books
+  ogImage = '/images/authors/purpletheta.png',
+  ogType = 'website',
+  noindex = false,
+  schema = null,
 } = Astro.props;
 
 const currentPath = Astro.url.pathname;
@@ -20,57 +19,110 @@ const nav = [
   { label: 'About', href: '/about/' },
 ];
 
+// Avoid "PurpleTheta | PurpleTheta" on homepage
+const pageTitle = title === 'PurpleTheta' ? 'PurpleTheta — CBSE/NCERT Class 8–10 Math, Videos, Blogs & Books' : `${title} | PurpleTheta`;
 const canonicalUrl = canonical || new URL(currentPath, Astro.site).toString();
 const socialImageUrl = ogImage ? new URL(ogImage, Astro.site).toString() : '';
+
+// Default Organization schema for AI & Search Engines
+const defaultOrgSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'EducationalOrganization',
+  name: 'PurpleTheta',
+  url: 'https://purpletheta.com',
+  logo: 'https://purpletheta.com/images/authors/purpletheta.png',
+  description: 'Free CBSE/NCERT Class 8, Class 9, and Class 10 mathematics lessons, videos, quizzes, educational blogs, and books.',
+};
+
+// Paste your GA4 Measurement ID here later (example: 'G-ABC123XYZ0')
+const GA4_ID = '';
+const GTM_ID = 'GTM-NW9Z9XVP';
 ---
 
 <!doctype html>
 <html lang="en">
   <head>
-    <!-- Basic Page Metadata & SEO -->
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>{title} | PurpleTheta</title>
+    <title>{pageTitle}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonicalUrl} />
     <meta name="theme-color" content="#6b46c1" />
+    <meta name="robots" content={noindex ? 'noindex, nofollow' : 'index, follow, max-image-preview:large'} />
 
-    <!-- Social Media Sharing Preview (OpenGraph & Twitter) -->
-    <meta property="og:type" content="website" />
+{GTM_ID && (
+  <script is:inline define:vars={{ GTM_ID }}>
+    (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+    new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+    j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+    'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+    })(window,document,'script','dataLayer',GTM_ID);
+  </script>
+)}
+
+    <!-- OpenGraph & Twitter -->
+    <meta property="og:type" content={ogType} />
     <meta property="og:site_name" content="PurpleTheta" />
-    <meta property="og:title" content={`${title} | PurpleTheta`} />
+    <meta property="og:title" content={pageTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonicalUrl} />
     {socialImageUrl && <meta property="og:image" content={socialImageUrl} />}
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={pageTitle} />
+    <meta name="twitter:description" content={description} />
     {socialImageUrl && <meta name="twitter:image" content={socialImageUrl} />}
 
-<!-- KaTeX Stylesheet for Textbook-Style Math Formulas (Superscripts, Fractions, Roots) -->
+    <!-- Structured Data (JSON-LD) for Google, Bing & AI Answer Engines -->
+    <script type="application/ld+json" set:html={JSON.stringify(defaultOrgSchema)} />
+    {schema && (
+      <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+    )}
+
+    <!-- KaTeX Stylesheet -->
     <link
       rel="stylesheet"
       href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css"
       crossorigin="anonymous"
     />
-  
-<!-- Favicon & Main Stylesheet -->
+
+    <!-- Favicon & Main Stylesheet -->
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="stylesheet" href="/styles/global.css" />
 
+    <!-- Google Analytics 4 (Activates automatically once GA4_ID is filled in) -->
+    {GA4_ID && (
+      <>
+        <script async src={`https://www.googletagmanager.com/gtag/js?id=${GA4_ID}`}></script>
+        <script is:inline define:vars={{ GA4_ID }}>
+          window.dataLayer = window.dataLayer || [];
+          function gtag(){dataLayer.push(arguments);}
+          gtag('js', new Date());
+          gtag('config', GA4_ID);
+        </script>
+      </>
+    )}
   </head>
 
   <body>
-    <!-- ====================================================================
-         TOP NAVIGATION BAR (Sticky across all pages)
-         ==================================================================== -->
+
+  {GTM_ID && (
+  <noscript>
+    <iframe
+      src={`https://www.googletagmanager.com/ns.html?id=${GTM_ID}`}
+      height="0"
+      width="0"
+      style="display:none;visibility:hidden"
+    ></iframe>
+  </noscript>
+)}
+
     <header class="site-header">
       <div class="header-inner wrap">
-        <!-- Brand Logo -->
         <a class="brand" href="/" aria-label="PurpleTheta home">
           <span class="brand-mark" aria-hidden="true">θ</span>
           <span class="brand-name">PurpleTheta</span>
         </a>
 
-        <!-- Desktop & Mobile Menu Links -->
         <nav class="main-nav" aria-label="Main navigation">
           {nav.map((item) => (
             <a
@@ -82,12 +134,10 @@ const socialImageUrl = ogImage ? new URL(ogImage, Astro.site).toString() : '';
           ))}
         </nav>
 
-        <!-- Right-side Quick Action Button -->
         <a class="header-cta" href="/math/">
           Explore Math <span aria-hidden="true">↗</span>
         </a>
 
-        <!-- Mobile Hamburger Button (Visible only on phones) -->
         <button class="menu-toggle" aria-label="Toggle navigation" aria-expanded="false">
           <span></span>
           <span></span>
@@ -96,19 +146,12 @@ const socialImageUrl = ogImage ? new URL(ogImage, Astro.site).toString() : '';
       </div>
     </header>
 
-    <!-- ====================================================================
-         MAIN PAGE CONTENT (Every individual page's content loads here)
-         ==================================================================== -->
     <main>
       <slot />
     </main>
 
-    <!-- ====================================================================
-         SITE FOOTER
-         ==================================================================== -->
     <footer class="site-footer">
       <div class="wrap footer-top">
-        <!-- Brand Summary -->
         <div class="footer-brand">
           <a class="brand" href="/">
             <span class="brand-mark">θ</span>
@@ -120,7 +163,6 @@ const socialImageUrl = ogImage ? new URL(ogImage, Astro.site).toString() : '';
           </p>
         </div>
 
-        <!-- Footer Link Columns -->
         <div class="footer-links">
           <div>
             <strong>Explore</strong>
@@ -138,14 +180,12 @@ const socialImageUrl = ogImage ? new URL(ogImage, Astro.site).toString() : '';
         </div>
       </div>
 
-      <!-- Copyright Bar -->
       <div class="wrap footer-bottom">
         <span>© {new Date().getFullYear()} PurpleTheta</span>
         <span>Made for curious minds.</span>
       </div>
     </footer>
 
-    <!-- Mobile Menu Toggle Script -->
     <script>
       const toggle = document.querySelector('.menu-toggle');
       const nav = document.querySelector('.main-nav');

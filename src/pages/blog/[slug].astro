@@ -82,6 +82,40 @@ const xShareUrl = `https://twitter.com/intent/tweet?text=${encodedTitle}&url=${e
 const linkedinShareUrl = `https://www.linkedin.com/sharing/share-offsite/?url=${encodedUrl}`;
 
 // ==========================================================================
+// STRUCTURED DATA (ARTICLE JSON-LD)
+// ==========================================================================
+const siteUrl = Astro.site ? Astro.site.toString().replace(/\/$/, '') : 'https://purpletheta.com';
+const heroImageUrl = post.data.heroImage
+  ? new URL(post.data.heroImage, `${siteUrl}/`).toString()
+  : undefined;
+
+const articleSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'BlogPosting',
+  headline: post.data.title,
+  description: post.data.description,
+  url: pageUrl,
+  mainEntityOfPage: {
+    '@type': 'WebPage',
+    '@id': pageUrl,
+  },
+  datePublished: post.data.pubDate.toISOString(),
+  author: {
+    '@type': 'Person',
+    name: post.data.author,
+    url: siteUrl,
+  },
+  publisher: {
+    '@type': 'Organization',
+    name: 'PurpleTheta',
+    url: siteUrl,
+  },
+  ...(heroImageUrl ? { image: [heroImageUrl] } : {}),
+  ...(post.data.category ? { articleSection: post.data.category } : {}),
+  ...(post.data.tags?.length ? { keywords: post.data.tags.join(', ') } : {}),
+};
+
+// ==========================================================================
 // GOOGLE ADSENSE CONFIGURATION
 // ==========================================================================
 const ADSENSE_CLIENT = '';
@@ -93,6 +127,8 @@ const ADSENSE_SLOT = '';
   description={post.data.description}
   ogImage={post.data.heroImage || ''}
 >
+<script type="application/ld+json" set:html={JSON.stringify(articleSchema)} />
+
   <section class="page-hero blog-post-hero">
     <div class="wrap content-wrap">
       <nav class="breadcrumbs" aria-label="Breadcrumb">
