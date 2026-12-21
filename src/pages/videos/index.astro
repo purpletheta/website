@@ -9,6 +9,19 @@ const allItems = (await getCollection('videos', ({ data }) => !data.draft)).sort
   return a.data.order - b.data.order;
 });
 
+function toSlug(value: string) {
+  return value
+    .toLowerCase()
+    .trim()
+    .replace(/&/g, 'and')
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '');
+}
+
+function classToSlug(classLevel: 'Class 8' | 'Class 9' | 'Class 10') {
+  return classLevel.toLowerCase().replace(/\s+/g, '-');
+}
+
 // Helper to turn a YouTube playlist or video URL into embed + watch links + thumbnail
 function parseYouTubeUrl(rawUrl: string) {
   let playlistId = '';
@@ -59,48 +72,109 @@ const classLevels: Array<'Class 8' | 'Class 9' | 'Class 10'> = [
 
 const enrichedItems = allItems.map((item) => {
   const yt = parseYouTubeUrl(item.data.youtubeUrl);
+  const classSlug = classToSlug(item.data.classLevel);
+  const chapterSlug = item.data.chapterSlug ? toSlug(item.data.chapterSlug) : toSlug(item.data.chapter);
+  const topicText = item.data.topic?.trim() || '';
+  const topicSlug = topicText
+    ? item.data.topicSlug
+      ? toSlug(item.data.topicSlug)
+      : toSlug(topicText)
+    : '';
+
+  const classUrl = `/math/${classSlug}/`;
+  const chapterUrl = `/math/${classSlug}/${chapterSlug}/`;
+  const topicUrl = topicSlug ? `/math/${classSlug}/${chapterSlug}/${topicSlug}/` : '';
+
+  const itemType = item.data.itemType || (topicText ? 'video' : 'playlist');
+
   return {
     id: item.id,
     title: item.data.title,
     description: item.data.description,
+    itemType,
     classLevel: item.data.classLevel,
     chapter: item.data.chapter,
+    topic: topicText,
+    classUrl,
+    chapterUrl,
+    topicUrl,
+    blogUrl: item.data.blogUrl?.trim() || '',
     cover: item.data.cover || '',
     watchUrl: yt.watchUrl,
     embedUrl: yt.embedUrl,
     thumbnail: yt.thumbnail,
-    isPlaylist: yt.isPlaylist,
+    isPlaylist: itemType === 'playlist' || yt.isPlaylist,
   };
 });
 
-const itemsByClass = {
-  'Class 8': enrichedItems.filter((item) => item.classLevel === 'Class 8'),
-  'Class 9': enrichedItems.filter((item) => item.classLevel === 'Class 9'),
-  'Class 10': enrichedItems.filter((item) => item.classLevel === 'Class 10'),
+const playlistItems = enrichedItems.filter((item) => item.itemType === 'playlist');
+const topicVideoItems = enrichedItems.filter((item) => item.itemType === 'video');
+
+const playlistsByClass = {
+  'Class 8': playlistItems.filter((item) => item.classLevel === 'Class 8'),
+  'Class 9': playlistItems.filter((item) => item.classLevel === 'Class 9'),
+  'Class 10': playlistItems.filter((item) => item.classLevel === 'Class 10'),
+};
+
+function groupTopicsByChapter(items: typeof topicVideoItems) {
+  const map = new Map<
+    string,
+    {
+      chapter: string;
+      chapterUrl: string;
+      classLevel: 'Class 8' | 'Class 9' | 'Class 10';
+      videos: typeof topicVideoItems;
+    }
+  >();
+
+  for (const item of items) {
+    const key = `${item.classLevel}::${item.chapterUrl}`;
+    if (!map.has(key)) {
+      map.set(key, {
+        chapter: item.chapter,
+        chapterUrl: item.chapterUrl,
+        classLevel: item.classLevel,
+        videos: [],
+      });
+    }
+    map.get(key)!.videos.push(item);
+  }
+
+  return Array.from(map.values());
+}
+
+const topicChaptersByClass = {
+  'Class 8': groupTopicsByChapter(topicVideoItems.filter((item) => item.classLevel === 'Class 8')),
+  'Class 9': groupTopicsByChapter(topicVideoItems.filter((item) => item.classLevel === 'Class 9')),
+  'Class 10': groupTopicsByChapter(topicVideoItems.filter((item) => item.classLevel === 'Class 10')),
 };
 ---
 
 <BaseLayout
   title="Videos"
-  description="Watch PurpleTheta mathematics chapter playlists for Class 8, Class 9, and Class 10."
+  description="Watch PurpleTheta mathematics chapter playlists and individual topic videos for Class 8, Class 9, and Class 10."
 >
   <section class="page-hero">
     <div class="wrap page-heading">
       <p class="eyebrow">Watch · Learn</p>
-      <h1>Chapter Video Playlists</h1>
+      <h1>Videos & Chapter Playlists</h1>
       <p>
-        Organized chapter-wise playlists to help you learn step by step. Choose a class below to
-        explore all chapter playlists or click any card to watch right here.
+        Explore chapter playlists and individual topic videos connected directly to PurpleTheta Math
+        and Blog lessons.
       </p>
 
       <!-- Smart Class Filter Buttons -->
-      <div class="filter-bar" role="group" aria-label="Filter playlists by class">
+      <div class="filter-bar" role="group" aria-label="Filter videos by class">
         <button type="button" class="filter-btn active" data-filter="all">
           All Classes <span class="filter-count">{enrichedItems.length}</span>
         </button>
         {classLevels.map((cls) => (
           <button type="button" class="filter-btn" data-filter={cls}>
-            {cls} <span class="filter-count">{itemsByClass[cls].length}</span>
+            {cls}{' '}
+            <span class="filter-count">
+              {playlistsByClass[cls].length +
+                topicChaptersByClass[cls].reduce((sum, g) => sum + g.videos.length, 0)}
+            </span>
           </button>
         ))}
         <button type="button" class="filter-reset" id="resetFiltersBtn" hidden>
@@ -110,43 +184,50 @@ const itemsByClass = {
     </div>
   </section>
 
-  <!-- DEFAULT VIEW: Up to 3 playlist cards per class in clean 3-card rows -->
+  <!-- DEFAULT VIEW: Playlists + Chapter-Grouped Individual Videos -->
   <section class="section" id="defaultVideosView">
     <div class="wrap">
       {classLevels.map((cls) => {
-        const classList = itemsByClass[cls];
-        const previewList = classList.slice(0, 3);
+        const classPlaylists = playlistsByClass[cls];
+        const previewPlaylists = classPlaylists.slice(0, 3);
+        const classChapterGroups = topicChaptersByClass[cls];
+        const totalTopics = classChapterGroups.reduce((sum, g) => sum + g.videos.length, 0);
 
         return (
-          <div class="class-block" style="margin-bottom: 48px;">
+          <div class="class-block" style="margin-bottom: 56px;">
             <div class="section-head">
               <div>
                 <h2>{cls} Playlists</h2>
                 <p>
-                  {classList.length > 0
-                    ? `Showing ${previewList.length} of ${classList.length} chapter playlists`
+                  {classPlaylists.length > 0
+                    ? `Showing ${previewPlaylists.length} of ${classPlaylists.length} chapter playlists`
                     : `${cls} chapter playlists will appear here as they are added.`}
                 </p>
               </div>
-              {classList.length > 0 && (
+              {classPlaylists.length > 0 && (
                 <button type="button" class="text-link class-jump-btn" data-jump-class={cls}>
-                  View all {cls} ({classList.length}) →
+                  View all {cls} ({classPlaylists.length + totalTopics}) →
                 </button>
               )}
             </div>
 
-            {previewList.length > 0 ? (
+            {previewPlaylists.length > 0 ? (
               <div class="video-grid three-col-row">
-                {previewList.map((video) => (
+                {previewPlaylists.map((video) => (
                   <article
                     class="video-card glass-video-card"
                     data-title={video.title}
                     data-chapter={video.chapter}
+                    data-topic={video.topic}
                     data-class={video.classLevel}
+                    data-type="Playlist"
+                    data-class-url={video.classUrl}
+                    data-chapter-url={video.chapterUrl}
+                    data-topic-url={video.topicUrl}
+                    data-blog-url={video.blogUrl}
                     data-embed={video.embedUrl}
                     data-watch={video.watchUrl}
                     data-desc={video.description}
-                    data-playlist={video.isPlaylist ? 'Playlist' : 'Video'}
                   >
                     <div class="video-thumb">
                       {video.cover ? (
@@ -164,7 +245,7 @@ const itemsByClass = {
                       ) : (
                         <div class="thumb-fallback">
                           <span class="thumb-theta">θ</span>
-                          <span>{video.isPlaylist ? 'CHAPTER PLAYLIST' : 'VIDEO LESSON'}</span>
+                          <span>CHAPTER PLAYLIST</span>
                         </div>
                       )}
                       <span class="play-badge">▶ Watch</span>
@@ -172,11 +253,19 @@ const itemsByClass = {
 
                     <div class="video-info">
                       <div class="article-meta">
-                        {video.classLevel} · {video.chapter}
-                        {video.isPlaylist && <span class="type-pill">Playlist</span>}
+                        <a href={video.classUrl} class="inline-link">{video.classLevel}</a>
+                        {' · '}
+                        <a href={video.chapterUrl} class="inline-link">{video.chapter}</a>
+                        <span class="type-pill">Playlist</span>
                       </div>
                       <h3>{video.title}</h3>
                       <p>{video.description}</p>
+                      <div class="resource-links">
+                        <a href={video.chapterUrl} class="sub-link">Chapter page →</a>
+                        {video.blogUrl && (
+                          <a href={video.blogUrl} class="sub-link">Blog ↗</a>
+                        )}
+                      </div>
                       <div class="card-actions">
                         <button type="button" class="card-link open-modal-btn">
                           Watch here →
@@ -197,19 +286,120 @@ const itemsByClass = {
             ) : (
               <p class="empty-note">No {cls} playlists published yet.</p>
             )}
+
+            {/* Individual Topic Videos organized by Chapter (only chapters with topics appear) */}
+            {classChapterGroups.length > 0 && (
+              <div class="topic-section">
+                <h3 class="topic-section-heading">{cls} Individual Videos (By Chapter)</h3>
+                {classChapterGroups.map((group) => (
+                  <div class="chapter-group">
+                    <div class="chapter-group-head">
+                      <a href={group.chapterUrl} class="chapter-group-title">
+                        Chapter: {group.chapter} →
+                      </a>
+                      <span class="chapter-count">{group.videos.length} topic videos</span>
+                    </div>
+
+                    <div class="video-grid three-col-row">
+                      {group.videos.map((video) => (
+                        <article
+                          class="video-card glass-video-card"
+                          data-title={video.topic || video.title}
+                          data-chapter={video.chapter}
+                          data-topic={video.topic}
+                          data-class={video.classLevel}
+                          data-type="Topic Video"
+                          data-class-url={video.classUrl}
+                          data-chapter-url={video.chapterUrl}
+                          data-topic-url={video.topicUrl}
+                          data-blog-url={video.blogUrl}
+                          data-embed={video.embedUrl}
+                          data-watch={video.watchUrl}
+                          data-desc={video.description}
+                        >
+                          <div class="video-thumb">
+                            {video.cover ? (
+                              <img
+                                src={video.cover}
+                                alt={`${video.classLevel} ${video.chapter} ${video.topic || video.title} thumbnail`}
+                                loading="lazy"
+                              />
+                            ) : video.thumbnail ? (
+                              <img
+                                src={video.thumbnail}
+                                alt={`${video.classLevel} ${video.chapter} ${video.topic || video.title} thumbnail`}
+                                loading="lazy"
+                              />
+                            ) : (
+                              <div class="thumb-fallback">
+                                <span class="thumb-theta">θ</span>
+                                <span>TOPIC VIDEO</span>
+                              </div>
+                            )}
+                            <span class="play-badge">▶ Watch</span>
+                          </div>
+
+                          <div class="video-info">
+                            <div class="article-meta">
+                              <a href={video.classUrl} class="inline-link">{video.classLevel}</a>
+                              {' · '}
+                              <a href={video.chapterUrl} class="inline-link">
+                                Chapter: {video.chapter}
+                              </a>
+                              <span class="type-pill topic-pill">Topic Video</span>
+                            </div>
+                            <h3>
+                              {video.topicUrl ? (
+                                <a href={video.topicUrl} class="title-link">
+                                  {video.topic || video.title}
+                                </a>
+                              ) : (
+                                video.topic || video.title
+                              )}
+                            </h3>
+                            <p>{video.description}</p>
+                            <div class="resource-links">
+                              {video.topicUrl && (
+                                <a href={video.topicUrl} class="sub-link">Topic page →</a>
+                              )}
+                              {video.blogUrl && (
+                                <a href={video.blogUrl} class="sub-link">Blog ↗</a>
+                              )}
+                            </div>
+                            <div class="card-actions">
+                              <button type="button" class="card-link open-modal-btn">
+                                Watch here →
+                              </button>
+                              <a
+                                href={video.watchUrl}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                class="yt-link"
+                              >
+                                YouTube ↗
+                              </a>
+                            </div>
+                          </div>
+                        </article>
+                      ))}
+                    </div>
+                  </div>
+                ))}
+              </div>
+            )}
           </div>
         );
       })}
     </div>
   </section>
 
-  <!-- FILTERED VIEW: Shows all playlists for the selected class in 3-card rows -->
+  <!-- FILTERED VIEW: Shows all playlists and topic videos for the selected class -->
   <section class="section" id="filteredVideosView" hidden>
     <div class="wrap">
       <div class="section-head">
         <div>
-          <h2 id="filteredHeading">Class Playlists</h2>
-          <p id="filteredSubheading">All chapter playlists for this class.</p>
+          <h2 id="filteredHeading">Class Videos</h2>
+          <p id="filteredSubheading">All chapter playlists and topic videos for this class.</p>
         </div>
         <button type="button" class="text-link" id="backToAllBtn">
           ← Back to all classes
@@ -220,43 +410,71 @@ const itemsByClass = {
         {enrichedItems.map((video) => (
           <article
             class="video-card glass-video-card filtered-item"
-            data-title={video.title}
+            data-title={video.topic || video.title}
             data-chapter={video.chapter}
+            data-topic={video.topic}
             data-class={video.classLevel}
+            data-type={video.itemType === 'video' ? 'Topic Video' : 'Playlist'}
+            data-class-url={video.classUrl}
+            data-chapter-url={video.chapterUrl}
+            data-topic-url={video.topicUrl}
+            data-blog-url={video.blogUrl}
             data-embed={video.embedUrl}
             data-watch={video.watchUrl}
             data-desc={video.description}
-            data-playlist={video.isPlaylist ? 'Playlist' : 'Video'}
           >
             <div class="video-thumb">
-                      {video.cover ? (
-                        <img
-                          src={video.cover}
-                          alt={`${video.classLevel} ${video.chapter} thumbnail`}
-                          loading="lazy"
-                        />
-                      ) : video.thumbnail ? (
-                        <img
-                          src={video.thumbnail}
-                          alt={`${video.classLevel} ${video.chapter} thumbnail`}
-                          loading="lazy"
-                        />
-                      ) : (
-                        <div class="thumb-fallback">
-                          <span class="thumb-theta">θ</span>
-                          <span>{video.isPlaylist ? 'CHAPTER PLAYLIST' : 'VIDEO LESSON'}</span>
-                        </div>
-                      )}
-                      <span class="play-badge">▶ Watch</span>
-                    </div>
+              {video.cover ? (
+                <img
+                  src={video.cover}
+                  alt={`${video.classLevel} ${video.chapter} thumbnail`}
+                  loading="lazy"
+                />
+              ) : video.thumbnail ? (
+                <img
+                  src={video.thumbnail}
+                  alt={`${video.classLevel} ${video.chapter} thumbnail`}
+                  loading="lazy"
+                />
+              ) : (
+                <div class="thumb-fallback">
+                  <span class="thumb-theta">θ</span>
+                  <span>{video.itemType === 'video' ? 'TOPIC VIDEO' : 'CHAPTER PLAYLIST'}</span>
+                </div>
+              )}
+              <span class="play-badge">▶ Watch</span>
+            </div>
 
             <div class="video-info">
               <div class="article-meta">
-                {video.classLevel} · {video.chapter}
-                {video.isPlaylist && <span class="type-pill">Playlist</span>}
+                <a href={video.classUrl} class="inline-link">{video.classLevel}</a>
+                {' · '}
+                <a href={video.chapterUrl} class="inline-link">
+                  {video.itemType === 'video' ? `Chapter: ${video.chapter}` : video.chapter}
+                </a>
+                <span class={`type-pill ${video.itemType === 'video' ? 'topic-pill' : ''}`}>
+                  {video.itemType === 'video' ? 'Topic Video' : 'Playlist'}
+                </span>
               </div>
-              <h3>{video.title}</h3>
+              <h3>
+                {video.itemType === 'video' && video.topicUrl ? (
+                  <a href={video.topicUrl} class="title-link">
+                    {video.topic || video.title}
+                  </a>
+                ) : (
+                  video.title
+                )}
+              </h3>
               <p>{video.description}</p>
+              <div class="resource-links">
+                <a href={video.chapterUrl} class="sub-link">Chapter page →</a>
+                {video.itemType === 'video' && video.topicUrl && (
+                  <a href={video.topicUrl} class="sub-link">Topic page →</a>
+                )}
+                {video.blogUrl && (
+                  <a href={video.blogUrl} class="sub-link">Blog ↗</a>
+                )}
+              </div>
               <div class="card-actions">
                 <button type="button" class="card-link open-modal-btn">
                   Watch here →
@@ -276,7 +494,7 @@ const itemsByClass = {
       </div>
 
       <p class="empty-note" id="filteredEmptyNote" hidden style="margin-top: 24px;">
-        No playlists added for this class yet. New chapter playlists will appear here soon.
+        No videos added for this class yet. New chapter playlists and topic videos will appear here soon.
       </p>
     </div>
   </section>
@@ -308,6 +526,15 @@ const itemsByClass = {
         </div>
       </div>
 
+      <div class="modal-context-links">
+        <a id="modalClassLink" href="/math/" class="sub-link">Class Page →</a>
+        <a id="modalChapterLink" href="/math/" class="sub-link">Chapter Page →</a>
+        <a id="modalTopicLink" href="/math/" class="sub-link" hidden>Topic Page →</a>
+        <a id="modalBlogLink" href="/blogs/" class="sub-link" target="_blank" rel="noopener noreferrer" hidden>
+          Related Blog ↗
+        </a>
+      </div>
+
       <div class="video-modal-footer">
         <p id="modalDesc"></p>
         <a
@@ -317,7 +544,7 @@ const itemsByClass = {
           rel="noopener noreferrer"
           class="button"
         >
-          Watch Playlist ↗
+          Watch on YouTube ↗
         </a>
       </div>
     </div>
@@ -332,9 +559,9 @@ const itemsByClass = {
       align-items: center;
     }
 
-.filtered-item[hidden] {
-  display: none !important;
-}
+    .filtered-item[hidden] {
+      display: none !important;
+    }
 
     .filter-btn,
     .filter-reset {
@@ -467,13 +694,90 @@ const itemsByClass = {
       color: #553c9a;
     }
 
+    .topic-pill {
+      background: rgba(15, 118, 110, 0.14);
+      color: #0f766e;
+    }
+
+    .inline-link,
+    .title-link {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .inline-link:hover,
+    .title-link:hover {
+      color: #5b21b6;
+      text-decoration: underline;
+    }
+
+    .topic-section {
+      margin-top: 32px;
+      padding-top: 24px;
+      border-top: 1px solid rgba(107, 70, 193, 0.14);
+    }
+
+    .topic-section-heading {
+      margin: 0 0 18px;
+      font-size: 1.15rem;
+    }
+
+    .chapter-group {
+      margin-bottom: 28px;
+    }
+
+    .chapter-group-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .chapter-group-title {
+      font-weight: 600;
+      color: #5b21b6;
+      text-decoration: none;
+    }
+
+    .chapter-group-title:hover {
+      color: #3b0764;
+      text-decoration: underline;
+    }
+
+    .chapter-count {
+      font-size: 0.85rem;
+      opacity: 0.75;
+    }
+
+    .resource-links,
+    .modal-context-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 10px;
+    }
+
+    .sub-link {
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: #5b21b6;
+      text-decoration: none;
+    }
+
+    .sub-link:hover {
+      color: #3b0764;
+      text-decoration: underline;
+    }
+
     .card-actions {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
       margin-top: auto;
-      padding-top: 12px;
+      padding-top: 14px;
     }
 
     .card-link,
@@ -631,9 +935,9 @@ const itemsByClass = {
       filteredView?.removeAttribute('hidden');
       resetBtn?.removeAttribute('hidden');
 
-      if (filteredHeading) filteredHeading.textContent = `${selectedClass} Playlists`;
+      if (filteredHeading) filteredHeading.textContent = `${selectedClass} Videos`;
       if (filteredSubheading) {
-        filteredSubheading.textContent = `All chapter playlists for ${selectedClass}.`;
+        filteredSubheading.textContent = `All chapter playlists and topic videos for ${selectedClass}.`;
       }
 
       let visibleCount = 0;
@@ -678,20 +982,59 @@ const itemsByClass = {
     const modalMeta = document.getElementById('modalMeta');
     const modalDesc = document.getElementById('modalDesc');
     const modalYoutubeLink = document.getElementById('modalYoutubeLink');
+    const modalClassLink = document.getElementById('modalClassLink');
+    const modalChapterLink = document.getElementById('modalChapterLink');
+    const modalTopicLink = document.getElementById('modalTopicLink');
+    const modalBlogLink = document.getElementById('modalBlogLink');
 
     function openVideoModal(card) {
-      const title = card.getAttribute('data-title') || 'Video Playlist';
+      const title = card.getAttribute('data-title') || 'Video';
       const chapter = card.getAttribute('data-chapter') || '';
+      const topic = card.getAttribute('data-topic') || '';
       const cls = card.getAttribute('data-class') || '';
-      const typeLabel = card.getAttribute('data-playlist') || 'Playlist';
+      const typeLabel = card.getAttribute('data-type') || 'Playlist';
+      const classUrl = card.getAttribute('data-class-url') || '/math/';
+      const chapterUrl = card.getAttribute('data-chapter-url') || '/math/';
+      const topicUrl = card.getAttribute('data-topic-url') || '';
+      const blogUrl = card.getAttribute('data-blog-url') || '';
       const embed = card.getAttribute('data-embed') || '';
       const watch = card.getAttribute('data-watch') || 'https://www.youtube.com';
       const desc = card.getAttribute('data-desc') || '';
 
       if (modalTitle) modalTitle.textContent = title;
-      if (modalMeta) modalMeta.textContent = `${cls} · ${chapter} · ${typeLabel}`;
+      if (modalMeta) {
+        modalMeta.textContent = topic
+          ? `${cls} · Chapter: ${chapter} · ${typeLabel}`
+          : `${cls} · ${chapter} · ${typeLabel}`;
+      }
       if (modalDesc) modalDesc.textContent = desc;
       if (modalYoutubeLink) modalYoutubeLink.setAttribute('href', watch);
+
+      if (modalClassLink) {
+        modalClassLink.setAttribute('href', classUrl);
+        modalClassLink.textContent = `${cls} Page →`;
+      }
+      if (modalChapterLink) {
+        modalChapterLink.setAttribute('href', chapterUrl);
+        modalChapterLink.textContent = `Chapter: ${chapter} →`;
+      }
+      if (modalTopicLink) {
+        if (topicUrl) {
+          modalTopicLink.setAttribute('href', topicUrl);
+          modalTopicLink.textContent = `Topic: ${topic || title} →`;
+          modalTopicLink.removeAttribute('hidden');
+        } else {
+          modalTopicLink.setAttribute('hidden', '');
+        }
+      }
+      if (modalBlogLink) {
+        if (blogUrl) {
+          modalBlogLink.setAttribute('href', blogUrl);
+          modalBlogLink.removeAttribute('hidden');
+        } else {
+          modalBlogLink.setAttribute('hidden', '');
+        }
+      }
 
       if (embed && modalIframe instanceof HTMLIFrameElement) {
         modalFallback?.setAttribute('hidden', '');
