@@ -5,6 +5,7 @@ youtubeUrl: "https://www.youtube.com/playlist?list=PLkY1ueL7mPSzsMiMSwuwhLYuroXx
 cover: "/images/videos/class-8-algebraic-identity.jpg"
 classLevel: "Class 8"
 chapter: "Algebraic Identity"
+# chapterSlug: "algebraic-identities"
 pubDate: 2026-11-13
 order: 3
 draft: false
