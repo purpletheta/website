@@ -1600,20 +1600,21 @@ a:hover {
 /* ==========================================================================
        16x4.5 (32:9 ASPECT RATIO IMAGE + CAPTION (.is-ultrawide)
        ========================================================================== */
-    :global(.blog-prose figure.blog-feature-figure.is-ultrawide img) {
-      aspect-ratio: 32 / 9;
-      width: 100%;
-      object-fit: cover;
-      display: block;
-    }
+    .blog-prose figure.blog-feature-figure.is-ultrawide img {
+     aspect-ratio: 32 / 9;
+     width: 100%;
+     object-fit: cover;
+     display: block;
+   }
 
-    :global(.blog-prose figure.blog-feature-figure.is-ultrawide figcaption) {
-      padding: 10px 16px;
-      font-size: 14px;
-      color: var(--text-muted);
-      text-align: center;
-      border-top: 1px solid var(--purple-border);
-    }
+    .blog-prose figure.blog-feature-figure.is-ultrawide figcaption,
+   .blog-prose figure.blog-feature-figure.is-vertical figcaption {
+     padding: 10px 16px;
+     font-size: 14px;
+     color: var(--muted);
+     text-align: center;
+     border-top: 1px solid var(--purple-border);
+   }
 
 /* ==========================================================================
        4x3 (1200x900) ASPECT RATIO IMAGE + CAPTION (.is-vertical)
