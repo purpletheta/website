@@ -14,7 +14,7 @@ chapter: "Algebraic Identity"
 # topic: "Square of a Binomial"                 # Remove # ONLY when itemType is "video"
 
 # --- 4. LINKS (Keep # if the page isn't ready yet) ---
-mathUrl: "/math/class-8/algebraic-identity/"  # Remove # and paste Math Chapter or Topic URL
+# mathUrl: "/math/class-8/algebraic-identity/"  # Remove # and paste Math Chapter or Topic URL
 # blogUrl: "/blogs/your-blog-slug/"           # Remove # and paste Blog URL
 
 # --- 5. OPTIONAL URL OVERRIDES (Usually leave commented out) ---
