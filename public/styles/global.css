@@ -1600,39 +1600,32 @@ a:hover {
 /* ==========================================================================
        16x4.5 (32:9 ASPECT RATIO IMAGE + CAPTION (.is-ultrawide)
        ========================================================================== */
-    :global(.blog-prose figure.blog-feature-figure.is-ultrawide img) {
-      aspect-ratio: 32 / 9;
-      width: 100%;
-      object-fit: cover;
-      display: block;
-    }
+    .blog-prose figure.blog-feature-figure.is-ultrawide img {
+     aspect-ratio: 32 / 9;
+     width: 100%;
+     object-fit: cover;
+     display: block;
+   }
 
-    :global(.blog-prose figure.blog-feature-figure.is-ultrawide figcaption) {
-      padding: 10px 16px;
-      font-size: 14px;
-      color: var(--text-muted);
-      text-align: center;
-      border-top: 1px solid var(--purple-border);
-    }
+   .blog-prose figure.blog-feature-figure.is-ultrawide figcaption,
+   .blog-prose figure.blog-feature-figure.is-vertical figcaption {
+     padding: 10px 16px;
+     font-size: 14px;
+     color: var(--muted);
+     text-align: center;
+     border-top: 1px solid var(--purple-border);
+   }
 
 /* ==========================================================================
        4x3 (1200x900) ASPECT RATIO IMAGE + CAPTION (.is-vertical)
-       ========================================================================== */
-    :global(.blog-prose figure.blog-feature-figure.is-vertical img) {
-      aspect-ratio: 4 / 3;
-      width: 100%;
-      height: auto;
-      object-fit: contain;
-      display: block;
-    }
-
-    :global(.blog-prose figure.blog-feature-figure.is-vertical figcaption) {
-      padding: 10px 16px;
-      font-size: 14px;
-      color: var(--text-muted);
-      text-align: center;
-      border-top: 1px solid var(--purple-border);
-    }
+   ========================================================================== */
+    .blog-prose figure.blog-feature-figure.is-vertical img {
+     aspect-ratio: 4 / 3;
+     width: 100%;
+     height: auto;
+     object-fit: contain;
+     display: block;
+   }
 
 /* Keep small 150x150 thumbnails tidy on narrow phone screens */
 @media (max-width: 480px) {
@@ -2088,6 +2081,32 @@ a:hover {
   font-family: "KaTeX_Main", "Latin Modern Math", "STIX Two Math", "Cambria Math", Georgia, serif;
 }
 
+.playlist-feature-card {
+  display: grid;
+  grid-template-columns: minmax(220px, 320px) 1fr;
+  gap: 20px;
+  align-items: center;
+  margin-top: 28px;
+  padding: 18px;
+  border-radius: 16px;
+  border: 1px solid var(--line);
+  background: #fff;
+}
+
+.playlist-thumb-link img {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: 10px;
+  display: block;
+}
+
+@media (max-width: 720px) {
+  .playlist-feature-card {
+    grid-template-columns: 1fr;
+  }
+}
+
 @media (max-width: 680px) {
   .topic-row-card {
     flex-direction: column;
@@ -2108,183 +2127,24 @@ a:hover {
 }
 
 /* ==========================================================================
-17. TOP QUICK-ACTION PILL BAR (Quiz, Topics, Downloads & Highlighted E-Book)
+17. SEGMENTED CAPSULE TABS & SINGLE-QUESTION QUIZ RESULTS
    ========================================================================== */
-.math-action-bar {
+.tabs-share-row {
   display: flex;
-  flex-wrap: wrap;
   align-items: center;
-  gap: 10px;
+  justify-content: space-between;
+  flex-wrap: nowrap;
+  gap: 12px;
   margin: 0 0 24px;
 }
 
-.action-pill {
-  appearance: none;
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  padding: 9px 16px;
-  border-radius: 99px;
-  border: 1px solid var(--purple-border);
-  background: rgba(255, 255, 255, 0.92);
-  color: var(--ink);
-  font: inherit;
-  font-size: 13.5px;
-  font-weight: 600;
-  cursor: pointer;
-  box-shadow: var(--shadow-sm);
-  transition: all 0.18s ease;
+.tabs-share-row .segmented-tabs {
+  margin: 0;
 }
 
-.action-pill:hover {
-  border-color: var(--purple);
-  color: var(--purple);
-  transform: translateY(-1px);
-  box-shadow: var(--shadow-md);
-}
-
-/* Primary Quiz trigger pill */
-.action-pill.is-primary {
-  background: var(--purple);
-  color: #fff;
-  border-color: var(--purple);
-}
-
-.action-pill.is-primary:hover {
-  background: var(--purple-dark);
-  color: #fff;
-  border-color: var(--purple-dark);
-}
-
-/* Highlighted E-Book pill (shown only when a book link is provided) */
-.action-pill.is-ebook {
-  background: linear-gradient(135deg, #f3ecfc 0%, #ede4fb 100%);
-  border: 1.5px solid var(--purple);
-  color: var(--purple-dark);
-  font-weight: 700;
-}
-
-.action-pill.is-ebook:hover {
-  background: var(--purple);
-  color: #fff;
-}
-
-/* Ensure [hidden] quiz stays hidden until clicked */
-.math-quiz-box[hidden] {
-  display: none !important;
-}
-
-/* ==========================================================================
-18. EXCEL-STYLE TABS & POPUP QUIZ MODAL
-   ========================================================================== */
-.excel-tabs-bar {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-end;
-  gap: 6px;
-  margin: 0 0 24px;
-  padding-bottom: 6px;
-  border-bottom: 2px solid var(--purple-border);
-}
-
-.excel-tab {
-  appearance: none;
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 9px 15px;
-  border-radius: 8px 8px 0 0;
-  border: 1px solid var(--line);
-  border-bottom: 0;
-  background: var(--soft);
-  color: var(--ink);
-  font: inherit;
-  font-size: 13.5px;
-  font-weight: 600;
-  cursor: pointer;
-  transition: all 0.15s ease;
-}
-
-.excel-tab:hover {
-  background: var(--purple-soft);
-  color: var(--purple);
-}
-
-/* Active Excel-style tab connects cleanly to the bottom border */
-.excel-tab.is-active {
-  background: #fff;
-  color: var(--purple-dark);
-  border-color: var(--purple);
-  box-shadow: 0 -2px 6px rgba(91, 33, 182, 0.08);
-  position: relative;
-  top: 2px;
-  padding-bottom: 11px;
-}
-
-/* Highlighted tab when E-Book or Download link is available */
-.excel-tab.is-highlighted {
-  background: #f3ecfc;
-  border-color: var(--purple);
-  color: var(--purple-dark);
-  font-weight: 700;
-}
-
-/* Quiz popup button */
-.excel-tab.is-quiz-popup {
-  background: var(--purple);
-  color: #fff;
-  border-color: var(--purple);
-  border-radius: 8px;
-  margin-left: 4px;
-}
-
-.excel-tab.is-quiz-popup:hover {
-  background: var(--purple-dark);
-  color: #fff;
-}
-
-.excel-tab-panel[hidden] {
-  display: none !important;
-}
-
-/* Popup Quiz Modal Backdrop & Card */
-.quiz-modal-backdrop {
-  position: fixed;
-  inset: 0;
-  z-index: 999;
-  background: rgba(24, 16, 38, 0.62);
-  backdrop-filter: blur(4px);
-  display: flex;
-  align-items: flex-start;
-  justify-content: center;
-  padding: 28px 16px;
-  overflow-y: auto;
-}
-
-.quiz-modal-backdrop[hidden] {
-  display: none !important;
-}
-
-.quiz-modal-card {
-  width: 100%;
-  max-width: 780px;
-  margin: auto;
-  background: #fff;
-  box-shadow: 0 24px 60px rgba(24, 16, 38, 0.35);
-}
-
-.quiz-header-actions {
-  display: flex;
-  gap: 8px;
-  flex-wrap: wrap;
-}
-
-/* ==========================================================================
-19. SEGMENTED CAPSULE TABS & SINGLE-QUESTION QUIZ RESULTS
-   ========================================================================== */
 .segmented-tabs {
   display: inline-flex;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   align-items: center;
   border: 1.5px solid var(--purple);
   border-radius: 999px;
@@ -2299,14 +2159,15 @@ a:hover {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  padding: 8px 18px;
+  padding: 7px 13px;
   border-radius: 999px;
   border: 0;
   background: transparent;
   color: var(--purple);
   font: inherit;
-  font-size: 14px;
+  font-size: 13.5px;
   font-weight: 600;
+  white-space: nowrap;
   cursor: pointer;
   transition: background-color 0.16s ease, color 0.16s ease;
 }
@@ -2324,6 +2185,64 @@ a:hover {
 .segmented-tab.is-active:hover {
   background: var(--purple-dark);
   color: #fff;
+}
+
+.segmented-tab.is-disabled,
+.segmented-tab:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+.tabs-share-row .share-group {
+  flex-wrap: nowrap;
+  margin-left: 0;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.tabs-share-row .share-btn {
+  padding: 5px 10px;
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+/* Tablet / smaller desktop: stack Share neatly under the tabs */
+@media (max-width: 960px) {
+  .tabs-share-row {
+    flex-wrap: wrap;
+  }
+}
+
+/* Mobile: remove the outer capsule border so wrapped tabs stay neat pills */
+@media (max-width: 620px) {
+  .tabs-share-row .segmented-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+  }
+
+  .tabs-share-row .segmented-tab {
+    border: 1px solid var(--purple-border);
+    background: #fff;
+  }
+
+  .tabs-share-row .segmented-tab.is-active {
+    border-color: var(--purple);
+    background: var(--purple);
+    color: #fff;
+  }
+
+  .tabs-share-row .share-group {
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    width: 100%;
+  }
 }
 
 .segmented-panel[hidden] {
@@ -2475,6 +2394,7 @@ a:hover {
   line-height: 1.55;
   color: var(--muted);
 }
+
 .prose li p:has(.katex) {
   margin-left: 0;
   padding-left: 0;
