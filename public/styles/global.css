@@ -1618,14 +1618,14 @@ a:hover {
 
 /* ==========================================================================
        4x3 (1200x900) ASPECT RATIO IMAGE + CAPTION (.is-vertical)
-       ========================================================================== */
-    :global(.blog-prose figure.blog-feature-figure.is-vertical img) {
-      aspect-ratio: 4 / 3;
-      width: 100%;
-      height: auto;
-      object-fit: contain;
-      display: block;
-    }
+   ========================================================================== */
+    .blog-prose figure.blog-feature-figure.is-vertical img {
+     aspect-ratio: 4 / 3;
+     width: 100%;
+     height: auto;
+     object-fit: contain;
+     display: block;
+   }
 
 /* Keep small 150x150 thumbnails tidy on narrow phone screens */
 @media (max-width: 480px) {
