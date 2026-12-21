@@ -93,10 +93,17 @@ const mathChapters = defineCollection({
     classSlug: z.enum(['class-8', 'class-9', 'class-10']),
     chapterNumber: z.number().default(1),     // Controls chapter ordering (1, 2, 3...)
 
-    // Optional chapter banner & YouTube video summary
+    // Optional chapter banner, social preview & YouTube video summary
     heroImage: z.string().optional(),
     heroAlt: z.string().optional(),
+    cover: z.string().optional(),
+    videoCover: z.string().optional(),
+    ogImage: z.string().optional(),
     youtubeUrl: z.string().optional(),
+
+    // Optional downloads
+    downloadUrl: z.string().optional(),
+    downloadLabel: z.string().optional(),
 
     // Optional related Book & Blog (use the file slug, e.g., "why-square-numbers")
     relatedBookSlug: z.string().optional(),

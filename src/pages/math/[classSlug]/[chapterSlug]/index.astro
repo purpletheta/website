@@ -33,7 +33,7 @@ export async function getStaticPaths() {
 
     const otherChapters = chapters
       .filter((c) => c.data.classSlug === classSlug && c.id !== chapter.id)
-      .sort((a, b) => a.data.chapterNumber - b.data.chapterNumber);
+      .sort((a, b) => a.data.chapterNumber - b.chapterNumber);
 
     const relatedBook = chapter.data.relatedBookSlug
       ? books.find((b) => b.id === chapter.data.relatedBookSlug)
@@ -82,6 +82,7 @@ const bookHref = relatedBook ? `/books/${relatedBook.id}/` : chapter.data.ebookU
 // Reuse thumbnails from public/images/videos/ first, then heroImage fallback
 const playlistThumb =
   chapter.data.videoCover ||
+  chapter.data.cover ||
   `/images/videos/${chapter.data.classSlug}-${chapterSlug}.jpg`;
 
 const pageUrl = new URL(
@@ -106,6 +107,8 @@ const chapterQuestions = (quizData?.questions || []).map((q: any) => ({
 const ogImagePath =
   chapter.data.ogImage ||
   chapter.data.heroImage ||
+  chapter.data.cover ||
+  chapter.data.videoCover ||
   `/images/math/${chapter.data.classSlug}/${chapterSlug}/banner-introduction.jpg`;
 ---
 
@@ -237,6 +240,39 @@ const ogImagePath =
     <div class="wrap content-wrap">
       {/* OVERVIEW */}
       <div id="ch-panel-overview" class="segmented-panel is-active" role="tabpanel">
+        {/* Chapter Video Playlist Card at the TOP of Overview */}
+        {chapter.data.youtubeUrl && (
+          <aside class="playlist-feature-card" aria-label="Chapter YouTube Playlist" style="margin-top: 0; margin-bottom: 28px;">
+            <a
+              href={chapter.data.youtubeUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="playlist-thumb-link"
+            >
+              <img
+                src={playlistThumb}
+                alt={`${classLabel} ${chapter.data.title} playlist thumbnail`}
+                loading="eager"
+                onerror={`this.onerror=null; this.src='${chapter.data.heroImage || '/images/favicon.svg'}';`}
+              />
+            </a>
+            <div class="playlist-card-body">
+              <span class="mini-label">YouTube Playlist</span>
+              <h3>{chapter.data.title} — Video Series</h3>
+              <p>Follow all the lessons for this chapter on YouTube.</p>
+              <a
+                href={chapter.data.youtubeUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="button"
+                style="width: fit-content;"
+              >
+                Open Playlist on YouTube ↗
+              </a>
+            </div>
+          </aside>
+        )}
+
         {chapter.data.heroImage && (
           <figure class="glass-media-frame post-cover-box post-banner-cropped">
             <img
@@ -250,39 +286,6 @@ const ogImagePath =
         <article class="prose blog-prose">
           <Content />
         </article>
-
-        {/* Chapter Video Playlist Card (Thumbnail + YouTube Link only) */}
-        {chapter.data.youtubeUrl && (
-          <aside class="playlist-feature-card" aria-label="Chapter YouTube Playlist">
-            <a
-              href={chapter.data.youtubeUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              class="playlist-thumb-link"
-            >
-              <img
-                src={playlistThumb}
-                alt={`${classLabel} ${chapter.data.title} playlist thumbnail`}
-                loading="lazy"
-                onerror={`this.onerror=null; this.src='${chapter.data.heroImage || '/images/favicon.svg'}';`}
-              />
-            </a>
-            <div class="playlist-card-body">
-              <span class="mini-label">YouTube Playlist</span>
-              <h3>{chapter.data.title} — Video Series</h3>
-              <p>Watch the full chapter sequence step by step on YouTube.</p>
-              <a
-                href={chapter.data.youtubeUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                class="button"
-                style="width: fit-content;"
-              >
-                Open Playlist on YouTube ↗
-              </a>
-            </div>
-          </aside>
-        )}
       </div>
 
       {/* TOPICS */}
