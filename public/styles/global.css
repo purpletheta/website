@@ -2081,21 +2081,6 @@ a:hover {
   font-family: "KaTeX_Main", "Latin Modern Math", "STIX Two Math", "Cambria Math", Georgia, serif;
 }
 
-.tabs-share-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 12px;
-}
-
-.segmented-tab.is-disabled,
-.segmented-tab:disabled {
-  opacity: 0.45;
-  cursor: not-allowed;
-  pointer-events: none;
-}
-
 .playlist-feature-card {
   display: grid;
   grid-template-columns: minmax(220px, 320px) 1fr;
@@ -2142,11 +2127,24 @@ a:hover {
 }
 
 /* ==========================================================================
-19. SEGMENTED CAPSULE TABS & SINGLE-QUESTION QUIZ RESULTS
+17. SEGMENTED CAPSULE TABS & SINGLE-QUESTION QUIZ RESULTS
    ========================================================================== */
+.tabs-share-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: nowrap;
+  gap: 12px;
+  margin: 0 0 24px;
+}
+
+.tabs-share-row .segmented-tabs {
+  margin: 0;
+}
+
 .segmented-tabs {
   display: inline-flex;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   align-items: center;
   border: 1.5px solid var(--purple);
   border-radius: 999px;
@@ -2161,14 +2159,15 @@ a:hover {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  padding: 8px 18px;
+  padding: 7px 13px;
   border-radius: 999px;
   border: 0;
   background: transparent;
   color: var(--purple);
   font: inherit;
-  font-size: 14px;
+  font-size: 13.5px;
   font-weight: 600;
+  white-space: nowrap;
   cursor: pointer;
   transition: background-color 0.16s ease, color 0.16s ease;
 }
@@ -2186,6 +2185,64 @@ a:hover {
 .segmented-tab.is-active:hover {
   background: var(--purple-dark);
   color: #fff;
+}
+
+.segmented-tab.is-disabled,
+.segmented-tab:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+.tabs-share-row .share-group {
+  flex-wrap: nowrap;
+  margin-left: 0;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.tabs-share-row .share-btn {
+  padding: 5px 10px;
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+/* Tablet / smaller desktop: stack Share neatly under the tabs */
+@media (max-width: 960px) {
+  .tabs-share-row {
+    flex-wrap: wrap;
+  }
+}
+
+/* Mobile: remove the outer capsule border so wrapped tabs stay neat pills */
+@media (max-width: 620px) {
+  .tabs-share-row .segmented-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+  }
+
+  .tabs-share-row .segmented-tab {
+    border: 1px solid var(--purple-border);
+    background: #fff;
+  }
+
+  .tabs-share-row .segmented-tab.is-active {
+    border-color: var(--purple);
+    background: var(--purple);
+    color: #fff;
+  }
+
+  .tabs-share-row .share-group {
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    width: 100%;
+  }
 }
 
 .segmented-panel[hidden] {
@@ -2337,6 +2394,7 @@ a:hover {
   line-height: 1.55;
   color: var(--muted);
 }
+
 .prose li p:has(.katex) {
   margin-left: 0;
   padding-left: 0;
