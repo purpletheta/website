@@ -79,6 +79,7 @@ const videos = defineCollection({
     topic: z.string().optional(),                         // Optional: required for individual topic videos
     chapterSlug: z.string().optional(),                   // Optional override if URL differs from chapter name
     topicSlug: z.string().optional(),                     // Optional override if URL differs from topic name
+    mathUrl: z.string().optional(),                       // Optional Math Chapter/Topic link, e.g. "/math/class-8/..."
     blogUrl: z.string().optional(),                       // Optional related blog link, e.g. "/blogs/..."
     pubDate: z.coerce.date().default(() => new Date('2026-11-01')),
     order: z.number().default(1),                         // Tie-breaker for same pubDate
