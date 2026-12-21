@@ -87,6 +87,12 @@ const enrichedItems = allItems.map((item) => {
 
   const itemType = item.data.itemType || (topicText ? 'video' : 'playlist');
 
+  // Only show Math link when explicitly provided in frontmatter (mathUrl),
+  // so omitting it hides the entire "Link to:" row when no blogUrl is set either.
+  const explicitMathUrl = (item.data as { mathUrl?: string }).mathUrl?.trim() || '';
+  const mathUrl = explicitMathUrl;
+  const blogUrl = item.data.blogUrl?.trim() || '';
+
   return {
     id: item.id,
     title: item.data.title,
@@ -98,7 +104,8 @@ const enrichedItems = allItems.map((item) => {
     classUrl,
     chapterUrl,
     topicUrl,
-    blogUrl: item.data.blogUrl?.trim() || '',
+    mathUrl,
+    blogUrl,
     cover: item.data.cover || '',
     watchUrl: yt.watchUrl,
     embedUrl: yt.embedUrl,
@@ -148,6 +155,48 @@ const topicChaptersByClass = {
   'Class 9': groupTopicsByChapter(topicVideoItems.filter((item) => item.classLevel === 'Class 9')),
   'Class 10': groupTopicsByChapter(topicVideoItems.filter((item) => item.classLevel === 'Class 10')),
 };
+
+// Unified card view-model helper so Playlists, Topic Videos, and Filtered cards stay in sync
+function toCardData(video: (typeof enrichedItems)[number], extraClass = '') {
+  const isTopic = video.itemType === 'video';
+  const headingText = isTopic ? video.topic || video.title : video.chapter;
+  const headingHref = isTopic ? video.topicUrl || video.chapterUrl : video.chapterUrl;
+  const mathLabel = isTopic ? 'Math Topic' : 'Math Chapter';
+
+  return {
+    cardClass: `video-card glass-video-card ${extraClass}`.trim(),
+    dataTitle: headingText,
+    dataChapter: video.chapter,
+    dataTopic: video.topic,
+    dataClass: video.classLevel,
+    dataType: isTopic ? 'Topic Video' : 'Playlist',
+    dataClassUrl: video.classUrl,
+    dataChapterUrl: video.chapterUrl,
+    dataTopicUrl: video.topicUrl,
+    dataMathUrl: video.mathUrl,
+    dataBlogUrl: video.blogUrl,
+    dataEmbed: video.embedUrl,
+    dataWatch: video.watchUrl,
+    dataDesc: video.description,
+    cover: video.cover,
+    thumbnail: video.thumbnail,
+    alt: isTopic
+      ? `${video.classLevel} ${video.chapter} ${headingText} thumbnail`
+      : `${video.classLevel} ${video.chapter} thumbnail`,
+    fallbackLabel: isTopic ? 'TOPIC VIDEO' : 'CHAPTER PLAYLIST',
+    classUrl: video.classUrl,
+    classLevel: video.classLevel,
+    typePillClass: isTopic ? 'type-pill topic-pill' : 'type-pill',
+    typeLabel: isTopic ? 'Topic Video' : 'Playlist',
+    headingText,
+    headingHref,
+    description: video.description,
+    mathUrl: video.mathUrl,
+    mathLabel,
+    blogUrl: video.blogUrl,
+    watchUrl: video.watchUrl,
+  };
+}
 ---
 
 <BaseLayout
@@ -189,7 +238,7 @@ const topicChaptersByClass = {
     <div class="wrap">
       {classLevels.map((cls) => {
         const classPlaylists = playlistsByClass[cls];
-        const previewPlaylists = classPlaylists.slice(0, 3);
+        const previewPlaylists = classPlaylists.slice(0, 3).map((v) => toCardData(v));
         const classChapterGroups = topicChaptersByClass[cls];
         const totalTopics = classChapterGroups.reduce((sum, g) => sum + g.videos.length, 0);
 
@@ -213,65 +262,63 @@ const topicChaptersByClass = {
 
             {previewPlaylists.length > 0 ? (
               <div class="video-grid three-col-row">
-                {previewPlaylists.map((video) => (
+                {previewPlaylists.map((card) => (
                   <article
-                    class="video-card glass-video-card"
-                    data-title={video.title}
-                    data-chapter={video.chapter}
-                    data-topic={video.topic}
-                    data-class={video.classLevel}
-                    data-type="Playlist"
-                    data-class-url={video.classUrl}
-                    data-chapter-url={video.chapterUrl}
-                    data-topic-url={video.topicUrl}
-                    data-blog-url={video.blogUrl}
-                    data-embed={video.embedUrl}
-                    data-watch={video.watchUrl}
-                    data-desc={video.description}
+                    class={card.cardClass}
+                    data-title={card.dataTitle}
+                    data-chapter={card.dataChapter}
+                    data-topic={card.dataTopic}
+                    data-class={card.dataClass}
+                    data-type={card.dataType}
+                    data-class-url={card.dataClassUrl}
+                    data-chapter-url={card.dataChapterUrl}
+                    data-topic-url={card.dataTopicUrl}
+                    data-math-url={card.dataMathUrl}
+                    data-blog-url={card.dataBlogUrl}
+                    data-embed={card.dataEmbed}
+                    data-watch={card.dataWatch}
+                    data-desc={card.dataDesc}
                   >
                     <div class="video-thumb">
-                      {video.cover ? (
-                        <img
-                          src={video.cover}
-                          alt={`${video.classLevel} ${video.chapter} thumbnail`}
-                          loading="lazy"
-                        />
-                      ) : video.thumbnail ? (
-                        <img
-                          src={video.thumbnail}
-                          alt={`${video.classLevel} ${video.chapter} thumbnail`}
-                          loading="lazy"
-                        />
+                      {card.cover ? (
+                        <img src={card.cover} alt={card.alt} loading="lazy" />
+                      ) : card.thumbnail ? (
+                        <img src={card.thumbnail} alt={card.alt} loading="lazy" />
                       ) : (
                         <div class="thumb-fallback">
                           <span class="thumb-theta">θ</span>
-                          <span>CHAPTER PLAYLIST</span>
+                          <span>{card.fallbackLabel}</span>
                         </div>
                       )}
                       <span class="play-badge">▶ Watch</span>
                     </div>
 
                     <div class="video-info">
-                      <div class="article-meta">
-                        <a href={video.classUrl} class="inline-link">{video.classLevel}</a>
-                        {' · '}
-                        <a href={video.chapterUrl} class="inline-link">{video.chapter}</a>
-                        <span class="type-pill">Playlist</span>
+                      <div class="article-meta meta-pills">
+                        <a href={card.classUrl} class="type-pill class-pill">{card.classLevel}</a>
+                        <span class={card.typePillClass}>{card.typeLabel}</span>
                       </div>
-                      <h3>{video.title}</h3>
-                      <p>{video.description}</p>
-                      <div class="resource-links">
-                        <a href={video.chapterUrl} class="sub-link">Chapter page →</a>
-                        {video.blogUrl && (
-                          <a href={video.blogUrl} class="sub-link">Blog ↗</a>
-                        )}
-                      </div>
+                      <h3>
+                        <a href={card.headingHref} class="title-link">{card.headingText}</a>
+                      </h3>
+                      <p>{card.description}</p>
                       <div class="card-actions">
-                        <button type="button" class="card-link open-modal-btn">
-                          Watch here →
-                        </button>
+                        {(card.mathUrl || card.blogUrl) && (
+                          <div class="resource-links">
+                            <span class="link-prefix">Link to:</span>
+                            {card.mathUrl && (
+                              <a href={card.mathUrl} class="sub-link">{card.mathLabel}</a>
+                            )}
+                            {card.mathUrl && card.blogUrl && (
+                              <span class="link-sep">|</span>
+                            )}
+                            {card.blogUrl && (
+                              <a href={card.blogUrl} class="sub-link">Blog</a>
+                            )}
+                          </div>
+                        )}
                         <a
-                          href={video.watchUrl}
+                          href={card.watchUrl}
                           target="_blank"
                           rel="noopener noreferrer"
                           class="yt-link"
@@ -291,100 +338,89 @@ const topicChaptersByClass = {
             {classChapterGroups.length > 0 && (
               <div class="topic-section">
                 <h3 class="topic-section-heading">{cls} Individual Videos (By Chapter)</h3>
-                {classChapterGroups.map((group) => (
-                  <div class="chapter-group">
-                    <div class="chapter-group-head">
-                      <a href={group.chapterUrl} class="chapter-group-title">
-                        Chapter: {group.chapter} →
-                      </a>
-                      <span class="chapter-count">{group.videos.length} topic videos</span>
-                    </div>
+                {classChapterGroups.map((group) => {
+                  const groupCards = group.videos.map((v) => toCardData(v));
+                  return (
+                    <div class="chapter-group">
+                      <div class="chapter-group-head">
+                        <a href={group.chapterUrl} class="chapter-group-title">
+                          Chapter: {group.chapter} →
+                        </a>
+                        <span class="chapter-count">{group.videos.length} topic videos</span>
+                      </div>
 
-                    <div class="video-grid three-col-row">
-                      {group.videos.map((video) => (
-                        <article
-                          class="video-card glass-video-card"
-                          data-title={video.topic || video.title}
-                          data-chapter={video.chapter}
-                          data-topic={video.topic}
-                          data-class={video.classLevel}
-                          data-type="Topic Video"
-                          data-class-url={video.classUrl}
-                          data-chapter-url={video.chapterUrl}
-                          data-topic-url={video.topicUrl}
-                          data-blog-url={video.blogUrl}
-                          data-embed={video.embedUrl}
-                          data-watch={video.watchUrl}
-                          data-desc={video.description}
-                        >
-                          <div class="video-thumb">
-                            {video.cover ? (
-                              <img
-                                src={video.cover}
-                                alt={`${video.classLevel} ${video.chapter} ${video.topic || video.title} thumbnail`}
-                                loading="lazy"
-                              />
-                            ) : video.thumbnail ? (
-                              <img
-                                src={video.thumbnail}
-                                alt={`${video.classLevel} ${video.chapter} ${video.topic || video.title} thumbnail`}
-                                loading="lazy"
-                              />
-                            ) : (
-                              <div class="thumb-fallback">
-                                <span class="thumb-theta">θ</span>
-                                <span>TOPIC VIDEO</span>
-                              </div>
-                            )}
-                            <span class="play-badge">▶ Watch</span>
-                          </div>
-
-                          <div class="video-info">
-                            <div class="article-meta">
-                              <a href={video.classUrl} class="inline-link">{video.classLevel}</a>
-                              {' · '}
-                              <a href={video.chapterUrl} class="inline-link">
-                                Chapter: {video.chapter}
-                              </a>
-                              <span class="type-pill topic-pill">Topic Video</span>
-                            </div>
-                            <h3>
-                              {video.topicUrl ? (
-                                <a href={video.topicUrl} class="title-link">
-                                  {video.topic || video.title}
-                                </a>
+                      <div class="video-grid three-col-row">
+                        {groupCards.map((card) => (
+                          <article
+                            class={card.cardClass}
+                            data-title={card.dataTitle}
+                            data-chapter={card.dataChapter}
+                            data-topic={card.dataTopic}
+                            data-class={card.dataClass}
+                            data-type={card.dataType}
+                            data-class-url={card.dataClassUrl}
+                            data-chapter-url={card.dataChapterUrl}
+                            data-topic-url={card.dataTopicUrl}
+                            data-math-url={card.dataMathUrl}
+                            data-blog-url={card.dataBlogUrl}
+                            data-embed={card.dataEmbed}
+                            data-watch={card.dataWatch}
+                            data-desc={card.dataDesc}
+                          >
+                            <div class="video-thumb">
+                              {card.cover ? (
+                                <img src={card.cover} alt={card.alt} loading="lazy" />
+                              ) : card.thumbnail ? (
+                                <img src={card.thumbnail} alt={card.alt} loading="lazy" />
                               ) : (
-                                video.topic || video.title
+                                <div class="thumb-fallback">
+                                  <span class="thumb-theta">θ</span>
+                                  <span>{card.fallbackLabel}</span>
+                                </div>
                               )}
-                            </h3>
-                            <p>{video.description}</p>
-                            <div class="resource-links">
-                              {video.topicUrl && (
-                                <a href={video.topicUrl} class="sub-link">Topic page →</a>
-                              )}
-                              {video.blogUrl && (
-                                <a href={video.blogUrl} class="sub-link">Blog ↗</a>
-                              )}
+                              <span class="play-badge">▶ Watch</span>
                             </div>
-                            <div class="card-actions">
-                              <button type="button" class="card-link open-modal-btn">
-                                Watch here →
-                              </button>
-                              <a
-                                href={video.watchUrl}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                class="yt-link"
-                              >
-                                YouTube ↗
-                              </a>
+
+                            <div class="video-info">
+                              <div class="article-meta meta-pills">
+                                <a href={card.classUrl} class="type-pill class-pill">{card.classLevel}</a>
+                                <span class={card.typePillClass}>{card.typeLabel}</span>
+                              </div>
+                              <h3>
+                                <a href={card.headingHref} class="title-link">{card.headingText}</a>
+                              </h3>
+                              <p>{card.description}</p>
+                              <div class="card-actions">
+                                {(card.mathUrl || card.blogUrl) && (
+                                  <div class="resource-links">
+                                    <span class="link-prefix">Link to:</span>
+                                    {card.mathUrl && (
+                                      <a href={card.mathUrl} class="sub-link">{card.mathLabel}</a>
+                                    )}
+                                    {card.mathUrl && card.blogUrl && (
+                                      <span class="link-sep">|</span>
+                                    )}
+                                    {card.blogUrl && (
+                                      <a href={card.blogUrl} class="sub-link">Blog</a>
+                                    )}
+                                  </div>
+                                )}
+                                <a
+                                  href={card.watchUrl}
+                                  target="_blank"
+                                  rel="noopener noreferrer"
+                                  class="yt-link"
+                                >
+                                  YouTube ↗
+                                </a>
+                              </div>
                             </div>
-                          </div>
-                        </article>
-                      ))}
+                          </article>
+                        ))}
+                      </div>
                     </div>
-                  </div>
-                ))}
+                  );
+                })}
               </div>
             )}
           </div>
@@ -407,90 +443,76 @@ const topicChaptersByClass = {
       </div>
 
       <div class="video-grid three-col-row" id="filteredGrid">
-        {enrichedItems.map((video) => (
-          <article
-            class="video-card glass-video-card filtered-item"
-            data-title={video.topic || video.title}
-            data-chapter={video.chapter}
-            data-topic={video.topic}
-            data-class={video.classLevel}
-            data-type={video.itemType === 'video' ? 'Topic Video' : 'Playlist'}
-            data-class-url={video.classUrl}
-            data-chapter-url={video.chapterUrl}
-            data-topic-url={video.topicUrl}
-            data-blog-url={video.blogUrl}
-            data-embed={video.embedUrl}
-            data-watch={video.watchUrl}
-            data-desc={video.description}
-          >
-            <div class="video-thumb">
-              {video.cover ? (
-                <img
-                  src={video.cover}
-                  alt={`${video.classLevel} ${video.chapter} thumbnail`}
-                  loading="lazy"
-                />
-              ) : video.thumbnail ? (
-                <img
-                  src={video.thumbnail}
-                  alt={`${video.classLevel} ${video.chapter} thumbnail`}
-                  loading="lazy"
-                />
-              ) : (
-                <div class="thumb-fallback">
-                  <span class="thumb-theta">θ</span>
-                  <span>{video.itemType === 'video' ? 'TOPIC VIDEO' : 'CHAPTER PLAYLIST'}</span>
-                </div>
-              )}
-              <span class="play-badge">▶ Watch</span>
-            </div>
-
-            <div class="video-info">
-              <div class="article-meta">
-                <a href={video.classUrl} class="inline-link">{video.classLevel}</a>
-                {' · '}
-                <a href={video.chapterUrl} class="inline-link">
-                  {video.itemType === 'video' ? `Chapter: ${video.chapter}` : video.chapter}
-                </a>
-                <span class={`type-pill ${video.itemType === 'video' ? 'topic-pill' : ''}`}>
-                  {video.itemType === 'video' ? 'Topic Video' : 'Playlist'}
-                </span>
-              </div>
-              <h3>
-                {video.itemType === 'video' && video.topicUrl ? (
-                  <a href={video.topicUrl} class="title-link">
-                    {video.topic || video.title}
-                  </a>
+        {enrichedItems.map((video) => {
+          const card = toCardData(video, 'filtered-item');
+          return (
+            <article
+              class={card.cardClass}
+              data-title={card.dataTitle}
+              data-chapter={card.dataChapter}
+              data-topic={card.dataTopic}
+              data-class={card.dataClass}
+              data-type={card.dataType}
+              data-class-url={card.dataClassUrl}
+              data-chapter-url={card.dataChapterUrl}
+              data-topic-url={card.dataTopicUrl}
+              data-math-url={card.dataMathUrl}
+              data-blog-url={card.dataBlogUrl}
+              data-embed={card.dataEmbed}
+              data-watch={card.dataWatch}
+              data-desc={card.dataDesc}
+            >
+              <div class="video-thumb">
+                {card.cover ? (
+                  <img src={card.cover} alt={card.alt} loading="lazy" />
+                ) : card.thumbnail ? (
+                  <img src={card.thumbnail} alt={card.alt} loading="lazy" />
                 ) : (
-                  video.title
+                  <div class="thumb-fallback">
+                    <span class="thumb-theta">θ</span>
+                    <span>{card.fallbackLabel}</span>
+                  </div>
                 )}
-              </h3>
-              <p>{video.description}</p>
-              <div class="resource-links">
-                <a href={video.chapterUrl} class="sub-link">Chapter page →</a>
-                {video.itemType === 'video' && video.topicUrl && (
-                  <a href={video.topicUrl} class="sub-link">Topic page →</a>
-                )}
-                {video.blogUrl && (
-                  <a href={video.blogUrl} class="sub-link">Blog ↗</a>
-                )}
+                <span class="play-badge">▶ Watch</span>
               </div>
-              <div class="card-actions">
-                <button type="button" class="card-link open-modal-btn">
-                  Watch here →
-                </button>
-                <a
-                  href={video.watchUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="yt-link"
-                >
-                  YouTube ↗
-                </a>
+
+              <div class="video-info">
+                <div class="article-meta meta-pills">
+                  <a href={card.classUrl} class="type-pill class-pill">{card.classLevel}</a>
+                  <span class={card.typePillClass}>{card.typeLabel}</span>
+                </div>
+                <h3>
+                  <a href={card.headingHref} class="title-link">{card.headingText}</a>
+                </h3>
+                <p>{card.description}</p>
+                <div class="card-actions">
+                  {(card.mathUrl || card.blogUrl) && (
+                    <div class="resource-links">
+                      <span class="link-prefix">Link to:</span>
+                      {card.mathUrl && (
+                        <a href={card.mathUrl} class="sub-link">{card.mathLabel}</a>
+                      )}
+                      {card.mathUrl && card.blogUrl && (
+                        <span class="link-sep">|</span>
+                      )}
+                      {card.blogUrl && (
+                        <a href={card.blogUrl} class="sub-link">Blog</a>
+                      )}
+                    </div>
+                  )}
+                  <a
+                    href={card.watchUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="yt-link"
+                  >
+                    YouTube ↗
+                  </a>
+                </div>
               </div>
-            </div>
-          </article>
-        ))}
+            </article>
+          );
+        })}
       </div>
 
       <p class="empty-note" id="filteredEmptyNote" hidden style="margin-top: 24px;">
@@ -683,15 +705,29 @@ const topicChaptersByClass = {
       border-radius: 999px;
     }
 
+    .meta-pills {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 6px;
+    }
+
     .type-pill {
       display: inline-block;
-      margin-left: 8px;
-      padding: 2px 8px;
+      margin-left: 0;
+      padding: 2px 9px;
       border-radius: 999px;
       font-size: 0.72rem;
       font-weight: 600;
       background: rgba(107, 70, 193, 0.14);
       color: #553c9a;
+      text-decoration: none;
+    }
+
+    .class-pill {
+      background: rgba(91, 33, 182, 0.1);
+      color: #5b21b6;
     }
 
     .topic-pill {
@@ -755,8 +791,20 @@ const topicChaptersByClass = {
     .modal-context-links {
       display: flex;
       flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      margin-top: 0;
+      font-size: 0.85rem;
+    }
+
+    .modal-context-links {
       gap: 12px;
       margin-top: 10px;
+    }
+
+    .link-prefix,
+    .link-sep {
+      opacity: 0.7;
     }
 
     .sub-link {
@@ -780,7 +828,6 @@ const topicChaptersByClass = {
       padding-top: 14px;
     }
 
-    .card-link,
     .class-jump-btn {
       background: none;
       border: none;
@@ -794,6 +841,7 @@ const topicChaptersByClass = {
       font-size: 0.85rem;
       opacity: 0.8;
       text-decoration: none;
+      margin-left: auto;
     }
 
     .yt-link:hover {
@@ -996,6 +1044,7 @@ const topicChaptersByClass = {
       const classUrl = card.getAttribute('data-class-url') || '/math/';
       const chapterUrl = card.getAttribute('data-chapter-url') || '/math/';
       const topicUrl = card.getAttribute('data-topic-url') || '';
+      const mathUrl = card.getAttribute('data-math-url') || '';
       const blogUrl = card.getAttribute('data-blog-url') || '';
       const embed = card.getAttribute('data-embed') || '';
       const watch = card.getAttribute('data-watch') || 'https://www.youtube.com';
@@ -1015,11 +1064,16 @@ const topicChaptersByClass = {
         modalClassLink.textContent = `${cls} Page →`;
       }
       if (modalChapterLink) {
-        modalChapterLink.setAttribute('href', chapterUrl);
-        modalChapterLink.textContent = `Chapter: ${chapter} →`;
+        if (mathUrl) {
+          modalChapterLink.setAttribute('href', mathUrl);
+          modalChapterLink.textContent = topic ? `Topic Page →` : `Chapter: ${chapter} →`;
+          modalChapterLink.removeAttribute('hidden');
+        } else {
+          modalChapterLink.setAttribute('hidden', '');
+        }
       }
       if (modalTopicLink) {
-        if (topicUrl) {
+        if (topicUrl && !mathUrl) {
           modalTopicLink.setAttribute('href', topicUrl);
           modalTopicLink.textContent = `Topic: ${topic || title} →`;
           modalTopicLink.removeAttribute('hidden');
@@ -1062,10 +1116,7 @@ const topicChaptersByClass = {
 
     document.querySelectorAll('.glass-video-card').forEach((card) => {
       const thumb = card.querySelector('.video-thumb');
-      const openBtn = card.querySelector('.open-modal-btn');
-
       thumb?.addEventListener('click', () => openVideoModal(card));
-      openBtn?.addEventListener('click', () => openVideoModal(card));
     });
 
     closeModalBtn?.addEventListener('click', closeVideoModal);
