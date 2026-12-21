@@ -69,15 +69,20 @@ const books = defineCollection({
 const videos = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/videos' }),
   schema: z.object({
-    title: z.string(),
-    description: z.string(),
-    youtubeUrl: z.string(),
-    cover: z.string().optional(),
+    title: z.string(),                                    // Playlist or video title
+    description: z.string(),                              // Short 1–2 sentence summary (or 1 sentence for topics)
+    youtubeUrl: z.string(),                               // Full YouTube playlist or video URL
+    cover: z.string().optional(),                         // Optional custom image path, e.g. "/images/videos/..."
+    itemType: z.enum(['playlist', 'video']).default('playlist'), // Clear marking: playlist vs individual topic video
     classLevel: z.enum(['Class 8', 'Class 9', 'Class 10']),
-    chapter: z.string(),
+    chapter: z.string(),                                  // e.g., "Cubes and Cube Roots"
+    topic: z.string().optional(),                         // Optional: required for individual topic videos
+    chapterSlug: z.string().optional(),                   // Optional override if URL differs from chapter name
+    topicSlug: z.string().optional(),                     // Optional override if URL differs from topic name
+    blogUrl: z.string().optional(),                       // Optional related blog link, e.g. "/blogs/..."
     pubDate: z.coerce.date().default(() => new Date('2026-11-01')),
-    order: z.number().default(1),
-    draft: z.boolean().default(false),
+    order: z.number().default(1),                         // Tie-breaker for same pubDate
+    draft: z.boolean().default(false),                    // Set to true while preparing
   }),
 });
 
