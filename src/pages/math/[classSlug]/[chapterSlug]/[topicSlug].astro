@@ -1,7 +1,6 @@
 ---
 /* ==========================================================================
    TOPIC LESSON PAGE (src/pages/math/[classSlug]/[chapterSlug]/[topicSlug].astro)
-   - Segmented capsule navigation tabs: Lesson | Quiz | Downloads (when available)
    ========================================================================== */
 import BaseLayout from '../../../../layouts/BaseLayout.astro';
 import MathQuiz from '../../../../components/MathQuiz.astro';
@@ -153,14 +152,14 @@ const whatsappShareUrl = `https://api.whatsapp.com/send?text=${encodedTitle}%20-
 const xShareUrl = `https://twitter.com/intent/tweet?text=${encodedTitle}&url=${encodedUrl}`;
 const linkedinShareUrl = `https://www.linkedin.com/sharing/share-offsite/?url=${encodedUrl}`;
 
-const ADSENSE_CLIENT = '';
-const ADSENSE_SLOT = '';
+const ogImagePath =
+  topic.data.heroImage || `/images/math/${topic.data.classSlug}/${chapterSlug}/banner-introduction.jpg`;
 ---
 
 <BaseLayout
   title={`${topic.data.title} — ${chapterTitle}`}
   description={topic.data.description}
-  ogImage={topic.data.heroImage || ''}
+  ogImage={ogImagePath}
 >
   <section class="page-hero blog-post-hero">
     <div class="wrap content-wrap">
@@ -177,76 +176,52 @@ const ADSENSE_SLOT = '';
       <h1 class="post-title">{topic.data.title}</h1>
       <p class="post-lead">{topic.data.description}</p>
 
-      {/* Segmented Capsule Tab Navigation */}
-      <div class="segmented-tabs" role="tablist" aria-label="Topic sections">
-        <button
-          type="button"
-          role="tab"
-          aria-selected="true"
-          class="segmented-tab is-active"
-          data-tab-target="tp-panel-lesson"
-        >
-          Overview
-        </button>
-
-        {topicQuestions.length > 0 && (
+      {/* Tabs + Share on the Same Row */}
+      <div class="tabs-share-row">
+        <div class="segmented-tabs" role="tablist" aria-label="Topic sections">
           <button
             type="button"
             role="tab"
-            aria-selected="false"
-            class="segmented-tab"
-            data-tab-target="tp-panel-quiz"
+            aria-selected="true"
+            class="segmented-tab is-active"
+            data-tab-target="tp-panel-lesson"
           >
-            Quiz
+            Overview
           </button>
-        )}
 
-        {hasDownloadOrEbook && (
-          <button
-            type="button"
-            role="tab"
-            aria-selected="false"
-            class="segmented-tab"
-            data-tab-target="tp-panel-downloads"
-          >
-            Downloads
-          </button>
-        )}
+          {topicQuestions.length > 0 && (
+            <button
+              type="button"
+              role="tab"
+              aria-selected="false"
+              class="segmented-tab"
+              data-tab-target="tp-panel-quiz"
+            >
+              Quiz
+            </button>
+          )}
 
-        {relatedBlog && (
-          <a href={`/blog/${relatedBlog.id}/`} class="segmented-tab is-link">
-            Article
-          </a>
-        )}
-      </div>
+          {hasDownloadOrEbook && (
+            <button
+              type="button"
+              role="tab"
+              aria-selected="false"
+              class="segmented-tab"
+              data-tab-target="tp-panel-downloads"
+            >
+              Downloads
+            </button>
+          )}
 
-      {/* Author + Date + Reading Time + Share */}
-      <div class="post-meta-bar">
-        <div class="author-chip">
-          <div class="author-avatar">
-            <img
-              src={topic.data.authorImage}
-              alt={topic.data.author}
-              onerror="this.style.display='none'; this.nextElementSibling.style.display='grid';"
-            />
-            <span class="author-avatar-fallback" style="display: none;">θ</span>
-          </div>
-
-          <div class="author-details">
-            <strong class="author-name">{topic.data.author}</strong>
-            <span class="post-date-line">
-              {topic.data.pubDate.toLocaleDateString('en-US', {
-                month: 'long',
-                day: 'numeric',
-                year: 'numeric',
-              })}
-              {' · '}
-              {readingTime}
-            </span>
-          </div>
+          {relatedBlog && (
+            <a href={`/blog/${relatedBlog.id}/`} class="segmented-tab is-link">
+              Article
+            </a>
+          )}
         </div>
 
         <div class="share-group" aria-label="Share this lesson">
+          <span class="share-meta">{readingTime}</span>
           <span class="share-label">Share:</span>
           <button
             type="button"
@@ -291,7 +266,6 @@ const ADSENSE_SLOT = '';
 
   <section class="section blog-body-section">
     <div class="wrap content-wrap">
-      {/* OVERVIEW / LESSON TAB */}
       <div id="tp-panel-lesson" class="segmented-panel is-active" role="tabpanel">
         {topic.data.heroImage && (
           <figure class="glass-media-frame post-cover-box post-banner-cropped">
@@ -338,7 +312,6 @@ const ADSENSE_SLOT = '';
         </article>
       </div>
 
-      {/* QUIZ TAB */}
       {topicQuestions.length > 0 && (
         <div id="tp-panel-quiz" class="segmented-panel" role="tabpanel" hidden>
           <MathQuiz
@@ -352,7 +325,6 @@ const ADSENSE_SLOT = '';
         </div>
       )}
 
-      {/* DOWNLOADS & E-BOOK TAB */}
       {hasDownloadOrEbook && (
         <div id="tp-panel-downloads" class="segmented-panel" role="tabpanel" hidden>
           <div class="math-related-grid" style="margin-top: 0;">
@@ -372,36 +344,13 @@ const ADSENSE_SLOT = '';
                 <span class="mini-label">Related E-Book</span>
                 <h3>{ebookTitle}</h3>
                 {relatedBook && <p>{relatedBook.data.description}</p>}
-                <a
-                  href={ebookHref}
-                  target={ebookHref.startsWith('http') ? '_blank' : undefined}
-                  rel={ebookHref.startsWith('http') ? 'noopener noreferrer' : undefined}
-                  class="button"
-                  style="width: fit-content;"
-                >
-                  Open E-Book →
+                <a href={ebookHref} class="button" style="width: fit-content;">
+                  Open in Books →
                 </a>
               </div>
             )}
           </div>
         </div>
-      )}
-
-      {ADSENSE_CLIENT && ADSENSE_SLOT && (
-        <aside class="glass-media-frame blog-ad-frame" aria-label="Advertisement">
-          <span class="ad-disclosure-label">Advertisement</span>
-          <ins
-            class="adsbygoogle"
-            style="display:block; text-align:center;"
-            data-ad-layout="in-article"
-            data-ad-format="fluid"
-            data-ad-client={ADSENSE_CLIENT}
-            data-ad-slot={ADSENSE_SLOT}
-          ></ins>
-          <script is:inline>
-            (adsbygoogle = window.adsbygoogle || []).push({});
-          </script>
-        </aside>
       )}
 
       <nav class="prev-next-bar" aria-label="Topic navigation">
