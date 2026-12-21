@@ -1,7 +1,6 @@
 ---
 /* ==========================================================================
    CHAPTER OVERVIEW PAGE (src/pages/math/[classSlug]/[chapterSlug]/index.astro)
-   - Segmented capsule navigation tabs: Overview | Topics | Quiz | Downloads & E-Book
    ========================================================================== */
 import BaseLayout from '../../../../layouts/BaseLayout.astro';
 import MathQuiz from '../../../../components/MathQuiz.astro';
@@ -77,38 +76,24 @@ const {
 const { Content } = await render(chapter);
 const classLabel = CLASS_LABELS[chapter.data.classSlug] || chapter.data.classSlug;
 
-const ebookHref = relatedBook ? `/books/${relatedBook.id}/` : chapter.data.ebookUrl || '';
-const ebookTitle = relatedBook ? relatedBook.data.title : 'Chapter E-Book';
-const hasBookOrDownloads = Boolean(ebookHref);
+const downloadHref = chapter.data.downloadUrl || '';
+const bookHref = relatedBook ? `/books/${relatedBook.id}/` : chapter.data.ebookUrl || '';
 
-function getYouTubeEmbedUrl(rawUrl?: string): { embedUrl: string; isShort: boolean } {
-  if (!rawUrl) return { embedUrl: '', isShort: false };
-  try {
-    const url = new URL(rawUrl);
-    let videoId = '';
-    let isShort = false;
+// Reuse thumbnails from public/images/videos/ first, then heroImage fallback
+const playlistThumb =
+  chapter.data.videoCover ||
+  `/images/videos/${chapter.data.classSlug}-${chapterSlug}.jpg`;
 
-    if (url.pathname.includes('/shorts/')) {
-      videoId = url.pathname.split('/shorts/')[1]?.split('/')[0] || '';
-      isShort = true;
-    } else if (url.hostname.includes('youtu.be')) {
-      videoId = url.pathname.replace('/', '').trim();
-    } else if (url.pathname.includes('/embed/')) {
-      videoId = url.pathname.split('/embed/')[1]?.split('/')[0] || '';
-    } else {
-      videoId = url.searchParams.get('v') || '';
-    }
+const pageUrl = new URL(
+  `/math/${chapter.data.classSlug}/${chapterSlug}/`,
+  Astro.site
+).toString();
+const encodedUrl = encodeURIComponent(pageUrl);
+const encodedTitle = encodeURIComponent(`${chapter.data.title} — ${classLabel} Math`);
 
-    return {
-      embedUrl: videoId ? `https://www.youtube.com/embed/${encodeURIComponent(videoId)}` : '',
-      isShort,
-    };
-  } catch {
-    return { embedUrl: '', isShort: false };
-  }
-}
-
-const videoInfo = getYouTubeEmbedUrl(chapter.data.youtubeUrl);
+const whatsappShareUrl = `https://api.whatsapp.com/send?text=${encodedTitle}%20-%20${encodedUrl}`;
+const xShareUrl = `https://twitter.com/intent/tweet?text=${encodedTitle}&url=${encodedUrl}`;
+const linkedinShareUrl = `https://www.linkedin.com/sharing/share-offsite/?url=${encodedUrl}`;
 
 const topicTitleMap = new Map(
   chapterTopics.map((t) => [getShortSlug(t.id), t.data.title])
@@ -118,14 +103,16 @@ const chapterQuestions = (quizData?.questions || []).map((q: any) => ({
   topicTitle: topicTitleMap.get(q.topicSlug) || '',
 }));
 
-const ADSENSE_CLIENT = '';
-const ADSENSE_SLOT = '';
+const ogImagePath =
+  chapter.data.ogImage ||
+  chapter.data.heroImage ||
+  `/images/math/${chapter.data.classSlug}/${chapterSlug}/banner-introduction.jpg`;
 ---
 
 <BaseLayout
   title={`${chapter.data.title} — ${classLabel} Math`}
   description={chapter.data.description}
-  ogImage={chapter.data.heroImage || ''}
+  ogImage={ogImagePath}
 >
   <section class="page-hero blog-post-hero">
     <div class="wrap content-wrap">
@@ -141,64 +128,114 @@ const ADSENSE_SLOT = '';
       <h1 class="post-title">{chapter.data.title}</h1>
       <p class="post-lead">{chapter.data.description}</p>
 
-      {/* Segmented Capsule Tab Navigation */}
-      <div class="segmented-tabs" role="tablist" aria-label="Chapter sections">
-        <button
-          type="button"
-          role="tab"
-          aria-selected="true"
-          class="segmented-tab is-active"
-          data-tab-target="ch-panel-overview"
-        >
-          Overview
-        </button>
+      {/* Top Links + Disabled Placeholders + Share on Same Row */}
+      <div class="tabs-share-row">
+        <div class="segmented-tabs" role="tablist" aria-label="Chapter sections">
+          <button
+            type="button"
+            role="tab"
+            aria-selected="true"
+            class="segmented-tab is-active"
+            data-tab-target="ch-panel-overview"
+          >
+            Overview
+          </button>
 
-        <button
-          type="button"
-          role="tab"
-          aria-selected="false"
-          class="segmented-tab"
-          data-tab-target="ch-panel-topics"
-        >
-          Topics
-        </button>
-
-        {chapterQuestions.length > 0 && (
           <button
             type="button"
             role="tab"
             aria-selected="false"
             class="segmented-tab"
-            data-tab-target="ch-panel-quiz"
+            data-tab-target="ch-panel-topics"
           >
-            Quiz
+            Topics
           </button>
-        )}
 
-        {hasBookOrDownloads && (
+          {chapterQuestions.length > 0 && (
+            <button
+              type="button"
+              role="tab"
+              aria-selected="false"
+              class="segmented-tab"
+              data-tab-target="ch-panel-quiz"
+            >
+              Quiz
+            </button>
+          )}
+
+          {downloadHref ? (
+            <a href={downloadHref} download class="segmented-tab is-link">
+              Downloads
+            </a>
+          ) : (
+            <button type="button" class="segmented-tab is-disabled" disabled aria-disabled="true">
+              Downloads
+            </button>
+          )}
+
+          {bookHref ? (
+            <a href={bookHref} class="segmented-tab is-link">
+              Books
+            </a>
+          ) : (
+            <button type="button" class="segmented-tab is-disabled" disabled aria-disabled="true">
+              Books
+            </button>
+          )}
+
+          {relatedBlog && (
+            <a href={`/blog/${relatedBlog.id}/`} class="segmented-tab is-link">
+              Article
+            </a>
+          )}
+        </div>
+
+        <div class="share-group" aria-label="Share this chapter">
+          <span class="share-label">Share:</span>
           <button
             type="button"
-            role="tab"
-            aria-selected="false"
-            class="segmented-tab"
-            data-tab-target="ch-panel-downloads"
+            class="share-btn"
+            id="copyChapterLinkBtn"
+            data-url={pageUrl}
+            title="Copy chapter link"
           >
-            Downloads
+            🔗 Copy Link
           </button>
-        )}
-
-        {relatedBlog && (
-          <a href={`/blog/${relatedBlog.id}/`} class="segmented-tab is-link">
-            Article
+          <a
+            href={whatsappShareUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="share-btn"
+            aria-label="Share on WhatsApp"
+          >
+            WhatsApp
           </a>
-        )}
+          <a
+            href={xShareUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="share-btn"
+            aria-label="Share on X"
+          >
+            X
+          </a>
+          <a
+            href={linkedinShareUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="share-btn"
+            aria-label="Share on LinkedIn"
+          >
+            LinkedIn
+          </a>
+        </div>
       </div>
     </div>
   </section>
 
   <section class="section blog-body-section">
     <div class="wrap content-wrap">
-      {/* OVERVIEW TAB */}
+      {/* OVERVIEW */}
       <div id="ch-panel-overview" class="segmented-panel is-active" role="tabpanel">
         {chapter.data.heroImage && (
           <figure class="glass-media-frame post-cover-box post-banner-cropped">
@@ -210,27 +247,45 @@ const ADSENSE_SLOT = '';
           </figure>
         )}
 
-        <article class="prose blog-prose clearfix">
-          {videoInfo.embedUrl && (
-            <figure class="glass-media-frame post-video-float">
-              <div class:list={['responsive-video-wrap', videoInfo.isShort && 'is-short-video']}>
-                <iframe
-                  src={videoInfo.embedUrl}
-                  title={`Chapter summary: ${chapter.data.title}`}
-                  loading="lazy"
-                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                  allowfullscreen
-                ></iframe>
-              </div>
-              <figcaption class="media-caption">▶ Chapter video summary</figcaption>
-            </figure>
-          )}
-
+        <article class="prose blog-prose">
           <Content />
         </article>
+
+        {/* Chapter Video Playlist Card (Thumbnail + YouTube Link only) */}
+        {chapter.data.youtubeUrl && (
+          <aside class="playlist-feature-card" aria-label="Chapter YouTube Playlist">
+            <a
+              href={chapter.data.youtubeUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="playlist-thumb-link"
+            >
+              <img
+                src={playlistThumb}
+                alt={`${classLabel} ${chapter.data.title} playlist thumbnail`}
+                loading="lazy"
+                onerror={`this.onerror=null; this.src='${chapter.data.heroImage || '/images/favicon.svg'}';`}
+              />
+            </a>
+            <div class="playlist-card-body">
+              <span class="mini-label">YouTube Playlist</span>
+              <h3>{chapter.data.title} — Video Series</h3>
+              <p>Watch the full chapter sequence step by step on YouTube.</p>
+              <a
+                href={chapter.data.youtubeUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="button"
+                style="width: fit-content;"
+              >
+                Open Playlist on YouTube ↗
+              </a>
+            </div>
+          </aside>
+        )}
       </div>
 
-      {/* TOPICS TAB */}
+      {/* TOPICS */}
       <div id="ch-panel-topics" class="segmented-panel" role="tabpanel" hidden>
         <div class="section-head" style="margin-bottom: 20px;">
           <div>
@@ -269,55 +324,18 @@ const ADSENSE_SLOT = '';
         )}
       </div>
 
-      {/* QUIZ TAB */}
+      {/* QUIZ */}
       {chapterQuestions.length > 0 && (
         <div id="ch-panel-quiz" class="segmented-panel" role="tabpanel" hidden>
           <MathQuiz
             quizId="chapter-tab-quiz"
             title={`${chapter.data.title} — Master Quiz`}
-            subtitle="Answer 5 questions one at a time, then submit to view your results."
+            subtitle="Randomized questions from across this chapter's topics."
             questions={chapterQuestions}
             mode="chapter"
             maxQuestions={5}
           />
         </div>
-      )}
-
-      {/* DOWNLOADS & E-BOOK TAB */}
-      {hasBookOrDownloads && (
-        <div id="ch-panel-downloads" class="segmented-panel" role="tabpanel" hidden>
-          <div class="glass-media-frame math-related-card">
-            <span class="mini-label">Featured E-Book</span>
-            <h3>{ebookTitle}</h3>
-            {relatedBook && <p>{relatedBook.data.description}</p>}
-            <a
-              href={ebookHref}
-              target={ebookHref.startsWith('http') ? '_blank' : undefined}
-              rel={ebookHref.startsWith('http') ? 'noopener noreferrer' : undefined}
-              class="button"
-              style="width: fit-content;"
-            >
-              Open E-Book →
-            </a>
-          </div>
-        </div>
-      )}
-
-      {ADSENSE_CLIENT && ADSENSE_SLOT && (
-        <aside class="glass-media-frame blog-ad-frame" aria-label="Advertisement">
-          <span class="ad-disclosure-label">Advertisement</span>
-          <ins
-            class="adsbygoogle"
-            style="display:block; text-align:center;"
-            data-ad-layout="in-article"
-            data-ad-format="fluid"
-            data-ad-client={ADSENSE_CLIENT}
-            data-ad-slot={ADSENSE_SLOT}
-          ></ins>
-          <script is:inline>
-            (adsbygoogle = window.adsbygoogle || []).push({});
-          </script>
-        </aside>
       )}
 
       <div class="post-bottom-nav">
@@ -330,10 +348,7 @@ const ADSENSE_SLOT = '';
             {otherChapters.slice(0, 3).map((other) => {
               const otherSlug = getShortSlug(other.id);
               return (
-                <a
-                  href={`/math/${chapter.data.classSlug}/${otherSlug}/`}
-                  class="share-btn"
-                >
+                <a href={`/math/${chapter.data.classSlug}/${otherSlug}/`} class="share-btn">
                   {other.data.title}
                 </a>
               );
@@ -363,6 +378,22 @@ const ADSENSE_SLOT = '';
           else panel.setAttribute('hidden', '');
         });
       });
+    });
+
+    const copyBtn = document.getElementById('copyChapterLinkBtn');
+    copyBtn?.addEventListener('click', async () => {
+      const url = copyBtn.getAttribute('data-url') || window.location.href;
+      try {
+        await navigator.clipboard.writeText(url);
+        copyBtn.textContent = '✓ Link Copied!';
+        copyBtn.classList.add('copied');
+        setTimeout(() => {
+          copyBtn.textContent = '🔗 Copy Link';
+          copyBtn.classList.remove('copied');
+        }, 2200);
+      } catch {
+        window.prompt('Copy this link:', url);
+      }
     });
   </script>
 </BaseLayout>
