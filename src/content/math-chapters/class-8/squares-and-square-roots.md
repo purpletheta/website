@@ -7,6 +7,7 @@ chapterNumber: 2
 # 2. Media (Optional - leave commented out if not ready)
 # heroImage: "/images/math/class-8/chapter-slug/banner.jpg"
 # heroAlt: "Short description of the banner image"
+# cover: "/images/videos/image-name.jpg"
 youtubeUrl: "https://youtu.be/lPz1g6FcSMI"
 
 # 3. Downloads (Optional - uncomment when PDF is ready)
