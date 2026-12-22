@@ -1,8 +1,8 @@
 ---
-title: "DINOSAURS: Discover 25 Extraordinary Giants"
-description: "Find out what made dinosaur special, how its body helped it survive, what it ate, and how it lived in its prehistoric environment."
+title: "Bison: Amazing Facts, Real Pictures, and Fun Stories"
+description: "Kids' picture book on American bison: a grandfather and grandson explore Ice Age origins, survival struggles, and comeback, with real photos, facts, and a bonus story."
 category: "Facts Books"
-label: "Ages 7–12 · Illustrated Story"
+label: "Ages 5–12 · Illustrated Story"
 cover: "/images/books/dinosaurs-discover-25-extraordinary-giants/cover.jpg"
 gallery:
   - "/images/books/dinosaurs-discover-25-extraordinary-giants/page-1.jpg"
