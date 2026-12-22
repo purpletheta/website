@@ -19,13 +19,17 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 
   <section class="section">
     <div class="wrap">
+      <!-- Class Cards with soft tinted backgrounds -->
       <div class="class-grid">
-        <article class="class-card">
+        <article
+          class="class-card"
+          style="background: linear-gradient(180deg, #faf5ff 0%, #ffffff 100%); border-color: #e9d5ff;"
+        >
           <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 10px;">
             <span class="class-number" style="margin: 0;">CLASS 08</span>
             <span
               aria-hidden="true"
-              style="width: 34px; height: 34px; border-radius: 10px; display: inline-flex; align-items: center; justify-content: center; background: #f3e8ff; color: #6b46c1; font-weight: 700;"
+              style="width: 34px; height: 34px; border-radius: 10px; display: inline-flex; align-items: center; justify-content: center; background: #ede9fe; color: #6b46c1; font-weight: 700;"
             >
               √x
             </span>
@@ -35,35 +39,97 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
           <a class="card-link" href="/math/class-8/">View Class 8 →</a>
         </article>
 
-        <article class="class-card">
+        <article
+          class="class-card"
+          style="background: linear-gradient(180deg, #f5f3ff 0%, #ffffff 100%); border-color: #ddd6fe;"
+        >
           <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 10px;">
             <span class="class-number" style="margin: 0;">CLASS 09</span>
             <span
               aria-hidden="true"
-              style="width: 34px; height: 34px; border-radius: 10px; display: inline-flex; align-items: center; justify-content: center; background: #f3e8ff; color: #6b46c1; font-weight: 700;"
+              style="width: 34px; height: 34px; border-radius: 10px; display: inline-flex; align-items: center; justify-content: center; background: #e0e7ff; color: #4f46e5; font-weight: 700;"
             >
               x²
             </span>
           </div>
           <h3>Essential</h3>
-          <p>Chapter-wise learning resources and lessons will grow here.</p>
+          <p>Chapter-wise learning resources, concepts, and practice as they grow.</p>
           <a class="card-link" href="/math/class-9/">View Class 9 →</a>
         </article>
 
-        <article class="class-card">
+        <article
+          class="class-card"
+          style="background: linear-gradient(180deg, #fdf4ff 0%, #ffffff 100%); border-color: #f5d0fe;"
+        >
           <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 10px;">
             <span class="class-number" style="margin: 0;">CLASS 10</span>
             <span
               aria-hidden="true"
-              style="width: 34px; height: 34px; border-radius: 10px; display: inline-flex; align-items: center; justify-content: center; background: #f3e8ff; color: #6b46c1; font-weight: 700;"
+              style="width: 34px; height: 34px; border-radius: 10px; display: inline-flex; align-items: center; justify-content: center; background: #fae8ff; color: #9333ea; font-weight: 700;"
             >
               π
             </span>
           </div>
           <h3>Board Prep</h3>
-          <p>Explore topics, revision material and resources as they are added.</p>
+          <p>Explore topics, revision material, and structured exam practice.</p>
           <a class="card-link" href="/math/class-10/">View Class 10 →</a>
         </article>
+      </div>
+
+      <!-- How it works 3-step strip -->
+      <div
+        style="margin-top: 32px; padding: 20px 24px; border-radius: 14px; background: #f8fafc; border: 1px solid #e2e8f0;"
+      >
+        <p style="margin: 0 0 14px; font-size: 0.85rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: #6b46c1;">
+          How it works
+        </p>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px;">
+          <div style="background: #fff; padding: 14px 16px; border-radius: 10px; border: 1px solid #e2e8f0;">
+            <strong>1. Read the Concept</strong>
+            <p style="margin: 6px 0 0; font-size: 0.92rem; color: #475569;">
+              Start with clear definitions, rules, and worked examples.
+            </p>
+          </div>
+          <div style="background: #fff; padding: 14px 16px; border-radius: 10px; border: 1px solid #e2e8f0;">
+            <strong>2. Watch the Video</strong>
+            <p style="margin: 6px 0 0; font-size: 0.92rem; color: #475569;">
+              Reinforce the method with short chapter or topic walkthroughs.
+            </p>
+          </div>
+          <div style="background: #fff; padding: 14px 16px; border-radius: 10px; border: 1px solid #e2e8f0;">
+            <strong>3. Take the Quiz</strong>
+            <p style="margin: 6px 0 0; font-size: 0.92rem; color: #475569;">
+              Check your understanding with interactive practice questions.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Start Here / Featured Chapters -->
+      <div
+        style="margin-top: 24px; padding: 20px 24px; border-radius: 14px; background: #faf5ff; border: 1px solid #e9d5ff; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px;"
+      >
+        <div>
+          <span style="font-size: 0.8rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: #6b46c1;">
+            Start Here
+          </span>
+          <h2 style="margin: 4px 0 4px; font-size: 1.25rem;">Begin with Class 8 Foundations</h2>
+          <p style="margin: 0; color: #475569; font-size: 0.95rem;">
+            Jump straight into core chapters—update the three slugs below if any folder name differs.
+          </p>
+        </div>
+
+        <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+          <a class="share-btn" href="/math/class-8/linear-equations-in-one-variable/">
+            Linear Equations →
+          </a>
+          <a class="share-btn" href="/math/class-8/squares-and-square-roots/">
+            Squares & Square Roots →
+          </a>
+          <a class="share-btn" href="/math/class-8/">
+            All Class 8 Chapters →
+          </a>
+        </div>
       </div>
     </div>
   </section>
