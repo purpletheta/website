@@ -299,7 +299,7 @@ function toCardData(video: (typeof enrichedItems)[number], extraClass = '') {
                         <span class={card.typePillClass}>{card.typeLabel}</span>
                       </div>
                       <h3>
-                        <a href={card.headingHref} class="title-link">{card.headingText}</a>
+                        {card.headingText}
                       </h3>
                       <p>{card.description}</p>
                       <div class="card-actions">
