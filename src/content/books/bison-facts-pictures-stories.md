@@ -1,6 +1,6 @@
 ---
 title: "Bison: Amazing Facts, Real Pictures, and Fun Stories"
-description: "This illustrated kids' picture book follows Ryan and his Grandpa through heartwarming conversations about the American bison—tracing its Ice Age origins, survival struggles, and comeback with real photos, kid-friendly facts, and a bonus hero story."
+description: "Join Ryan and his Grandpa to discover the American bison's history and comeback through illustrations, real photos, fun facts, and a bonus hero story."
 category: "Story Books"
 label: "Ages 5–12 · Children's Wildlife Book"
 cover: "/images/books/bison-facts-pictures-stories/bison-cover.jpg"
