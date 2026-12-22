@@ -15,8 +15,8 @@ gallery:
   - "/images/books/dinosaurs-discover-25-extraordinary-giants/page-8.jpg"
 amazonUrl: "https://www.amazon.com/dp/B0HNPV7MT5"
 googlePlayUrl: "https://play.google.com/store/books/details?id=pDQeEgAAQBAJ"
-websiteUrl: "/math/"
-websiteLabel: "Explore Related Lessons"
+# websiteUrl: "/math/"
+# websiteLabel: "Explore Related Lessons"
 readingAge: "7 - 12 years"
 pages: 44
 format: "Ebook & Paperback"
