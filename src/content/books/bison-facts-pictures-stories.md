@@ -27,19 +27,19 @@ order: 1
 draft: false
 ---
 
-What was it like to live in a world filled with enormous plant-eaters, powerful predators, and creatures with extraordinary horns, plates, crests, and claws?
+## Discover the Incredible Life of the American Bison—A Story of Survival, Struggle, and Comeback.
 
-Travel back millions of years and discover 25 remarkable dinosaurs in this illustrated children's nonfiction book, created for curious young readers aged 7–12. From the mighty Tyrannosaurus rex and three-horned Triceratops to the towering Brachiosaurus and the unusual Therizinosaurus, every dinosaur has a fascinating story to tell.
 
-Meet some of the most fascinating creatures ever to walk the Earth. Find out what made each dinosaur special, how its body helped it survive, what it ate, and how it lived in its prehistoric environment.
+From the Ice Age to today’s bison restoration, this beautifully told picture book for kids takes readers on a journey through time. Through warm and engaging talks between a curious boy named Ryan and his Grandpa, kids learn the true story of bison—also known as the American Buffalo—and how these powerful animals once ruled the grasslands of North America.
 
-A GREAT CHOICE FOR CURIOUS YOUNG EXPLORERS: Whether your child is fascinated by T. rex, loves discovering unusual prehistoric animals, or enjoys learning surprising facts about the natural world, this book offers an engaging way to explore ancient life.
+Packed with amazing facts about bison, real wildlife images, and a mix of story and science, this is more than just an educational book—it’s a moving tale about nature, family, and the strength it takes to survive.
 
-WHO IS THIS BOOK FOR?
-1. Children aged 7–12 who love dinosaurs and prehistoric life
-2. Young readers who enjoy illustrated nonfiction and fascinating animal facts
-3. Parents looking for an engaging educational book
-4. Teachers and families seeking an introduction to dinosaurs and Earth's distant past
-5. Young dinosaur enthusiasts who want to discover more than just the most familiar species
+Whether your child is just discovering the great plains ecosystem or already fascinated by North American animals, this book offers an unforgettable look at the bison’s life, habitat, and its powerful return.
 
-Open the book, meet 25 extraordinary giants, and begin your journey into the prehistoric world.
+### What Readers Can Expect:
+* **Curious questions and wise answers** – Kids learn through Ryan’s simple, honest questions—and Grandpa’s easy-to-understand answers.
+* **Real photos + rich artwork** – A mix of beautiful illustrations and real bison images brings each scene to life.
+* **Facts kids remember** – Fun comparisons, cool details, and science explained in kid-friendly ways.
+* **From past to present** – Learn how bison lived during the Ice Age, their struggle to survive, and their amazing comeback.
+* **Perfect for reading together** – A warm story style that’s ideal for families, classrooms, and wildlife lovers.
+* **Bonus story:** Storm – The Young Bison – A short, inspiring chapter about a brave little bison who became a hero.
