@@ -27,7 +27,7 @@ order: 1
 draft: false
 ---
 
-## Discover the Incredible Life of the American Bison—A Story of Survival, Struggle, and Comeback.
+**Discover the Incredible Life of the American Bison—A Story of Survival, Struggle, and Comeback.**
 
 From the Ice Age to today’s bison restoration, this beautifully told picture book for kids takes readers on a journey through time. Through warm and engaging talks between a curious boy named Ryan and his Grandpa, kids learn the true story of bison—also known as the American Buffalo—and how these powerful animals once ruled the grasslands of North America.
 
@@ -35,7 +35,7 @@ Packed with amazing facts about bison, real wildlife images, and a mix of story 
 
 Whether your child is just discovering the great plains ecosystem or already fascinated by North American animals, this book offers an unforgettable look at the bison’s life, habitat, and its powerful return.
 
-### What Readers Can Expect:
+**What Readers Can Expect:**
 * **Curious questions and wise answers** – Kids learn through Ryan’s simple, honest questions—and Grandpa’s easy-to-understand answers.
 * **Real photos + rich artwork** – A mix of beautiful illustrations and real bison images brings each scene to life.
 * **Facts kids remember** – Fun comparisons, cool details, and science explained in kid-friendly ways.
