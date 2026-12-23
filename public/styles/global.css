@@ -1670,6 +1670,7 @@ a:hover {
 .key-concepts-box li {
   margin: 6px 0;
   color: var(--ink);
+  font-size: calc(1em + 1px); /* ~1pt / 1px larger than surrounding text */
   line-height: 1.65;
 }
 
