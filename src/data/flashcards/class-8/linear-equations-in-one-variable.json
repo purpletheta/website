@@ -12,8 +12,64 @@
       "id": "le-intro-02",
       "topicSlug": "introduction-to-linear-expressions-and-equations",
       "tag": "Concept",
-      "front": "What is the Balance Scale Principle in an equation?",
-      "back": "LHS and RHS are equal in weight; doing the exact same operation to both sides keeps the equation balanced."
+      "front": "What is the maximum power a variable can have in a linear expression?",
+      "back": "The maximum power a variable can have in a linear expression is 1."
+    },
+    {
+      "id": "le-intro-03",
+      "topicSlug": "introduction-to-linear-expressions-and-equations",
+      "tag": "Concept",
+      "front": "Why is the expression x<sup>2</sup> − 5 not classified as a linear expression?",
+      "back": "The variable x has a power of 2, which is greater than 1."
+    },
+    {
+      "id": "le-intro-04",
+      "topicSlug": "introduction-to-linear-expressions-and-equations",
+      "tag": "Concept",
+      "front": "In algebraic equations, what do the abbreviations LHS and RHS represent?",
+      "back": "LHS stands for Left-Hand Side (expression before the equals sign) and RHS stands for Right-Hand Side (expression after the equals sign)."
+    },
+    {
+      "id": "le-intro-05",
+      "topicSlug": "introduction-to-linear-expressions-and-equations",
+      "tag": "Concept",
+      "front": "According to the balance scale principle of equations, what rule must be followed when performing mathematical operations?",
+      "back": "Whatever mathematical operation is performed on one side of the equation must also be performed on the other side to maintain balance."
+    },
+    {
+      "id": "le-intro-06",
+      "topicSlug": "introduction-to-linear-expressions-and-equations",
+      "tag": "Concept",
+      "front": "What initial operation should be performed on both sides of 3x + 4 = 19 to begin isolating the variable term 3x?",
+      "back": "Subtract 4 from both sides to cancel out the constant +4 on the LHS."
+    },
+    {
+      "id": "le-intro-07",
+      "topicSlug": "introduction-to-linear-expressions-and-equations",
+      "tag": "Concept",
+      "front": "After simplifying an equation to 3x = 15, how is the final value of x calculated?",
+      "back": "Divide both sides of the equation by 3, yielding x = 5."
+    },
+    {
+      "id": "le-intro-08",
+      "topicSlug": "introduction-to-linear-expressions-and-equations",
+      "tag": "Concept",
+      "front": "To isolate the variable term in 4y - 5 = 11, what operation must be applied to both sides of the equation?",
+      "back": "Add 5 to both sides of the equation, yielding 4y = 16."
+    },
+    {
+      "id": "le-intro-09",
+      "topicSlug": "introduction-to-linear-expressions-and-equations",
+      "tag": "Concept",
+      "front": "An expression containing variables with powers strictly greater than 1, such as z<sup>2</sup> + z<sup>3</sup> + 1, is described as _____.",
+      "back": "non-linear"
+    },
+    {
+      "id": "le-intro-10",
+      "topicSlug": "introduction-to-linear-expressions-and-equations",
+      "tag": "Concept",
+      "front": "What is the primary objective of applying inverse operations when solving a single-variable linear equation?",
+      "back": "To isolate the variable on one side of the equation and find its numerical solution."
     },
     {
       "id": "le-both-01",
