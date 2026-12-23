@@ -324,7 +324,7 @@ const serializedCards = JSON.stringify(normalizedCards).replace(/</g, '\\u003c')
       }
 
       if (bodyEl) {
-        bodyEl.textContent = isFlipped ? currentCard.back : currentCard.front;
+        bodyEl.innerHTML = isFlipped ? currentCard.back : currentCard.front;
       }
 
       if (faceNoteEl) {
