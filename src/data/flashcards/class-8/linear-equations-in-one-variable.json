@@ -75,11 +75,67 @@
       "id": "le-both-01",
       "topicSlug": "linear-equations-with-variables-on-both-sides",
       "tag": "Method",
-      "front": "How do you solve an equation with variables on both sides?",
-      "back": "Transpose all variable terms to one side (usually LHS) and all constant terms to the other side (usually RHS), then solve."
+      "front": "What is a linear equation?",
+      "back": "A mathematical statement showing that two algebraic expressions are equal in value."
     },
     {
       "id": "le-both-02",
+      "topicSlug": "linear-equations-with-variables-on-both-sides",
+      "tag": "Method",
+      "front": "What is the primary objective when solving an equation with variables on both sides?",
+      "back": "To move all variable terms to one side of the equation and all constant terms to the opposite side."
+    },
+    {
+      "id": "le-both-03",
+      "topicSlug": "linear-equations-with-variables-on-both-sides",
+      "tag": "Method",
+      "front": "Why is it algebraically valid to add or subtract variable terms from both sides of an equation?",
+      "back": "Because variables represent numbers, so operations involving variable terms satisfy the fundamental rules of arithmetic balancing."
+    },
+    {
+      "id": "le-both-04",
+      "topicSlug": "linear-equations-with-variables-on-both-sides",
+      "tag": "Method",
+      "front": "How does transposing a term to the opposite side maintain equation balance?",
+      "back": "Transposing a term is mathematically equivalent to applying the inverse operation (adding or subtracting that exact term) to both sides."
+    },
+    {
+      "id": "le-both-05",
+      "topicSlug": "linear-equations-with-variables-on-both-sides",
+      "tag": "Method",
+      "front": "Why is multiplying only the left side of an equation by 3 and the right side by 2 mathematically invalid?",
+      "back": "To maintain equality, an equation requires performing the exact same mathematical operation on both sides."
+    },
+    {
+      "id": "le-both-06",
+      "topicSlug": "linear-equations-with-variables-on-both-sides",
+      "tag": "Method",
+      "front": "What is the first step to clear fractional denominators when solving <span class='frac'><span>4x + 5</span><span>3</span></span> = <span class='frac'><span>2x − 7</span><span>2</span></span>?",
+      "back": "Multiply both sides of the equation by the Least Common Multiple (LCM) of the denominators, which is 6."
+    },
+    {
+      "id": "le-both-07",
+      "topicSlug": "linear-equations-with-variables-on-both-sides",
+      "tag": "Method",
+      "front": "Solve for x: 2x - 3 = x + 2",
+      "back": "Subtract x from both sides: x - 3 = 2. Then, add 3 to both sides: x = 5."
+    },
+    {
+      "id": "le-both-08",
+      "topicSlug": "linear-equations-with-variables-on-both-sides",
+      "tag": "Method",
+      "front": "Solve for x: 3x - 3 = x + 6",
+      "back": "Subtract x from both sides: 2x - 3 = 6. Then, add 3 to both sides: 2x = 9. Finally, divide both sides by 2: x = 4.5."
+    },
+    {
+      "id": "le-both-09",
+      "topicSlug": "linear-equations-with-variables-on-both-sides",
+      "tag": "Method",
+      "front": "Solve for x: 5x + <span class='frac'><span>7</span><span>2</span></span> = <span class='frac'><span>3</span><span>2</span></span>x − 14",
+      "back": "Multiply both sides of the equation by 2, this gives 10x + 7 = 3x - 28. Then, subtract 3x from both sides: 7x + 7 = -28. Next, subtract 7 from both sides: 7x = -35. Finally, divide both sides by 7: x = -5."
+    },
+    {
+      "id": "le-both-10",
       "topicSlug": "linear-equations-with-variables-on-both-sides",
       "tag": "Check",
       "front": "How do you verify your solution for a linear equation?",
