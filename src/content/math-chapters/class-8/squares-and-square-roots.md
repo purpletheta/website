@@ -50,19 +50,19 @@ This chapter introduces the concepts of square numbers, their properties, Pythag
 
 **Explore the Topics**
 
-1. Understanding Square Numbers and Their Properties
+1. **Understanding Square Numbers and Their Properties:**
 Discover how square numbers are formed, what makes a number a perfect square, and how simple observations about their digits can help identify numbers that are not perfect squares.
 
-2. Interesting Patterns in Square Numbers
+2. **Interesting Patterns in Square Numbers:**
 Explore the fascinating relationships between square numbers, consecutive odd numbers and the differences between successive squares. Discover the mathematical patterns hidden within numbers.
 
-3. Finding Squares: Methods and Shortcuts
+3. **Finding Squares: Methods and Shortcuts**
 Learn how to calculate squares efficiently using number-splitting techniques and special shortcuts, making calculations easier and faster.
 
-4. Pythagorean Triplets: The Connection Between Numbers and Geometry
+4. **Pythagorean Triplets: The Connection Between Numbers and Geometry**
 Discover how three whole numbers can form the sides of a right-angled triangle and explore the mathematical relationship connecting their squares.
 
-5. Understanding and Finding Square Roots
+5. **Understanding and Finding Square Roots:**
 Learn what square roots mean and explore different ways to calculate them, including repeated subtraction and prime factorisation. Also discover how prime factors help identify perfect squares.
 
 6. **Square Roots in Practice:** Long Division, Decimals and Applications
