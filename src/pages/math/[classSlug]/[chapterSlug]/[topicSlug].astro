@@ -4,14 +4,18 @@
    ========================================================================== */
 import BaseLayout from '../../../../layouts/BaseLayout.astro';
 import MathQuiz from '../../../../components/MathQuiz.astro';
+import MathFlashcards from '../../../../components/MathFlashcards.astro';
+import StudyNav, { type NavTab } from '../../../../components/StudyNav.astro';
 import { getCollection, render } from 'astro:content';
 
+// Friendly display names for class URL slugs
 const CLASS_LABELS: Record<string, string> = {
   'class-8': 'Class 8',
   'class-9': 'Class 9',
   'class-10': 'Class 10',
 };
 
+// Extract the last segment from Astro's collection entry id
 function getShortSlug(id: string) {
   return id.split('/').pop() || id;
 }
@@ -21,7 +25,10 @@ export async function getStaticPaths() {
   const topics = await getCollection('mathTopics', ({ data }) => !data.draft);
   const books = await getCollection('books', ({ data }) => !data.draft);
   const blogs = await getCollection('blog', ({ data }) => !data.draft);
+
+  // Eagerly load all chapter-wise quiz and flashcard JSON files
   const quizModules = import.meta.glob('/src/data/quizzes/**/*.json', { eager: true });
+  const flashcardModules = import.meta.glob('/src/data/flashcards/**/*.json', { eager: true });
 
   return topics.map((topic) => {
     const topicSlug = topic.id.split('/').pop() || topic.id;
@@ -54,6 +61,7 @@ export async function getStaticPaths() {
       ? blogs.find((b) => b.id === topic.data.relatedBlogSlug)
       : undefined;
 
+    // Load parent chapter quiz JSON and filter questions down to this topicSlug
     const quizKey = chapter?.data.quizFile || `${classSlug}/${chapterSlug}`;
     const matchedQuizEntry = Object.entries(quizModules).find(([path]) =>
       path.endsWith(`/${quizKey}.json`)
@@ -64,6 +72,20 @@ export async function getStaticPaths() {
 
     const topicQuestions = (quizData?.questions || []).filter(
       (q: any) => q.topicSlug === topicSlug
+    );
+
+    // Load parent chapter flashcard JSON (or topic override) and filter to this topicSlug
+    const flashcardKey =
+      topic.data.flashcardsFile || chapter?.data.flashcardsFile || `${classSlug}/${chapterSlug}`;
+    const matchedFlashcardEntry = Object.entries(flashcardModules).find(([path]) =>
+      path.endsWith(`/${flashcardKey}.json`)
+    );
+    const flashcardData = matchedFlashcardEntry
+      ? (matchedFlashcardEntry[1] as any).default || matchedFlashcardEntry[1]
+      : null;
+
+    const topicCards = (flashcardData?.cards || []).filter(
+      (c: any) => c.topicSlug === topicSlug
     );
 
     return {
@@ -80,6 +102,7 @@ export async function getStaticPaths() {
         relatedBook,
         relatedBlog,
         topicQuestions,
+        topicCards,
       },
     };
   });
@@ -97,20 +120,32 @@ const {
   relatedBook,
   relatedBlog,
   topicQuestions,
+  topicCards,
 } = Astro.props;
 
 const { Content } = await render(topic);
 const classLabel = CLASS_LABELS[topic.data.classSlug] || topic.data.classSlug;
 const chapterTitle = chapter?.data.title || chapterSlug;
 
+// Separate E-Book link from Downloads so the Downloads tab only shows real files
 const ebookHref = relatedBook
   ? `/books/${relatedBook.id}/`
   : topic.data.ebookUrl || chapter?.data.ebookUrl || '';
-const ebookTitle = relatedBook ? relatedBook.data.title : 'E-Book';
-const hasDownloadOrEbook = Boolean(topic.data.downloadUrl || ebookHref);
 
-const wordCount = topic.body ? topic.body.trim().split(/\s+/).length : 300;
-const readingTime = `${Math.max(1, Math.round(wordCount / 200))} min read`;
+// Normalize downloads: combine new multi-item `downloads` array with legacy single `downloadUrl`
+const downloadItems = [
+  ...(topic.data.downloads || []),
+  ...(topic.data.downloadUrl
+    ? [
+        {
+          title: topic.data.downloadLabel || 'Download Worksheet (PDF)',
+          description: 'Download the practice sheet or reference notes for this topic.',
+          url: topic.data.downloadUrl,
+          label: topic.data.downloadLabel || 'Download PDF',
+        },
+      ]
+    : []),
+];
 
 function getYouTubeEmbedUrl(rawUrl?: string): { embedUrl: string; isShort: boolean } {
   if (!rawUrl) return { embedUrl: '', isShort: false };
@@ -141,16 +176,24 @@ function getYouTubeEmbedUrl(rawUrl?: string): { embedUrl: string; isShort: boole
 
 const videoInfo = getYouTubeEmbedUrl(topic.data.youtubeUrl);
 
+// Canonical URL and title passed to StudyNav Share dropdown
 const pageUrl = new URL(
   `/math/${topic.data.classSlug}/${chapterSlug}/${topicSlug}/`,
   Astro.site
 ).toString();
-const encodedUrl = encodeURIComponent(pageUrl);
-const encodedTitle = encodeURIComponent(`${topic.data.title} (${classLabel} Math)`);
+const pageShareTitle = `${topic.data.title} (${classLabel} Math)`;
 
-const whatsappShareUrl = `https://api.whatsapp.com/send?text=${encodedTitle}%20-%20${encodedUrl}`;
-const xShareUrl = `https://twitter.com/intent/tweet?text=${encodedTitle}&url=${encodedUrl}`;
-const linkedinShareUrl = `https://www.linkedin.com/sharing/share-offsite/?url=${encodedUrl}`;
+// Build auto-hiding tabs in your exact order (empty sections are omitted)
+const tabs: NavTab[] = [
+  { id: 'tp-panel-lesson', label: 'Overview' },
+  ...(topicQuestions.length > 0 ? [{ id: 'tp-panel-quiz', label: 'Quiz' }] : []),
+  ...(topicCards.length > 0 ? [{ id: 'tp-panel-flashcards', label: 'Flashcards' }] : []),
+  ...(downloadItems.length > 0 ? [{ id: 'tp-panel-downloads', label: 'Downloads' }] : []),
+  ...(ebookHref ? [{ id: 'tp-link-ebook', label: 'E-Book', href: ebookHref }] : []),
+  ...(relatedBlog
+    ? [{ id: 'tp-link-article', label: 'Article', href: `/blog/${relatedBlog.id}/` }]
+    : []),
+];
 
 const ogImagePath =
   topic.data.heroImage || `/images/math/${topic.data.classSlug}/${chapterSlug}/banner-introduction.jpg`;
@@ -176,96 +219,19 @@ const ogImagePath =
       <h1 class="post-title">{topic.data.title}</h1>
       <p class="post-lead">{topic.data.description}</p>
 
-      {/* Tabs + Share on the Same Row */}
-      <div class="tabs-share-row">
-        <div class="segmented-tabs" role="tablist" aria-label="Topic sections">
-          <button
-            type="button"
-            role="tab"
-            aria-selected="true"
-            class="segmented-tab is-active"
-            data-tab-target="tp-panel-lesson"
-          >
-            Overview
-          </button>
-
-          {topicQuestions.length > 0 && (
-            <button
-              type="button"
-              role="tab"
-              aria-selected="false"
-              class="segmented-tab"
-              data-tab-target="tp-panel-quiz"
-            >
-              Quiz
-            </button>
-          )}
-
-          {hasDownloadOrEbook && (
-            <button
-              type="button"
-              role="tab"
-              aria-selected="false"
-              class="segmented-tab"
-              data-tab-target="tp-panel-downloads"
-            >
-              Downloads
-            </button>
-          )}
-
-          {relatedBlog && (
-            <a href={`/blog/${relatedBlog.id}/`} class="segmented-tab is-link">
-              Article
-            </a>
-          )}
-        </div>
-
-        <div class="share-group" aria-label="Share this lesson">
-         {/* <span class="share-meta">{readingTime}</span> */}
-          <span class="share-label">Share:</span>
-          <button
-            type="button"
-            class="share-btn"
-            id="copyTopicLinkBtn"
-            data-url={pageUrl}
-            title="Copy lesson link"
-          >
-            🔗 Copy Link
-          </button>
-          <a
-            href={whatsappShareUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            class="share-btn"
-            aria-label="Share on WhatsApp"
-          >
-            WhatsApp
-          </a>
-          <a
-            href={xShareUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            class="share-btn"
-            aria-label="Share on X"
-          >
-            X
-          </a>
-          <a
-            href={linkedinShareUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            class="share-btn"
-            aria-label="Share on LinkedIn"
-          >
-            LinkedIn
-          </a>
-        </div>
-      </div>
+      {/* Light-purple band with auto-hiding underline tabs and Share dropdown */}
+      <StudyNav
+        tabs={tabs}
+        shareUrl={pageUrl}
+        shareTitle={pageShareTitle}
+        ariaLabel="Topic sections"
+      />
     </div>
   </section>
 
   <section class="section blog-body-section">
     <div class="wrap content-wrap">
+      {/* OVERVIEW PANEL */}
       <div id="tp-panel-lesson" class="segmented-panel is-active" role="tabpanel">
         {topic.data.heroImage && (
           <figure class="glass-media-frame post-cover-box post-banner-cropped">
@@ -312,10 +278,11 @@ const ogImagePath =
         </article>
       </div>
 
+      {/* QUIZ PANEL */}
       {topicQuestions.length > 0 && (
         <div id="tp-panel-quiz" class="segmented-panel" role="tabpanel" hidden>
           <MathQuiz
-            quizId="topic-tab-quiz"
+            quizId={`topic-quiz-${topic.data.classSlug}-${chapterSlug}-${topicSlug}`}
             title={`Practice Quiz: ${topic.data.title}`}
             subtitle="Answer 5 questions one at a time, then submit to view your results."
             questions={topicQuestions}
@@ -325,30 +292,37 @@ const ogImagePath =
         </div>
       )}
 
-      {hasDownloadOrEbook && (
+      {/* FLASHCARDS PANEL (unique deckId keeps localStorage separate from chapter deck) */}
+      {topicCards.length > 0 && (
+        <div id="tp-panel-flashcards" class="segmented-panel" role="tabpanel" hidden>
+          <MathFlashcards
+            deckId={`${topic.data.classSlug}-${chapterSlug}-${topicSlug}`}
+            title={`Flashcards: ${topic.data.title}`}
+            cards={topicCards}
+          />
+        </div>
+      )}
+
+      {/* DOWNLOADS PANEL (Google Drive links open cleanly in a new tab) */}
+      {downloadItems.length > 0 && (
         <div id="tp-panel-downloads" class="segmented-panel" role="tabpanel" hidden>
           <div class="math-related-grid" style="margin-top: 0;">
-            {topic.data.downloadUrl && (
+            {downloadItems.map((item) => (
               <div class="glass-media-frame math-related-card">
                 <span class="mini-label">Study Download</span>
-                <h3>{topic.data.downloadLabel}</h3>
-                <p>Download the practice sheet or reference notes for this topic.</p>
-                <a href={topic.data.downloadUrl} download class="button" style="width: fit-content;">
-                  Download File →
+                <h3>{item.title}</h3>
+                {item.description && <p>{item.description}</p>}
+                <a
+                  href={item.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="button"
+                  style="width: fit-content;"
+                >
+                  {item.label || 'Download PDF'} ↗
                 </a>
               </div>
-            )}
-
-            {ebookHref && (
-              <div class="glass-media-frame math-related-card">
-                <span class="mini-label">Related E-Book</span>
-                <h3>{ebookTitle}</h3>
-                {relatedBook && <p>{relatedBook.data.description}</p>}
-                <a href={ebookHref} class="button" style="width: fit-content;">
-                  Open in Books →
-                </a>
-              </div>
-            )}
+            ))}
           </div>
         </div>
       )}
@@ -437,42 +411,4 @@ const ogImagePath =
       )}
     </div>
   </section>
-
-  <script>
-    document.querySelectorAll<HTMLButtonElement>('.segmented-tab[data-tab-target]').forEach((tabBtn) => {
-      tabBtn.addEventListener('click', () => {
-        const targetId = tabBtn.dataset.tabTarget;
-        if (!targetId) return;
-
-        document.querySelectorAll<HTMLButtonElement>('.segmented-tab[data-tab-target]').forEach((b) => {
-          const active = b === tabBtn;
-          b.classList.toggle('is-active', active);
-          b.setAttribute('aria-selected', String(active));
-        });
-
-        document.querySelectorAll<HTMLElement>('.segmented-panel').forEach((panel) => {
-          const match = panel.id === targetId;
-          panel.classList.toggle('is-active', match);
-          if (match) panel.removeAttribute('hidden');
-          else panel.setAttribute('hidden', '');
-        });
-      });
-    });
-
-    const copyBtn = document.getElementById('copyTopicLinkBtn');
-    copyBtn?.addEventListener('click', async () => {
-      const url = copyBtn.getAttribute('data-url') || window.location.href;
-      try {
-        await navigator.clipboard.writeText(url);
-        copyBtn.textContent = '✓ Link Copied!';
-        copyBtn.classList.add('copied');
-        setTimeout(() => {
-          copyBtn.textContent = '🔗 Copy Link';
-          copyBtn.classList.remove('copied');
-        }, 2200);
-      } catch {
-        window.prompt('Copy this link:', url);
-      }
-    });
-  </script>
 </BaseLayout>
