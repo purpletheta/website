@@ -5,33 +5,29 @@
       "id": "le-intro-01",
       "topicSlug": "introduction-to-linear-expressions-and-equations",
       "tag": "Definition",
-      "front": "What is a linear expression?",
-      "back": "A combination of numbers, variables, and operators with no equals sign (=), where the variable's highest power is 1.",
-      "explanation": "Examples: 5x, 8y - 7. Expressions like x² - 5 are not linear."
+      "front": "What key feature distinguishes an equation from a linear expression?",
+      "back": "An equation contains an equality sign (=) indicating that the left side equals the right side, whereas an expression lacks an equality sign."
     },
     {
       "id": "le-intro-02",
       "topicSlug": "introduction-to-linear-expressions-and-equations",
       "tag": "Concept",
       "front": "What is the Balance Scale Principle in an equation?",
-      "back": "LHS and RHS are equal in weight; doing the exact same operation to both sides keeps the equation balanced.",
-      "explanation": "If 3x - 5 = 4, adding 5 to both sides gives 3x = 9."
+      "back": "LHS and RHS are equal in weight; doing the exact same operation to both sides keeps the equation balanced."
     },
     {
       "id": "le-both-01",
       "topicSlug": "linear-equations-with-variables-on-both-sides",
       "tag": "Method",
       "front": "How do you solve an equation with variables on both sides?",
-      "back": "Transpose all variable terms to one side (usually LHS) and all constant terms to the other side (usually RHS), then solve.",
-      "explanation": "Flip the sign of a term when moving it across the equals sign."
+      "back": "Transpose all variable terms to one side (usually LHS) and all constant terms to the other side (usually RHS), then solve."
     },
     {
       "id": "le-both-02",
       "topicSlug": "linear-equations-with-variables-on-both-sides",
       "tag": "Check",
       "front": "How do you verify your solution for a linear equation?",
-      "back": "Substitute the value back into both LHS and RHS separately and confirm both sides give the same number.",
-      "explanation": "If LHS ≠ RHS, re-check sign changes during transposition."
+      "back": "Substitute the value back into both LHS and RHS separately and confirm both sides give the same number."
     }
   ]
 }
