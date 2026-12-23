@@ -39,11 +39,6 @@ A linear expression is a combination of numbers, variables, and operators that *
 
 No matter how large a whole number is, its square can **never** end in **$2, 3, 7,$ or $8$**. That gives you an instant shortcut to rule out non-squares like $1,057$ or $7,928$ without calculating anything!
 
-> **Key Concepts**
-> * Linear Expression: A combination of numbers, variables, and operators <strong>without an equals sign</strong>, where the variable's highest power is **1**. If the power is greater than 1, it is **not linear**."
-> * **Linear Equation:** An algebraic statement with an** equals sign (=)** showing that the **Left-Hand Side (LHS)** and **Right-Hand Side (RHS)** are equal."
-> *** The Balance Principle:** An equation functions like a **balance scale**. **To isolate the variable**, you must perform the **exact same arithmetic operation on both sides**."
-
 ## What is a Linear Equation?
 
 An **algebraic equation** contains an **equality sign (=)** showing that the Left-Hand Side (LHS) and Right-Hand Side (RHS) are equal, acting just like a **balance scale**.
