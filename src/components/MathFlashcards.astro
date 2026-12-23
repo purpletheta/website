@@ -39,87 +39,105 @@ const normalizedCards = cards.map((card, idx) => ({
 const serializedCards = JSON.stringify(normalizedCards).replace(/</g, '\\u003c');
 ---
 
-<section class="fc-deck" data-fc-deck data-deck-id={deckId} aria-label={title}>
-  <div class="fc-header">
+<section class="pt-flashcards" data-fc-deck data-deck-id={deckId} aria-label={title}>
+  <div class="pt-fc-header">
     <div>
-      <h2 class="fc-title">{title}</h2>
-      <p class="fc-subtitle">{subtitle}</p>
+      <h2 style="margin: 0;">{title}</h2>
+      <p class="pt-fc-hint">{subtitle}</p>
     </div>
 
-    <div class="fc-actions">
-      <button type="button" class="fc-btn fc-btn-ghost" data-fc-reset>
+    <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+      {/* 3 filter buckets: All / Don't know / Know */}
+      <div class="pt-fc-filters" role="tablist" aria-label="Flashcard filters">
+        <button
+          type="button"
+          role="tab"
+          aria-selected="true"
+          class="pt-fc-filter is-active"
+          data-fc-filter="all"
+        >
+          All <span data-fc-count="all">{normalizedCards.length}</span>
+        </button>
+        <button
+          type="button"
+          role="tab"
+          aria-selected="false"
+          class="pt-fc-filter"
+          data-fc-filter="unknown"
+        >
+          Don't know <span data-fc-count="unknown">0</span>
+        </button>
+        <button
+          type="button"
+          role="tab"
+          aria-selected="false"
+          class="pt-fc-filter"
+          data-fc-filter="known"
+        >
+          Know <span data-fc-count="known">0</span>
+        </button>
+      </div>
+
+      <button type="button" class="pt-fc-explain-btn" data-fc-reset>
         Reset
       </button>
     </div>
   </div>
 
-  {/* 3 filter buckets: All / Don't know / Know */}
-  <div class="fc-filters" role="tablist" aria-label="Flashcard filters">
-    <button type="button" role="tab" aria-selected="true" class="fc-pill is-active" data-fc-filter="all">
-      All <span class="fc-count" data-fc-count="all">{normalizedCards.length}</span>
-    </button>
-    <button type="button" role="tab" aria-selected="false" class="fc-pill" data-fc-filter="unknown">
-      Don't know <span class="fc-count" data-fc-count="unknown">0</span>
-    </button>
-    <button type="button" role="tab" aria-selected="false" class="fc-pill" data-fc-filter="known">
-      Know <span class="fc-count" data-fc-count="known">0</span>
-    </button>
-  </div>
-
-  <div class="fc-status-row">
-    <span class="fc-progress" data-fc-progress>Card 0 of 0</span>
-    <span class="fc-hint">Click card to flip · ← / → to navigate</span>
+  <div class="pt-fc-top" style="margin-bottom: 10px;">
+    <span data-fc-progress>Card 0 of 0</span>
+    <span>Click card to flip · ← / → to navigate</span>
   </div>
 
   {/* Interactive flip card (click flips only; Space works once focused) */}
   <button
     type="button"
-    class="fc-card"
+    class="pt-fc-card"
     data-fc-card
     aria-live="polite"
     aria-label="Flashcard. Click to flip."
   >
-    <div class="fc-card-inner" data-fc-card-inner>
-      <div class="fc-face fc-face-front">
-        <span class="fc-tag" data-fc-tag>Concept</span>
-        <p class="fc-text" data-fc-front></p>
-        <span class="fc-face-note">Tap to reveal answer</span>
-      </div>
-
-      <div class="fc-face fc-face-back">
-        <span class="fc-tag fc-tag-back">Answer</span>
-        <p class="fc-text" data-fc-back></p>
-        <p class="fc-explanation" data-fc-explanation></p>
-        <span class="fc-face-note">Tap to see question</span>
-      </div>
+    <div class="pt-fc-top">
+      <span data-fc-side-label>Question · <span data-fc-tag>Concept</span></span>
+      <span data-fc-rating-badge></span>
     </div>
+
+    <div class="pt-fc-body" data-fc-body></div>
+
+    <div class="pt-fc-explain-box" data-fc-explanation hidden></div>
+
+    <div class="pt-fc-footer" data-fc-face-note>Tap to reveal answer</div>
   </button>
 
-  {/* Empty state when a filter bucket (e.g., Know or Don't know) has 0 cards */}
-  <div class="fc-empty" data-fc-empty hidden>
-    <p data-fc-empty-text>No flashcards in this filter yet.</p>
-    <button type="button" class="fc-btn fc-btn-secondary" data-fc-show-all>
+  {/* Empty state when a filter bucket has 0 cards */}
+  <div
+    data-fc-empty
+    hidden
+    style="text-align: center; padding: 32px 20px; border: 1.5px dashed var(--purple-border); border-radius: 20px; background: #fff;"
+  >
+    <p data-fc-empty-text style="margin: 0 0 14px; color: var(--muted);">
+      No flashcards in this filter yet.
+    </p>
+    <button type="button" class="pt-fc-explain-btn" data-fc-show-all>
       Show All cards
     </button>
   </div>
 
-  {/* Rating controls (count 1 response, update bucket counts, reset face, advance) */}
-  <div class="fc-rate-row" data-fc-rate-row>
-    <button type="button" class="fc-btn fc-btn-unknown" data-fc-rate="unknown">
+  {/* Navigation + Rating controls */}
+  <div class="pt-fc-controls" data-fc-controls>
+    <button type="button" class="pt-fc-arrow" data-fc-prev aria-label="Previous card">
+      ←
+    </button>
+
+    <button type="button" class="pt-fc-rate is-unknown" data-fc-rate="unknown">
       Don't know
     </button>
-    <button type="button" class="fc-btn fc-btn-known" data-fc-rate="known">
+    <button type="button" class="pt-fc-rate is-known" data-fc-rate="known">
       Know
     </button>
-  </div>
 
-  {/* Navigation controls (move without changing score) */}
-  <div class="fc-nav-row">
-    <button type="button" class="fc-btn fc-btn-ghost" data-fc-prev aria-label="Previous card">
-      ← Previous
-    </button>
-    <button type="button" class="fc-btn fc-btn-ghost" data-fc-next aria-label="Next card">
-      Next →
+    <button type="button" class="pt-fc-arrow" data-fc-next aria-label="Next card">
+      →
     </button>
   </div>
 
@@ -174,17 +192,16 @@ const serializedCards = JSON.stringify(normalizedCards).replace(/</g, '\\u003c')
 
     if (sourceCards.length === 0) return;
 
-    // Elements
     const cardBtn = deck.querySelector<HTMLButtonElement>('[data-fc-card]');
-    const cardInner = deck.querySelector<HTMLElement>('[data-fc-card-inner]');
-    const tagEl = deck.querySelector<HTMLElement>('[data-fc-tag]');
-    const frontEl = deck.querySelector<HTMLElement>('[data-fc-front]');
-    const backEl = deck.querySelector<HTMLElement>('[data-fc-back]');
+    const sideLabelEl = deck.querySelector<HTMLElement>('[data-fc-side-label]');
+    const ratingBadgeEl = deck.querySelector<HTMLElement>('[data-fc-rating-badge]');
+    const bodyEl = deck.querySelector<HTMLElement>('[data-fc-body]');
     const explanationEl = deck.querySelector<HTMLElement>('[data-fc-explanation]');
+    const faceNoteEl = deck.querySelector<HTMLElement>('[data-fc-face-note]');
     const progressEl = deck.querySelector<HTMLElement>('[data-fc-progress]');
     const emptyEl = deck.querySelector<HTMLElement>('[data-fc-empty]');
     const emptyTextEl = deck.querySelector<HTMLElement>('[data-fc-empty-text]');
-    const rateRowEl = deck.querySelector<HTMLElement>('[data-fc-rate-row]');
+    const controlsEl = deck.querySelector<HTMLElement>('[data-fc-controls]');
 
     const resetBtn = deck.querySelector<HTMLButtonElement>('[data-fc-reset]');
     const showAllBtn = deck.querySelector<HTMLButtonElement>('[data-fc-show-all]');
@@ -194,7 +211,6 @@ const serializedCards = JSON.stringify(normalizedCards).replace(/</g, '\\u003c')
     const rateKnownBtn = deck.querySelector<HTMLButtonElement>('[data-fc-rate="known"]');
     const filterBtns = Array.from(deck.querySelectorAll<HTMLButtonElement>('[data-fc-filter]'));
 
-    // State
     let activeFilter: 'all' | Rating = 'all';
     let orderIds: string[] = sourceCards.map((c) => c.id);
     let ratings: Record<string, Rating> = {};
@@ -233,7 +249,6 @@ const serializedCards = JSON.stringify(normalizedCards).replace(/</g, '\\u003c')
         }
       }
 
-      // Always randomize order on visit / reset
       orderIds = shuffleArray(sourceCards.map((c) => c.id));
       currentIndex = 0;
       isFlipped = false;
@@ -278,9 +293,7 @@ const serializedCards = JSON.stringify(normalizedCards).replace(/</g, '\\u003c')
 
       if (filteredIds.length === 0) {
         if (cardBtn) cardBtn.hidden = true;
-        if (rateRowEl) rateRowEl.hidden = true;
-        if (prevBtn) prevBtn.disabled = true;
-        if (nextBtn) nextBtn.disabled = true;
+        if (controlsEl) controlsEl.hidden = true;
         if (progressEl) progressEl.textContent = '0 cards in view';
 
         if (emptyEl) {
@@ -297,7 +310,7 @@ const serializedCards = JSON.stringify(normalizedCards).replace(/</g, '\\u003c')
 
       if (emptyEl) emptyEl.hidden = true;
       if (cardBtn) cardBtn.hidden = false;
-      if (rateRowEl) rateRowEl.hidden = false;
+      if (controlsEl) controlsEl.hidden = false;
 
       if (currentIndex >= filteredIds.length) currentIndex = 0;
       if (currentIndex < 0) currentIndex = filteredIds.length - 1;
@@ -305,20 +318,32 @@ const serializedCards = JSON.stringify(normalizedCards).replace(/</g, '\\u003c')
       const currentCard = cardMap.get(filteredIds[currentIndex]);
       if (!currentCard) return;
 
-      if (tagEl) tagEl.textContent = currentCard.tag || 'Concept';
-      if (frontEl) frontEl.textContent = currentCard.front;
-      if (backEl) backEl.textContent = currentCard.back;
-
-      if (explanationEl) {
-        explanationEl.textContent = currentCard.explanation || '';
-        explanationEl.hidden = !currentCard.explanation;
-      }
-
-      if (cardInner) {
-        cardInner.classList.toggle('is-flipped', isFlipped);
+      const tagText = currentCard.tag || 'Concept';
+      if (sideLabelEl) {
+        sideLabelEl.textContent = isFlipped ? `Answer · ${tagText}` : `Question · ${tagText}`;
       }
 
       const currentRating = ratings[currentCard.id];
+      if (ratingBadgeEl) {
+        ratingBadgeEl.textContent =
+          currentRating === 'known' ? 'Known' : currentRating === 'unknown' ? "Don't know" : '';
+      }
+
+      if (bodyEl) {
+        bodyEl.textContent = isFlipped ? currentCard.back : currentCard.front;
+      }
+
+      if (explanationEl) {
+        const showExp = isFlipped && Boolean(currentCard.explanation);
+        explanationEl.textContent = showExp ? currentCard.explanation || '' : '';
+        explanationEl.hidden = !showExp;
+      }
+
+      if (faceNoteEl) {
+        faceNoteEl.textContent = isFlipped ? 'Tap to see question' : 'Tap to reveal answer';
+      }
+
+      cardBtn?.classList.toggle('is-flipped', isFlipped);
       rateKnownBtn?.classList.toggle('is-selected', currentRating === 'known');
       rateUnknownBtn?.classList.toggle('is-selected', currentRating === 'unknown');
 
@@ -351,7 +376,6 @@ const serializedCards = JSON.stringify(normalizedCards).replace(/</g, '\\u003c')
       ratings[activeId] = rating;
       saveState();
 
-      // Recompute list after rating; if filtered out, stay at same index, else advance
       const updatedIds = getFilteredIds();
       if (activeFilter === 'all') {
         currentIndex = (currentIndex + 1) % updatedIds.length;
@@ -363,12 +387,9 @@ const serializedCards = JSON.stringify(normalizedCards).replace(/</g, '\\u003c')
       render();
     }
 
-    // Event bindings
     cardBtn?.addEventListener('click', flipCard);
-
     rateKnownBtn?.addEventListener('click', () => rateCurrentCard('known'));
     rateUnknownBtn?.addEventListener('click', () => rateCurrentCard('unknown'));
-
     prevBtn?.addEventListener('click', () => moveCard(-1));
     nextBtn?.addEventListener('click', () => moveCard(1));
 
@@ -395,7 +416,6 @@ const serializedCards = JSON.stringify(normalizedCards).replace(/</g, '\\u003c')
       render();
     });
 
-    // Arrow navigation only when focus is inside this flashcard deck
     deck.addEventListener('keydown', (event) => {
       if (event.key === 'ArrowRight') {
         event.preventDefault();
@@ -406,7 +426,6 @@ const serializedCards = JSON.stringify(normalizedCards).replace(/</g, '\\u003c')
       }
     });
 
-    // Start fresh on manual reload; keep session scores when navigating between topics
     initFreshDeck(isPageReload());
     render();
   });
