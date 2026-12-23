@@ -9,7 +9,6 @@ export interface FlashcardItem {
   tag?: string;
   front: string;
   back: string;
-  explanation?: string;
 }
 
 interface Props {
@@ -33,7 +32,6 @@ const normalizedCards = cards.map((card, idx) => ({
   tag: card.tag || 'Concept',
   front: card.front,
   back: card.back,
-  explanation: card.explanation || '',
 }));
 
 const serializedCards = JSON.stringify(normalizedCards).replace(/</g, '\\u003c');
@@ -104,8 +102,6 @@ const serializedCards = JSON.stringify(normalizedCards).replace(/</g, '\\u003c')
 
     <div class="pt-fc-body" data-fc-body></div>
 
-    <div class="pt-fc-explain-box" data-fc-explanation hidden></div>
-
     <div class="pt-fc-footer" data-fc-face-note>Tap to reveal answer</div>
   </button>
 
@@ -152,7 +148,6 @@ const serializedCards = JSON.stringify(normalizedCards).replace(/</g, '\\u003c')
     tag?: string;
     front: string;
     back: string;
-    explanation?: string;
   }
 
   // Fisher-Yates shuffle so every visit / reset produces a fresh order
@@ -196,7 +191,6 @@ const serializedCards = JSON.stringify(normalizedCards).replace(/</g, '\\u003c')
     const sideLabelEl = deck.querySelector<HTMLElement>('[data-fc-side-label]');
     const ratingBadgeEl = deck.querySelector<HTMLElement>('[data-fc-rating-badge]');
     const bodyEl = deck.querySelector<HTMLElement>('[data-fc-body]');
-    const explanationEl = deck.querySelector<HTMLElement>('[data-fc-explanation]');
     const faceNoteEl = deck.querySelector<HTMLElement>('[data-fc-face-note]');
     const progressEl = deck.querySelector<HTMLElement>('[data-fc-progress]');
     const emptyEl = deck.querySelector<HTMLElement>('[data-fc-empty]');
@@ -331,12 +325,6 @@ const serializedCards = JSON.stringify(normalizedCards).replace(/</g, '\\u003c')
 
       if (bodyEl) {
         bodyEl.textContent = isFlipped ? currentCard.back : currentCard.front;
-      }
-
-      if (explanationEl) {
-        const showExp = isFlipped && Boolean(currentCard.explanation);
-        explanationEl.textContent = showExp ? currentCard.explanation || '' : '';
-        explanationEl.hidden = !showExp;
       }
 
       if (faceNoteEl) {
