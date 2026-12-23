@@ -65,7 +65,7 @@ Discover how three whole numbers can form the sides of a right-angled triangle a
 5. Understanding and Finding Square Roots
 Learn what square roots mean and explore different ways to calculate them, including repeated subtraction and prime factorisation. Also discover how prime factors help identify perfect squares.
 
-6. Square Roots in Practice: Long Division, Decimals and Applications
+6. **Square Roots in Practice:** Long Division, Decimals and Applications
 Master the long division method for finding square roots of larger numbers, explore square roots of decimals and apply these concepts to practical mathematical problems.
 
 **Ready to explore?** Start with square numbers and gradually build your understanding of the fascinating relationship between squares and square roots.
