@@ -1,0 +1,11 @@
+{
+  "title": "Linear Equations Flashcards",
+  "cards": [
+    {
+      "tag": "Definition",
+      "front": "What is a linear expression?",
+      "back": "An algebraic expression with variables of degree 1 and no equals sign (=).",
+      "explanation": "Example: 3x + 5 is linear; x² + 5 is not."
+    }
+  ]
+}
