@@ -1,1 +1,181 @@
+---
+export interface NavTab {
+  id: string;
+  label: string;
+  href?: string;
+  isExternal?: boolean;
+}
 
+interface Props {
+  tabs: NavTab[];
+  shareUrl: string;
+  shareTitle: string;
+  ariaLabel?: string;
+}
+
+const { tabs, shareUrl, shareTitle, ariaLabel = 'Study sections' } = Astro.props;
+
+const encodedUrl = encodeURIComponent(shareUrl);
+const encodedTitle = encodeURIComponent(shareTitle);
+
+const whatsappUrl = `https://api.whatsapp.com/send?text=${encodedTitle}%20-%20${encodedUrl}`;
+const facebookUrl = `https://www.facebook.com/sharer/sharer.php?u=${encodedUrl}`;
+const linkedinUrl = `https://www.linkedin.com/sharing/share-offsite/?url=${encodedUrl}`;
+---
+
+<div class="pt-nav-band">
+  <div class="pt-nav-row">
+    <div class="pt-underline-tabs" role="tablist" aria-label={ariaLabel}>
+      {tabs.map((tab, idx) =>
+        tab.href ? (
+          <a
+            href={tab.href}
+            class="pt-underline-tab is-link"
+            target={tab.isExternal ? '_blank' : undefined}
+            rel={tab.isExternal ? 'noopener noreferrer' : undefined}
+          >
+            {tab.label}
+          </a>
+        ) : (
+          <button
+            type="button"
+            role="tab"
+            aria-selected={idx === 0 ? 'true' : 'false'}
+            class:list={['pt-underline-tab', idx === 0 && 'is-active']}
+            data-tab-target={tab.id}
+          >
+            {tab.label}
+          </button>
+        )
+      )}
+    </div>
+
+    <div class="pt-share-wrap" data-share-menu>
+      <button
+        type="button"
+        class="pt-share-pill"
+        aria-expanded="false"
+        aria-haspopup="menu"
+        data-share-trigger
+      >
+        <span>Share</span>
+        <span aria-hidden="true">▾</span>
+      </button>
+
+      <div class="pt-share-dropdown" role="menu" hidden>
+        <button
+          type="button"
+          role="menuitem"
+          class="pt-share-item"
+          data-copy-url={shareUrl}
+        >
+          <span>Copy Link</span>
+          <span class="pt-copy-status" aria-live="polite"></span>
+        </button>
+        <a
+          href={whatsappUrl}
+          role="menuitem"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="pt-share-item"
+        >
+          WhatsApp
+        </a>
+        <a
+          href={facebookUrl}
+          role="menuitem"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="pt-share-item"
+        >
+          Facebook
+        </a>
+        <a
+          href={linkedinUrl}
+          role="menuitem"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="pt-share-item"
+        >
+          LinkedIn
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  document.querySelectorAll<HTMLElement>('.pt-nav-band').forEach((navBand) => {
+    const tabButtons = navBand.querySelectorAll<HTMLButtonElement>('.pt-underline-tab[data-tab-target]');
+    const container = navBand.closest('section')?.parentElement || document;
+
+    tabButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const targetId = btn.dataset.tabTarget;
+        if (!targetId) return;
+
+        tabButtons.forEach((b) => {
+          const active = b === btn;
+          b.classList.toggle('is-active', active);
+          b.setAttribute('aria-selected', String(active));
+        });
+
+        container.querySelectorAll<HTMLElement>('.segmented-panel').forEach((panel) => {
+          const match = panel.id === targetId;
+          panel.classList.toggle('is-active', match);
+          if (match) panel.removeAttribute('hidden');
+          else panel.setAttribute('hidden', '');
+        });
+      });
+    });
+
+    const shareWrap = navBand.querySelector<HTMLElement>('[data-share-menu]');
+    const trigger = shareWrap?.querySelector<HTMLButtonElement>('[data-share-trigger]');
+    const menu = shareWrap?.querySelector<HTMLElement>('.pt-share-dropdown');
+    const copyBtn = shareWrap?.querySelector<HTMLButtonElement>('[data-copy-url]');
+    const copyStatus = copyBtn?.querySelector<HTMLElement>('.pt-copy-status');
+
+    if (shareWrap && trigger && menu) {
+      const closeMenu = () => {
+        menu.setAttribute('hidden', '');
+        trigger.setAttribute('aria-expanded', 'false');
+      };
+
+      trigger.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const isOpen = !menu.hasAttribute('hidden');
+        if (isOpen) closeMenu();
+        else {
+          menu.removeAttribute('hidden');
+          trigger.setAttribute('aria-expanded', 'true');
+        }
+      });
+
+      document.addEventListener('click', (e) => {
+        if (!shareWrap.contains(e.target as Node)) closeMenu();
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') closeMenu();
+      });
+
+      copyBtn?.addEventListener('click', async () => {
+        const url = copyBtn.dataset.copyUrl || window.location.href;
+        try {
+          await navigator.clipboard.writeText(url);
+        } catch {
+          window.prompt('Copy this link:', url);
+        }
+        if (copyStatus) {
+          copyStatus.textContent = 'Copied!';
+          copyBtn.classList.add('is-copied');
+          setTimeout(() => {
+            copyStatus.textContent = '';
+            copyBtn.classList.remove('is-copied');
+            closeMenu();
+          }, 1400);
+        }
+      });
+    }
+  });
+</script>
