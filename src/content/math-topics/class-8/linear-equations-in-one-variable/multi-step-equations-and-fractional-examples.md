@@ -129,7 +129,7 @@ Finally, divide both sides by $5$ to find the value of $x$:
 
   $$x = -2$$
 
-> Key Takeaways
+> Key Takeaways: 
 > Mastering linear equations becomes straightforward when you follow this reliable 5-step checklist:
 > * **Clear Fractions First:** Multiply every term on both sides by the LCM of all denominators to eliminate fractional coefficients.
 > * **Expand Brackets:** Apply the distributive property to remove parentheses.
