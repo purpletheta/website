@@ -14,7 +14,7 @@ pubDate: 2026-12-24
 # MEDIA (optional: hero banner, og:image fallback, embedded lesson video)
 # heroImage: "/images/math/class-8/linear-equations-in-one-variable/topic-slug.jpg"
 # heroAlt: "Clear description of the topic image"
-youtubeUrl: "https://youtu.be/zwvhzBd_zoM"
+youtubeUrl: "https://youtu.be/Ppx3GrAibcg"
 
 # KEY CONCEPTS (optional: rendered above the lesson body)
 keyConcepts:
