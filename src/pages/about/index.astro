@@ -61,7 +61,7 @@ const aboutPageSchema = {
     </div>
   </section>
 
-  <section class="section">
+  <section class="section about-body-section">
     <div class="wrap content-wrap prose">
       <h2>Our mission</h2>
       <p>
@@ -183,5 +183,14 @@ const aboutPageSchema = {
       font-size: 0.92rem;
       line-height: 1.5;
     }
+
+    .about-body-section {
+      padding-top: 1.5rem;
+    }
+
+    .about-body-section .prose h2:first-child {
+      margin-top: 0;
+    }
+    
   </style>
 </BaseLayout>
