@@ -4,90 +4,184 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 const siteUrl = Astro.site ? Astro.site.toString().replace(/\/$/, '') : 'https://purpletheta.com';
 const pageUrl = `${siteUrl}/about/`;
 
+// Update these image paths once your photos are uploaded to /public/images/
+const team = [
+  {
+    name: 'Pradeep Kumar',
+    role: 'Founder, Educator & Writer',
+    image: '/images/team/pradeep.jpg',
+    bio: 'Leads PurpleTheta’s mathematics curriculum, video lessons, and real-world analytical writing—focused on helping learners approach problems from multiple angles.',
+  },
+  {
+    name: 'Medini',
+    role: 'Contributor & Editorial Partner',
+    image: '/images/team/medini.jpg',
+    bio: 'Contributes to content, creative direction, and reader-friendly explanations across PurpleTheta’s educational resources and publications.',
+  },
+];
+
 const aboutPageSchema = {
   '@context': 'https://schema.org',
   '@type': 'AboutPage',
   name: 'About PurpleTheta',
   description:
-    'Learn about PurpleTheta, our multi-angle approach to Class 8–10 mathematics, real-world blogs, videos, and books.',
+    'Learn about PurpleTheta—an educational platform dedicated to clear Class 8–10 mathematics, multi-angle problem solving, real-world blogs, videos, and books.',
   url: pageUrl,
   mainEntity: {
-    '@type': 'Person',
-    name: 'Pradeep Kumar',
-    url: pageUrl,
-    jobTitle: 'Educator & Writer',
-    knowsAbout: [
-      'Mathematics (Class 8–10)',
-      'Analytical Problem Solving',
-      'Science and Technology',
-      'Artificial Intelligence Literacy',
-      'Everyday Financial and Civic Numeracy',
-    ],
-  },
-  publisher: {
     '@type': 'Organization',
     name: 'PurpleTheta',
     url: siteUrl,
+    founder: {
+      '@type': 'Person',
+      name: 'Pradeep Kumar',
+    },
+    member: team.map((member) => ({
+      '@type': 'Person',
+      name: member.name,
+      jobTitle: member.role,
+    })),
   },
 };
 ---
 
 <BaseLayout
   title="About PurpleTheta"
-  description="Learn about PurpleTheta, our multi-angle approach to Class 8–10 mathematics, real-world blogs, videos, and books."
+  description="Learn about PurpleTheta—an educational platform dedicated to clear Class 8–10 mathematics, multi-angle problem solving, real-world blogs, videos, and books."
 >
   <script type="application/ld+json" set:html={JSON.stringify(aboutPageSchema)} />
 
   <section class="page-hero">
     <div class="wrap page-heading">
-      <p class="eyebrow">A little about us</p>
+      <p class="eyebrow">About PurpleTheta</p>
       <h1>Learning should make<br />you curious.</h1>
       <p>
-        PurpleTheta is an independent learning space started by Pradeep Kumar—built around patient
-        mathematics explanations, multiple ways of thinking, and everyday analytical literacy.
+        PurpleTheta is an independent educational platform built to make mathematics approachable,
+        strengthen analytical thinking, and connect classroom concepts to everyday life.
       </p>
     </div>
   </section>
 
   <section class="section">
     <div class="wrap content-wrap prose">
-      <h2>Why PurpleTheta exists</h2>
+      <h2>Our mission</h2>
       <p>
-        Mathematics was always my strongest subject in school, and over time, teaching and learning
-        from different people became what I enjoy most. Alongside my regular professional work in
-        structured learning and communication, sharing ideas became a natural hobby—and PurpleTheta
-        is where that effort lives.
+        Memorizing a single formula or step-by-step recipe rarely helps when a problem shows up in a
+        new shape. PurpleTheta exists to help learners pause, ask why a method works, and explore
+        more than one path to a solution—whether in a Class 8–10 exam or in a real-world decision.
       </p>
 
-      <h2>Our approach: how a problem can be solved</h2>
-      <p>
-        Rote memorization rarely holds up once a question changes shape. I like helping students step
-        back and look at a problem from more than one angle—focusing not just on a single prescribed
-        recipe, but on how to analyze a situation and reason toward a solution.
-      </p>
-
-      <h2>What you'll find here</h2>
+      <h2>What we offer</h2>
       <ul>
         <li>
-          <strong>Class 8–10 mathematics:</strong> Concept guides, chapter video lessons, and
-          practice resources—mostly free to access, with plans to introduce small interactive online
-          classes later as the community grows.
+          <strong>Class 8–10 mathematics:</strong> Structured concept guides, chapter-wise video
+          lessons, and practice resources—mostly free to access, with plans to introduce small
+          interactive online classes as the platform grows.
         </li>
         <li>
-          <strong>Real-world blogs:</strong> Instead of formula-heavy textbooks, many articles look at
-          how analytical thinking shows up when you shop, travel, or make everyday choices—alongside
-          topics in AI, science and technology, tax, and public services.
+          <strong>Real-world blogs:</strong> Accessible essays that show how analytical thinking
+          applies beyond textbooks—from shopping and travel to artificial intelligence, science and
+          technology, tax, and public services.
         </li>
         <li>
-          <strong>Books and reading notes:</strong> Longer-form resources for curious learners and
-          readers.
+          <strong>Books & reading resources:</strong> Thoughtfully crafted titles and guides
+          designed for curious minds of different ages.
         </li>
       </ul>
 
+      <h2>Meet the team</h2>
       <p>
-        This project is growing steadily in public, with new lessons and essays added over time. If
-        you enjoy thoughtful problem solving, you're very welcome here.
+        PurpleTheta is built steadily by a small, dedicated team focused on clarity, patience, and
+        practical understanding.
+      </p>
+
+      <div class="team-grid">
+        {team.map((member) => (
+          <article class="team-card">
+            <div class="team-avatar">
+              <img
+                src={member.image}
+                alt={member.name}
+                onerror="this.style.display='none'; this.nextElementSibling.style.display='grid';"
+              />
+              <span class="team-avatar-fallback" style="display: none;">θ</span>
+            </div>
+            <div class="team-info">
+              <h3 class="team-name">{member.name}</h3>
+              <p class="team-role">{member.role}</p>
+              <p class="team-bio">{member.bio}</p>
+            </div>
+          </article>
+        ))}
+      </div>
+
+      <p>
+        PurpleTheta continues to grow with new lessons, videos, and articles added over time. Thank
+        you for being part of the journey.
       </p>
     </div>
   </section>
+
+  <style>
+    .team-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.5rem;
+      margin: 1.5rem 0 2rem;
+    }
+
+    .team-card {
+      display: flex;
+      gap: 1rem;
+      align-items: flex-start;
+      padding: 1.25rem;
+      border-radius: 14px;
+      border: 1px solid rgba(91, 33, 182, 0.14);
+      background: rgba(255, 255, 255, 0.75);
+    }
+
+    .team-avatar {
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      overflow: hidden;
+      flex-shrink: 0;
+      background: #f5f3ff;
+      border: 2px solid #5b21b6;
+    }
+
+    .team-avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .team-avatar-fallback {
+      width: 100%;
+      height: 100%;
+      display: grid;
+      place-items: center;
+      font-weight: 700;
+      font-size: 1.5rem;
+      color: #5b21b6;
+    }
+
+    .team-name {
+      margin: 0;
+      font-size: 1.1rem;
+    }
+
+    .team-role {
+      margin: 0.15rem 0 0.5rem;
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: #5b21b6;
+    }
+
+    .team-bio {
+      margin: 0;
+      font-size: 0.92rem;
+      line-height: 1.5;
+    }
+  </style>
 </BaseLayout>
