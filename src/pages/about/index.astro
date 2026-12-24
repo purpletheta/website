@@ -1,4 +1,93 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const siteUrl = Astro.site ? Astro.site.toString().replace(/\/$/, '') : 'https://purpletheta.com';
+const pageUrl = `${siteUrl}/about/`;
+
+const aboutPageSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'AboutPage',
+  name: 'About PurpleTheta',
+  description:
+    'Learn about PurpleTheta, our multi-angle approach to Class 8–10 mathematics, real-world blogs, videos, and books.',
+  url: pageUrl,
+  mainEntity: {
+    '@type': 'Person',
+    name: 'Pradeep Kumar',
+    url: pageUrl,
+    jobTitle: 'Educator & Writer',
+    knowsAbout: [
+      'Mathematics (Class 8–10)',
+      'Analytical Problem Solving',
+      'Science and Technology',
+      'Artificial Intelligence Literacy',
+      'Everyday Financial and Civic Numeracy',
+    ],
+  },
+  publisher: {
+    '@type': 'Organization',
+    name: 'PurpleTheta',
+    url: siteUrl,
+  },
+};
 ---
-<BaseLayout title="About PurpleTheta" description="Learn about PurpleTheta's approach to mathematics, learning and curiosity."><section class="page-hero"><div class="wrap page-heading"><p class="eyebrow">A little about us</p><h1>Learning should make<br />you curious.</h1><p>PurpleTheta is a place for thoughtful learning—where mathematics is explained patiently, ideas are explored clearly and curiosity is encouraged.</p></div></section><section class="section"><div class="wrap content-wrap prose"><h2>Our approach</h2><p>We believe understanding is more valuable than memorising a procedure without knowing why it works. PurpleTheta aims to make learning approachable through step-by-step explanations, examples, videos, reading and practice.</p><h2>What you'll find here</h2><ul><li>Class 8–10 mathematics learning material</li><li>Articles on mathematics, science and other interesting topics</li><li>Video lessons and explainers</li><li>Books and resources for curious readers</li></ul><p>We will keep adding content over time. The aim is simple: make useful ideas easier to understand and enjoyable to explore.</p></div></section></BaseLayout>
+
+<BaseLayout
+  title="About PurpleTheta"
+  description="Learn about PurpleTheta, our multi-angle approach to Class 8–10 mathematics, real-world blogs, videos, and books."
+>
+  <script type="application/ld+json" set:html={JSON.stringify(aboutPageSchema)} />
+
+  <section class="page-hero">
+    <div class="wrap page-heading">
+      <p class="eyebrow">A little about us</p>
+      <h1>Learning should make<br />you curious.</h1>
+      <p>
+        PurpleTheta is an independent learning space started by Pradeep Kumar—built around patient
+        mathematics explanations, multiple ways of thinking, and everyday analytical literacy.
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap content-wrap prose">
+      <h2>Why PurpleTheta exists</h2>
+      <p>
+        Mathematics was always my strongest subject in school, and over time, teaching and learning
+        from different people became what I enjoy most. Alongside my regular professional work in
+        structured learning and communication, sharing ideas became a natural hobby—and PurpleTheta
+        is where that effort lives.
+      </p>
+
+      <h2>Our approach: how a problem can be solved</h2>
+      <p>
+        Rote memorization rarely holds up once a question changes shape. I like helping students step
+        back and look at a problem from more than one angle—focusing not just on a single prescribed
+        recipe, but on how to analyze a situation and reason toward a solution.
+      </p>
+
+      <h2>What you'll find here</h2>
+      <ul>
+        <li>
+          <strong>Class 8–10 mathematics:</strong> Concept guides, chapter video lessons, and
+          practice resources—mostly free to access, with plans to introduce small interactive online
+          classes later as the community grows.
+        </li>
+        <li>
+          <strong>Real-world blogs:</strong> Instead of formula-heavy textbooks, many articles look at
+          how analytical thinking shows up when you shop, travel, or make everyday choices—alongside
+          topics in AI, science and technology, tax, and public services.
+        </li>
+        <li>
+          <strong>Books and reading notes:</strong> Longer-form resources for curious learners and
+          readers.
+        </li>
+      </ul>
+
+      <p>
+        This project is growing steadily in public, with new lessons and essays added over time. If
+        you enjoy thoughtful problem solving, you're very welcome here.
+      </p>
+    </div>
+  </section>
+</BaseLayout>
