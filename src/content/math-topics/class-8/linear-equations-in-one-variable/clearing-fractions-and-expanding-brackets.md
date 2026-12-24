@@ -75,13 +75,19 @@ The fractions have now been eliminated, making the equation easier to solve.
 Apply the Distributive Property by multiplying the number outside each bracket by every term inside it. Pay special attention to the negative signs.
 
 **Left-hand side:** 
+  
   $$12p-4(p-2)$$
+  
   $$=12p-4p+8$$
+  
   $$=8p+8$$
 
 **Right-hand side:**
+  
   $$ 36-3(p+2)$$
+  
   $$=36-3p-6$$
+  
   $$=30-3p$$
 
 The simplified equation becomes:
@@ -93,11 +99,13 @@ The simplified equation becomes:
 To collect all variable terms on the left, add (3p) to both sides.
 
 $$8p+3p+8=30-3p+3p$$
+
 $$ 11p+8=30$$
 
 Next, subtract 4 from both sides to move the constant to the right.
 
 $$ 11p+8-8=30-8$$
+
 $$ 11p=22$$
 
 ### Step 5: Isolate the Variable
@@ -121,22 +129,29 @@ The original equation is: $p - \frac{p - 2}{3} = 3 - \frac{p + 2}{4}$
 Substituting $p = 2$:
 
 **Left-hand side:**
+  
   $$2 - \frac{2 - 2}{3}$$
+  
   $$= 2 - \frac{0}{3}$$
+  
   $$=2$$
 
 **Right-hand side (RHS):**
+  
   $$3 - \frac{2 + 2}{4}$$
+  
   $$= 3 - \frac{4}{4}$$
+  
   $$=3 - 1$$
+  
   $$=2$$
 
 Since LHS = RHS = 2, our answer is verified!
 
 > Key Takeaways
-> * Clear Fractions First: Multiply both sides by the LCM of the denominators.
-> * Expand Brackets Carefully: Multiply every term inside the bracket, paying attention to negative signs.
-> * Maintain Equation Balance: Whatever operation you perform on one side must also be performed on the other.
-> * Verify Your Solution: Substitute the calculated value into the original equation to check your answer.
+> * **Clear Fractions First:** Multiply both sides by the LCM of the denominators.
+> * **Expand Brackets Carefully:** Multiply every term inside the bracket, paying attention to negative signs.
+> * **Maintain Equation Balance:** Whatever operation you perform on one side must also be performed on the other.
+> * **Verify Your Solution:** Substitute the calculated value into the original equation to check your answer.
 
 *With a systematic approach, even equations involving fractions and brackets become easier to solve!*
