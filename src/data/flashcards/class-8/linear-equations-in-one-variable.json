@@ -140,6 +140,146 @@
       "tag": "Check",
       "front": "How do you verify your solution for a linear equation?",
       "back": "Substitute the value back into both LHS and RHS separately and confirm both sides give the same number."
+    },
+    {
+      "id": "le-multi-step-equations-01",
+      "topicSlug": "multi-step-equations-and-fractional-examples",
+      "tag": "Method",
+      "front": "What is the primary method used to eliminate fractional denominators from a linear equation?",
+      "back": "Multiply every term on both sides of the equation by the Least Common Multiple (LCM) of all the denominators."
+    },
+    {
+      "id": "le-multi-step-equations-02",
+      "topicSlug": "multi-step-equations-and-fractional-examples",
+      "tag": "Method",
+      "front": "When clearing fractional denominators, why must every single term on both sides of the equation be multiplied by the LCM?",
+      "back": "To maintain mathematical balance and ensure the equation remains equivalent to its original form."
+    },
+    {
+      "id": "le-multi-step-equations-03",
+      "topicSlug": "multi-step-equations-and-fractional-examples",
+      "tag": "Method",
+      "front": "What algebraic property is used to remove brackets or parentheses when simplifying expressions like -3(d + 3)?",
+      "back": "The distributive property."
+    },
+    {
+      "id": "le-multi-step-equations-04",
+      "topicSlug": "multi-step-equations-and-fractional-examples",
+      "tag": "Method",
+      "front": "When expanding an expression preceded by a negative sign, such as -(d - 2), how do the signs of the internal terms change?",
+      "back": "Every term inside the parentheses is multiplied by -1, causing all internal signs to flip (e.g., -(d - 2) = -d + 2)."
+    },
+    {
+      "id": "le-multi-step-equations-05",
+      "topicSlug": "multi-step-equations-and-fractional-examples",
+      "tag": "Method",
+      "front": "In solving a linear equation with variables on both sides, what is the purpose of adding or subtracting variable terms across the equality sign?",
+      "back": "To group all variable terms on one side of the equation and all constant numerical terms on the opposite side."
+    },
+    {
+      "id": "le-multi-step-equations-06",
+      "topicSlug": "multi-step-equations-and-fractional-examples",
+      "tag": "Method",
+      "front": "What fundamental principle allows adding, subtracting, multiplying, or dividing both sides of an equation by the same quantity?",
+      "back": "The principle of maintaining equation balance, which ensures the equality and truth value remain unchanged."
+    },
+    {
+      "id": "le-multi-step-equations-07",
+      "topicSlug": "multi-step-equations-and-fractional-examples",
+      "tag": "Method",
+      "front": "Once a linear equation is simplified to the standard form ax = b, what final step isolates the variable x?",
+      "back": "Divide both sides of the equation by the coefficient a (or multiply both sides by 1/a)."
+    },
+    {
+      "id": "le-multi-step-equations-08",
+      "topicSlug": "multi-step-equations-and-fractional-examples",
+      "tag": "Method",
+      "front": "In a multi-step linear equation containing both fractions and grouped brackets, which step is typically performed first?",
+      "back": "Identify the LCM of all denominators and multiply every term by it to clear fractions before expanding."
+    },
+    {
+      "id": "le-multi-step-equations-09",
+      "topicSlug": "multi-step-equations-and-fractional-examples",
+      "tag": "Method",
+      "front": "What is the expanded form when applying the distributive property to a negative factor multiplied by a sum, such as -a(b + c)?",
+      "back": "-ab - ac"
+    },
+    {
+      "id": "le-multi-step-equations-10",
+      "topicSlug": "multi-step-equations-and-fractional-examples",
+      "tag": "Check",
+      "front": "Why is using the Least Common Multiple (LCM) preferred over any arbitrary common denominator when clearing fractions?",
+      "back": "Using the LCM yields the smallest possible integer coefficients, simplifying calculations and reducing chances of arithmetic errors."
+    },
+    {
+      "id": "le-t4-01",
+      "topicSlug": "clearing-fractions-and-expanding-brackets",
+      "tag": "Method",
+      "front": "What is the primary reason for multiplying an entire linear equation by the Least Common Multiple (LCM) of its denominators?",
+      "back": "To clear (eliminate) all fractions from the equation, simplifying further calculations."
+    },
+    {
+      "id": "le-t4-02",
+      "topicSlug": "clearing-fractions-and-expanding-brackets",
+      "tag": "Method",
+      "front": "Which algebraic property is used to expand and remove brackets from an equation?",
+      "back": "The distributive property."
+    },
+    {
+      "id": "le-t4-03",
+      "topicSlug": "clearing-fractions-and-expanding-brackets",
+      "tag": "Method",
+      "front": "When expanding a bracket preceded by a negative sign, such as -a(x + b), how are the terms inside the bracket affected?",
+      "back": "The negative multiplier -a must be distributed to every term inside, reversing the signs of all terms (yielding -ax - ab)."
+    },
+    {
+      "id": "le-t4-04",
+      "topicSlug": "clearing-fractions-and-expanding-brackets",
+      "tag": "Method",
+      "front": "What is the standard sequence of four key steps to solve a linear equation containing fractions and brackets?",
+      "back": "Clear fractions >>> Distribute (open brackets) >>> Rearrange terms (variables on one side, constants on the other) >>> Solve for the variable."
+    },
+    {
+      "id": "le-t4-05",
+      "topicSlug": "clearing-fractions-and-expanding-brackets",
+      "tag": "Method",
+      "front": "How are variable terms gathered onto one side of an equation when variables appear on both sides?",
+      "back": "By adding or subtracting the variable terms equally on both sides of the equation."
+    },
+    {
+      "id": "le-t4-06",
+      "topicSlug": "clearing-fractions-and-expanding-brackets",
+      "tag": "Method",
+      "front": "Why must every single term on both sides of an equation be multiplied when clearing fractions using an LCM?",
+      "back": "To preserve equality and maintain balance across the entire equation."
+    },
+    {
+      "id": "le-t4-07",
+      "topicSlug": "clearing-fractions-and-expanding-brackets",
+      "tag": "Method",
+      "front": "After isolating a variable term $kx$ on one side and a numerical value c on the other, how is x solved?",
+      "back": "By dividing both sides of the equation by the coefficient k."
+    },
+    {
+      "id": "le-t4-08",
+      "topicSlug": "clearing-fractions-and-expanding-brackets",
+      "tag": "Method",
+      "front": "In a linear equation with fractional terms, how is the single multiplier chosen to eliminate all denominators simultaneously?",
+      "back": "By finding the Least Common Multiple (LCM) of all individual denominators present on both sides."
+    },
+    {
+      "id": "le-t4-09",
+      "topicSlug": "clearing-fractions-and-expanding-brackets",
+      "tag": "Method",
+      "front": "What is the primary objective of combining like terms on a single side of an equation during simplification?",
+      "back": "To reduce multiple variable terms into a single variable term and multiple numbers into a single constant term."
+    },
+    {
+      "id": "le-t4-10",
+      "topicSlug": "clearing-fractions-and-expanding-brackets",
+      "tag": "Check",
+      "front": "The process of moving all variable terms to one side of an equation and all constant terms to the opposite side is known as _____ the variable.",
+      "back": "isolating"
     }
   ]
 }
