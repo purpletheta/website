@@ -192,6 +192,71 @@
       "options": ["Subtracting 30x from both sides of 30x − 40 = 15x − 24 results in −40 = 15x − 24.", "Adding 40 to both sides of 15x − 40 = −24 results in 15x = 16.", "Dividing both sides of 15x = 16 by 15 results in x=16/15.", "Subtracting 15x from both sides results in 15x − 40 = −24."],
       "correctIndex": 0,
       "explanation": "Subtracting 30x from the right side (15x − 30x) yields −15x, not +15x."
+    },
+    {
+      "id": "le-t4-q1",
+      "topicSlug": "clearing-fractions-and-expanding-brackets",
+      "question": "For the equation <span class='frac'><span>m + 1</span><span>2</span></span> + <span class='frac'><span>m − 2</span><span>3</span></span> = <span class='frac'><span>m + 3</span><span>2</span></span> − 2, which value represents the lowest common multiple needed to clear all denominators in a single step?",
+      "options": ["12", "5", "6", "3"],
+      "correctIndex": 2,
+      "explanation": "The distinct denominators in the equation are 2 and 3, making 6 the least common multiple."
+    },
+    {
+      "id": "le-t4-q2",
+      "topicSlug": "clearing-fractions-and-expanding-brackets",
+      "question": "When multiplying the Right-Hand Side (RHS) of the equation <span class='frac'><span>m + 1</span><span>2</span></span> + <span class='frac'><span>m − 2</span><span>3</span></span> = <span class='frac'><span>m + 3</span><span>2</span></span> − 2 by the LCM of 6, what is the resulting expression before simplifying terms?",
+      "options": ["3(m + 3) − 6", "6(m + 3) − 12", "3(m + 3) − 12", "3(m + 3) − 2"],
+      "correctIndex": 2,
+      "explanation": "Multiplying 6 by <span class='frac'><span>m + 3</span><span>2</span></span> simplifies to 3(m+3), and multiplying 6 by −2 yields −12."
+    },
+    {
+      "id": "le-t4-q3",
+      "topicSlug": "clearing-fractions-and-expanding-brackets",
+      "question": "After expanding the brackets on the Right-Hand Side (RHS) of the equation <span class='frac'><span>m + 1</span><span>2</span></span> + <span class='frac'><span>m − 2</span><span>3</span></span> = <span class='frac'><span>m + 3</span><span>2</span></span> − 2, the expression is 3(m + 3) − 12. What is the fully simplified form of the RHS?",
+      "options": ["3m - 3", "3m + 21", "3m - 12", "3m + 3"],
+      "correctIndex": 0,
+      "explanation": "Distributing 3 gives 3m + 9, and combining +9 with − 12 yields 3m - 3."
+    },
+    {
+      "id": "le-t4-q4",
+      "topicSlug": "clearing-fractions-and-expanding-brackets",
+      "question": "After expanding and simplifying both sides of <span class='frac'><span>m + 1</span><span>2</span></span> + <span class='frac'><span>m − 2</span><span>3</span></span> = <span class='frac'><span>m + 3</span><span>2</span></span> − 2, the equation becomes 5m − 1 = 3m − 3. What is the resulting equation after subtracting 3m from both sides to collect the variable terms on the left?",
+      "options": ["8m - 1 = -3", "2m = -4", "2m - 1 = -3", "2m - 1 = 3"],
+      "correctIndex": 2,
+      "explanation": "Subtracting 3m from 5m leaves 2m, and subtracting 3m from 3m eliminates the variable from the right side."
+    },
+    {
+      "id": "le-t4-q5",
+      "topicSlug": "clearing-fractions-and-expanding-brackets",
+      "question": "When working with the linear equation 8x + 10 = 6x - 21, which of the following operations correctly maintains the equality of both sides?",
+      "options": ["Subtracting 6x from both the left-hand side and the right-hand side.", "Multiplying only the left-hand side by 2.", "Subtracting 10 from the left-hand side while adding 10 to the right-hand side.", "Diving the left-hand side by 8 and the right-hand side by 6."],
+      "correctIndex": 0,
+      "explanation": "Consider the core principle of keeping an equation balanced like a set of weighing scales. Performing the exact same mathematical operation on both sides of an equation keeps the balanced intact."
+    },
+    {
+      "id": "le-t4-q6",
+      "topicSlug": "clearing-fractions-and-expanding-brackets",
+      "question": "Find the value of x: 3(x + 2) = 24",
+      "options": ["4", "6", "8", "10"],
+      "correctIndex": 1,
+      "explanation": "Dividing both sides by 3 gives x + 2 = 8. Subtracting 2 from both sides yields x = 6."
+    },
+    {
+      "id": "le-t4-q7",
+      "topicSlug": "clearing-fractions-and-expanding-brackets",
+      "question": "When the term +6 is transposed from the LHS to the RHS of an equation, what happens to its sign?",
+      "options": ["It remains positive.", "It gets multiplied by 6.", "It becomes zero.", "It becomes negative."],
+      "correctIndex": 3,
+      "explanation": "A positive term becomes negative when transposed to the other side."
+    },
+    {
+      "id": "le-t4-q8",
+      "topicSlug": "clearing-fractions-and-expanding-brackets",
+      "question": "Solve the equation: 5(2y - 1) - 3y = 16",
+      "options": ["1", "2", "3", "4"],
+      "correctIndex": 2,
+      "explanation": "Expanding the left side gives 10y - 5 - 3y = 16, which simplifies to 7y - 5 = 16. Adding 5 to both sides gives 7y = 21. Dividing both sides by 7 yields y = 3."
     }
+
   ]
 }
