@@ -152,11 +152,14 @@ const contactPageSchema = {
             rel="noopener noreferrer"
             class="social-card"
           >
-            <span class="social-icon yt" aria-hidden="true">
-              <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor">
-                <path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31.4 31.4 0 0 0 0 12a31.4 31.4 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31.4 31.4 0 0 0 24 12a31.4 31.4 0 0 0-.5-5.8ZM9.6 15.6V8.4l6.3 3.6-6.3 3.6Z" />
-              </svg>
-            </span>
+            <img
+              src="/images/social/youtube.svg"
+              alt="YouTube"
+              class="social-img"
+              width="48"
+              height="48"
+              loading="lazy"
+            />
             <div>
               <strong>YouTube</strong>
               <span>Subscribe for math videos & explainers</span>
@@ -169,18 +172,21 @@ const contactPageSchema = {
             rel="noopener noreferrer"
             class="social-card"
           >
-            <span class="social-icon fb" aria-hidden="true">
-              <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor">
-                <path d="M13.5 22v-8.2h2.8l.4-3.2h-3.2V8.6c0-.9.3-1.6 1.6-1.6h1.7V4.1c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3v2.3H7.4v3.2h2.8V22h3.3Z" />
-              </svg>
-            </span>
+            <img
+              src="/images/social/facebook.svg"
+              alt="Facebook"
+              class="social-img"
+              width="48"
+              height="48"
+              loading="lazy"
+            />
             <div>
               <strong>Facebook</strong>
               <span>Follow for updates, notes & posts</span>
             </div>
           </a>
         </div>
-      </div>
+        </div>
     </div>
   </section>
 
@@ -466,31 +472,13 @@ const contactPageSchema = {
       color: #4b5563;
     }
 
-    .social-icon {
-      width: 44px;
-      height: 44px;
-      border-radius: 12px;
-      display: grid;
-      place-items: center;
-      color: #ffffff;
+    .social-img {
+      width: 48px;
+      height: 48px;
+      object-fit: contain;
       flex-shrink: 0;
-      line-height: 0;
-    }
-
-    .social-icon svg {
-      width: 22px;
-      height: 22px;
       display: block;
-      fill: #ffffff !important;
-      color: #ffffff !important;
-    }
-
-    .social-icon.yt {
-      background: #dc2626;
-    }
-
-    .social-icon.fb {
-      background: #5b21b6;
+      border-radius: 10px;
     }
 
     @media (max-width: 900px) {
