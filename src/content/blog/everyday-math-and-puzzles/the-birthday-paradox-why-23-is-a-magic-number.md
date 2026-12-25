@@ -52,13 +52,10 @@ As the group grows, the number of possible pairs increases very quickly.
 
 Let's break it down.
 
-If there are 2 people, there is only 1 possible pair.
-
-If there are 3 people, there are 3 possible pairs.
-
-If there are 4 people, there are 6 possible pairs.
-
-And with 23 people, there are 253 possible pairs!
+* If there are 2 people, there is only 1 possible pair.
+* If there are 3 people, there are 3 possible pairs.
+* If there are 4 people, there are 6 possible pairs.
+* And with 23 people, there are 253 possible pairs!
 
 Here is how the number grows:
 
@@ -187,11 +184,8 @@ That is what makes probability so fascinating. It tells us what is likely to hap
 ## What can we learn from this?
 
 * **Question your intuition:** What seems unlikely at first may become quite probable when we look at the mathematics.
-
 * **Look for hidden possibilities:** The number of possible pairs matters just as much as the number of people.
-
 * **Probability is about likelihood:** A 50.7% chance does not guarantee a matching birthday in every group.
-
 * **Small numbers can create big surprises:** Mathematics often reveals patterns that are difficult to recognise through everyday thinking.
 
 ---
