@@ -1,4 +1,403 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const siteUrl = Astro.site ? Astro.site.toString().replace(/\/$/, '') : 'https://purpletheta.com';
+const pageUrl = `${siteUrl}/privacy/`;
+const contactEmail = 'theta.purple@gmail.com';
+const lastUpdated = '2026-12-25';
+const lastUpdatedLabel = 'December 25, 2026';
+
+const privacySchema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Organization',
+      '@id': `${siteUrl}/#organization`,
+      name: 'PurpleTheta',
+      url: siteUrl,
+      email: contactEmail,
+      founder: {
+        '@type': 'Person',
+        name: 'Pradeep Kumar',
+      },
+      sameAs: [
+        'https://www.youtube.com/channel/UCzT_x9guQY6WscpcVbTlAjg',
+        'https://www.facebook.com/profile.php?id=61577956716177',
+      ],
+    },
+    {
+      '@type': 'WebPage',
+      '@id': `${pageUrl}#webpage`,
+      url: pageUrl,
+      name: 'Privacy Policy — PurpleTheta',
+      description:
+        'How PurpleTheta handles visitor privacy, direct email enquiries, future Google Forms, cookies and analytics, third-party links, and data requests.',
+      datePublished: '2026-12-01',
+      dateModified: lastUpdated,
+      isPartOf: {
+        '@id': `${siteUrl}/#website`,
+      },
+      about: {
+        '@id': `${siteUrl}/#organization`,
+      },
+      publisher: {
+        '@id': `${siteUrl}/#organization`,
+      },
+    },
+  ],
+};
 ---
-<BaseLayout title="Privacy Policy" description="Privacy information for visitors to PurpleTheta."><section class="page-hero"><div class="wrap page-heading"><p class="eyebrow">Website information</p><h1>Privacy Policy</h1><p>A basic privacy page is included as a starting point. Review and update it before launch to reflect the services and data practices actually used.</p></div></section><section class="section"><div class="wrap content-wrap prose"><h2>Information you provide</h2><p>If you contact us using a form or email, you may provide information such as your name, email address and message. This information should only be used to respond to your enquiry.</p><h2>External services</h2><p>This website may link to services such as YouTube, Google Play Books and Amazon. When you visit those websites, their own privacy policies and terms apply.</p><h2>Analytics and cookies</h2><p>Analytics or other tracking tools may be added in the future. This page should be updated to disclose any such tools before they are enabled.</p><h2>Contact</h2><p>For privacy-related questions, use the contact information provided on the Contact page.</p><p><em>Website owner: Please customize this policy to your actual practices before publishing.</em></p></div></section></BaseLayout>
+
+<BaseLayout
+  title="Privacy Policy — PurpleTheta"
+  description="How PurpleTheta handles visitor privacy, direct email enquiries, future Google Forms, cookies and analytics, third-party links, and data requests."
+>
+  <script type="application/ld+json" set:html={JSON.stringify(privacySchema)} />
+
+  <!-- Hero -->
+  <section class="policy-hero">
+    <div class="wrap policy-hero-inner">
+      <div>
+        <span class="hero-badge">Legal & Trust</span>
+        <h1>Privacy <span class="accent-text">Policy</span></h1>
+        <p class="hero-lead">
+          PurpleTheta does not sell personal data or run invasive ad trackers. When you read our
+          lessons, blogs, or books, we keep privacy straightforward and transparent.
+        </p>
+        <div class="meta-strip">
+          <span>Effective / Last updated: <strong>{lastUpdatedLabel}</strong></span>
+          <span>Contact: <a href={`mailto:${contactEmail}`}>{contactEmail}</a></span>
+        </div>
+      </div>
+
+      <aside class="summary-card">
+        <p class="summary-kicker">At a Glance (AEO Summary)</p>
+        <ul>
+          <li><strong>Account required?</strong> No—math guides and articles are open to read.</li>
+          <li><strong>Data collected:</strong> Only what you voluntarily send via email or forms.</li>
+          <li><strong>Ad networks:</strong> None active on this static site.</li>
+          <li><strong>Third parties:</strong> YouTube, Facebook, Amazon, and books follow their own rules.</li>
+        </ul>
+      </aside>
+    </div>
+  </section>
+
+  <!-- Policy Body + Sticky TOC -->
+  <section class="policy-band">
+    <div class="wrap policy-layout">
+      <nav class="policy-toc" aria-label="Privacy policy sections">
+        <p class="toc-title">On this page</p>
+        <a href="#information-we-collect">1. Information you provide</a>
+        <a href="#automatic-data">2. Technical & hosting logs</a>
+        <a href="#cookies-analytics">3. Cookies & analytics</a>
+        <a href="#external-services">4. External services & books</a>
+        <a href="#ai-indexing">5. Search & AI indexing</a>
+        <a href="#retention-rights">6. Retention & your choices</a>
+        <a href="#children-privacy">7. Students & young readers</a>
+        <a href="#contact-privacy">8. Contact & updates</a>
+      </nav>
+
+      <div class="policy-content">
+        <article id="information-we-collect" class="policy-card">
+          <div class="top-bar bar-purple"></div>
+          <h2>1. Information you provide</h2>
+          <p>
+            If you reach out by email (such as <code>{contactEmail}</code>) or, once enabled, a
+            Google Form, you may share your name, email address, topic selection, or message. We
+            use those details solely to reply to your enquiry, coordinate requested learning
+            information, or address feedback.
+          </p>
+        </article>
+
+        <article id="automatic-data" class="policy-card">
+          <div class="top-bar bar-orange"></div>
+          <h2>2. Technical & hosting logs</h2>
+          <p>
+            PurpleTheta is published as a static website. Like virtually all web hosting and CDN
+            providers, infrastructure servers may automatically process basic connection metadata
+            (such as IP address, browser type, referrer, and request timestamps) to deliver pages
+            securely, prevent abuse, and diagnose outages.
+          </p>
+        </article>
+
+        <article id="cookies-analytics" class="policy-card">
+          <div class="top-bar bar-dark"></div>
+          <h2>3. Cookies & analytics</h2>
+          <p>
+            Core reading pages do not require behavioral advertising cookies. If we enable
+            privacy-respecting analytics, embedded forms, or interactive tools in the future, we
+            will update this policy and, where required by applicable law, provide appropriate
+            notices or consent controls before activation.
+          </p>
+        </article>
+
+        <article id="external-services" class="policy-card">
+          <div class="top-bar bar-purple"></div>
+          <h2>4. External services & books</h2>
+          <p>
+            Our pages link to external destinations—including <strong>YouTube</strong>,{' '}
+            <strong>Facebook</strong>, <strong>Amazon</strong>, and book retailers or reading
+            platforms. Clicking those links takes you outside PurpleTheta; their respective privacy
+            policies, cookie practices, and terms govern what happens on those sites.
+          </p>
+        </article>
+
+        <article id="ai-indexing" class="policy-card">
+          <div class="top-bar bar-orange"></div>
+          <h2>5. Search engines, AEO & AI indexing</h2>
+          <p>
+            Public educational articles, mathematics guides, and policy pages on PurpleTheta may be
+            indexed by search engines and answer engines to surface accurate summaries and
+            citations. Private correspondence sent to our inbox is not published as public web
+            content.
+          </p>
+        </article>
+
+        <article id="retention-rights" class="policy-card">
+          <div class="top-bar bar-dark"></div>
+          <h2>6. Retention & your choices</h2>
+          <p>
+            We keep email correspondence only as long as reasonably needed to resolve your request or
+            maintain basic records. You can ask us to update, correct, or delete an email enquiry
+            you previously sent by contacting <a href={`mailto:${contactEmail}`}>{contactEmail}</a>.
+          </p>
+        </article>
+
+        <article id="children-privacy" class="policy-card">
+          <div class="top-bar bar-purple"></div>
+          <h2>7. Students & young readers</h2>
+          <p>
+            While PurpleTheta publishes Class 8–10 mathematics resources and family-friendly animal
+            books, we do not knowingly collect personal contact details directly from young
+            children without parent or guardian involvement. Parents, teachers, or guardians who
+            believe a child submitted personal information by mistake can request removal.
+          </p>
+        </article>
+
+        <article id="contact-privacy" class="policy-card">
+          <div class="top-bar bar-orange"></div>
+          <h2>8. Contact & policy updates</h2>
+          <p>
+            For privacy questions or deletion requests, visit the{' '}
+            <a href="/contact/">Contact page</a> or email{' '}
+            <a href={`mailto:${contactEmail}`}>{contactEmail}</a>. Material changes to this policy
+            will be reflected by updating the date at the top of this page.
+          </p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <style>
+    .policy-hero {
+      padding: 4.25rem 0 3.5rem;
+      background: radial-gradient(circle at 85% 20%, rgba(234, 88, 12, 0.1), transparent 42%),
+        radial-gradient(circle at 12% 10%, rgba(91, 33, 182, 0.1), transparent 48%),
+        #ffffff;
+      border-bottom: 1px solid rgba(91, 33, 182, 0.1);
+    }
+
+    .policy-hero-inner {
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: 2.5rem;
+      align-items: start;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      padding: 0.35rem 0.9rem;
+      border-radius: 999px;
+      background: #f5f3ff;
+      color: #5b21b6;
+      border: 1px solid rgba(91, 33, 182, 0.2);
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin-bottom: 1rem;
+    }
+
+    .policy-hero h1 {
+      margin: 0;
+      font-size: clamp(2.35rem, 4.6vw, 3.6rem);
+      line-height: 1.08;
+      letter-spacing: -0.02em;
+      color: #111827;
+    }
+
+    .accent-text {
+      color: #5b21b6;
+    }
+
+    .hero-lead {
+      margin: 1.1rem 0 0;
+      max-width: 580px;
+      font-size: 1.08rem;
+      line-height: 1.65;
+      color: #4b5563;
+    }
+
+    .meta-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.25rem;
+      margin-top: 1.35rem;
+      font-size: 0.92rem;
+      color: #374151;
+    }
+
+    .meta-strip a {
+      color: #5b21b6;
+      font-weight: 600;
+    }
+
+    .summary-card {
+      padding: 1.85rem;
+      border-radius: 20px;
+      background: linear-gradient(135deg, #3b0764 0%, #5b21b6 100%);
+      color: #ffffff;
+      box-shadow: 0 18px 40px rgba(59, 7, 100, 0.2);
+    }
+
+    .summary-kicker {
+      margin: 0 0 0.9rem;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: #fdba74;
+    }
+
+    .summary-card ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      font-size: 0.94rem;
+      line-height: 1.5;
+      color: #f5f3ff;
+    }
+
+    .policy-band {
+      padding: 4rem 0 5rem;
+      background: linear-gradient(180deg, #faf8ff 0%, #ffffff 100%);
+    }
+
+    .policy-layout {
+      display: grid;
+      grid-template-columns: 250px minmax(0, 1fr);
+      gap: 2.5rem;
+      align-items: start;
+    }
+
+    .policy-toc {
+      position: sticky;
+      top: 5.5rem;
+      padding: 1.35rem;
+      border-radius: 16px;
+      background: #ffffff;
+      border: 1px solid rgba(91, 33, 182, 0.12);
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .toc-title {
+      margin: 0 0 0.35rem;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: #ea580c;
+    }
+
+    .policy-toc a {
+      font-size: 0.9rem;
+      color: #374151;
+      text-decoration: none;
+      padding: 0.25rem 0;
+    }
+
+    .policy-toc a:hover {
+      color: #5b21b6;
+      font-weight: 600;
+    }
+
+    .policy-content {
+      display: flex;
+      flex-direction: column;
+      gap: 1.35rem;
+    }
+
+    .policy-card {
+      position: relative;
+      padding: 1.85rem 2rem;
+      border-radius: 18px;
+      background: #ffffff;
+      border: 1px solid rgba(91, 33, 182, 0.12);
+      box-shadow: 0 10px 28px rgba(17, 24, 39, 0.04);
+      overflow: hidden;
+      scroll-margin-top: 6rem;
+    }
+
+    .top-bar {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+    }
+
+    .bar-purple {
+      background: #5b21b6;
+    }
+
+    .bar-orange {
+      background: #ea580c;
+    }
+
+    .bar-dark {
+      background: linear-gradient(90deg, #3b0764 0%, #ea580c 100%);
+    }
+
+    .policy-card h2 {
+      margin: 0 0 0.65rem;
+      font-size: 1.3rem;
+      color: #111827;
+    }
+
+    .policy-card p {
+      margin: 0;
+      font-size: 1rem;
+      line-height: 1.72;
+      color: #4b5563;
+    }
+
+    .policy-card a {
+      color: #5b21b6;
+      font-weight: 600;
+    }
+
+    .policy-card code {
+      background: #f5f3ff;
+      color: #3b0764;
+      padding: 0.12rem 0.4rem;
+      border-radius: 6px;
+      font-size: 0.92em;
+    }
+
+    @media (max-width: 900px) {
+      .policy-hero-inner,
+      .policy-layout {
+        grid-template-columns: 1fr;
+      }
+
+      .policy-toc {
+        position: static;
+      }
+    }
+  </style>
+</BaseLayout>
