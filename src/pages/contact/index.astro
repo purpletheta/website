@@ -1,4 +1,492 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const siteUrl = Astro.site ? Astro.site.toString().replace(/\/$/, '') : 'https://purpletheta.com';
+const pageUrl = `${siteUrl}/contact/`;
+const contactEmail = 'theta.purple@gmail.com';
+
+const mailtoGeneral = `mailto:${contactEmail}?subject=${encodeURIComponent(
+  'General Enquiry — PurpleTheta'
+)}&body=${encodeURIComponent(
+  'Hi PurpleTheta team,\n\nI would like to share an enquiry regarding:\n\n'
+)}`;
+
+const mailtoClasses = `mailto:${contactEmail}?subject=${encodeURIComponent(
+  'Class 8–10 Mathematics & Learning Enquiry'
+)}`;
+
+const mailtoBooks = `mailto:${contactEmail}?subject=${encodeURIComponent(
+  'Books & Editorial Enquiry — PurpleTheta'
+)}`;
+
+const channels = [
+  {
+    name: 'General Enquiry',
+    detail: contactEmail,
+    description: 'Questions about PurpleTheta, feedback on lessons, or general collaboration.',
+    href: mailtoGeneral,
+    cta: 'Email General Enquiry',
+    accent: 'purple',
+  },
+  {
+    name: 'Classes & Learning',
+    detail: 'Pre-filled subject',
+    description: 'Ask about Class 8–10 math topics, guides, or future interactive sessions.',
+    href: mailtoClasses,
+    cta: 'Ask About Learning',
+    accent: 'orange',
+  },
+  {
+    name: 'Books & Media',
+    detail: 'Pre-filled subject',
+    description: 'Reader notes, wildlife/educational titles, and editorial enquiries.',
+    href: mailtoBooks,
+    cta: 'Send Book Note',
+    accent: 'dark',
+  },
+];
+
+const contactPageSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'ContactPage',
+  name: 'Contact PurpleTheta',
+  description:
+    'Get in touch with PurpleTheta for general enquiries, Class 8–10 mathematics resources, books, and community updates.',
+  url: pageUrl,
+  mainEntity: {
+    '@type': 'Organization',
+    name: 'PurpleTheta',
+    url: siteUrl,
+    email: contactEmail,
+    sameAs: [
+      'https://www.youtube.com/channel/UCzT_x9guQY6WscpcVbTlAjg',
+      'https://www.facebook.com/profile.php?id=61577956716177',
+    ],
+  },
+};
 ---
-<BaseLayout title="Contact" description="Contact PurpleTheta with questions, suggestions or feedback."><section class="page-hero"><div class="wrap page-heading"><p class="eyebrow">Get in touch</p><h1>Contact</h1><p>Have a question, suggestion, correction or idea for PurpleTheta? We'd be happy to hear from you.</p></div></section><section class="section"><div class="wrap content-wrap prose"><h2>Write to us</h2><p>For feedback, collaboration, learning enquiries or book-related questions, please use the contact form linked here once it is set up.</p><div class="empty-note">Contact form link not configured yet. Add your Google Form URL to this page when you're ready.</div></div></section></BaseLayout>
+
+<BaseLayout
+  title="Contact PurpleTheta"
+  description="Get in touch with PurpleTheta for general enquiries, Class 8–10 mathematics resources, books, and community updates."
+>
+  <script type="application/ld+json" set:html={JSON.stringify(contactPageSchema)} />
+
+  <!-- Hero -->
+  <section class="contact-hero">
+    <div class="wrap contact-hero-inner">
+      <div>
+        <span class="hero-badge">Contact</span>
+        <h1>Start a conversation<br /><span class="accent-text">with PurpleTheta.</span></h1>
+        <p class="hero-lead">
+          Have a question about a math concept, a blog post, a book, or a future workshop? Direct
+          email is the fastest way to reach us while we finalize our Google Form.
+        </p>
+      </div>
+
+      <aside class="quick-email-card">
+        <p class="card-kicker">Direct Inbox</p>
+        <a href={mailtoGeneral} class="email-link">{contactEmail}</a>
+        <p class="email-note">
+          Opens your mail app with a <strong>General Enquiry</strong> subject already filled in.
+        </p>
+        <button type="button" class="copy-btn" data-copy-email={contactEmail}>
+          Copy email address
+        </button>
+        <span class="copy-status" aria-live="polite"></span>
+      </aside>
+    </div>
+  </section>
+
+  <!-- Direct Email Channels -->
+  <section class="contact-band">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="section-label">Direct Email</p>
+        <h2>Choose the topic that fits best</h2>
+      </div>
+
+      <div class="channel-grid">
+        {channels.map((item) => (
+          <article class="channel-card">
+            <div class={`top-bar bar-${item.accent}`}></div>
+            <span class="channel-meta">{item.detail}</span>
+            <h3>{item.name}</h3>
+            <p>{item.description}</p>
+            <a href={item.href} class="channel-cta">
+              {item.cta} →
+            </a>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Google Form Parallel Track + Social Follow -->
+  <section class="contact-band band-tinted">
+    <div class="wrap split-grid">
+      <div class="form-panel">
+        <p class="section-label">Structured Form (In Progress)</p>
+        <h2>Google Form coming alongside email</h2>
+        <p>
+          We are setting up a Google Form in parallel so you can submit structured questions,
+          topic requests, or class interest without leaving a checklist behind. Until the embed is
+          live, use the direct email buttons above.
+        </p>
+        <!-- Drop your Google Form iframe here once ready:
+        <iframe src="https://docs.google.com/forms/d/e/YOUR_FORM_ID/viewform?embedded=true" width="100%" height="640" frameborder="0">Loading…</iframe>
+        -->
+      </div>
+
+      <div class="social-panel">
+        <p class="section-label">Follow & Subscribe</p>
+        <h2>Stay in the loop</h2>
+        <p>
+          Watch chapter explainers, catch new posts, and follow along as PurpleTheta grows.
+        </p>
+
+        <div class="social-list">
+          <a
+            href="https://www.youtube.com/channel/UCzT_x9guQY6WscpcVbTlAjg"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="social-card"
+          >
+            <img
+              src="/images/social/youtube.svg"
+              alt="YouTube"
+              class="social-img"
+              width="48"
+              height="48"
+              loading="lazy"
+            />
+            <div>
+              <strong>YouTube</strong>
+              <span>Subscribe for math videos & explainers</span>
+            </div>
+          </a>
+
+          <a
+            href="https://www.facebook.com/profile.php?id=61577956716177"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="social-card"
+          >
+            <img
+              src="/images/social/facebook.svg"
+              alt="Facebook"
+              class="social-img"
+              width="48"
+              height="48"
+              loading="lazy"
+            />
+            <div>
+              <strong>Facebook</strong>
+              <span>Follow for updates, notes & posts</span>
+            </div>
+          </a>
+        </div>
+        </div>
+    </div>
+  </section>
+
+  <script>
+    const copyBtn = document.querySelector('[data-copy-email]');
+    const statusEl = document.querySelector('.copy-status');
+    if (copyBtn && statusEl) {
+      copyBtn.addEventListener('click', async () => {
+        const email = copyBtn.getAttribute('data-copy-email') || '';
+        try {
+          await navigator.clipboard.writeText(email);
+          statusEl.textContent = 'Copied to clipboard.';
+        } catch {
+          statusEl.textContent = 'Select the email above to copy.';
+        }
+      });
+    }
+  </script>
+
+  <style>
+    .contact-band {
+      padding: 4rem 0;
+    }
+
+    .band-tinted {
+      background: linear-gradient(180deg, #faf8ff 0%, #f5f3ff 100%);
+      border-top: 1px solid rgba(91, 33, 182, 0.08);
+    }
+
+    .section-label {
+      display: inline-block;
+      margin: 0 0 0.55rem;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #ea580c;
+    }
+
+    .section-head {
+      margin-bottom: 2rem;
+    }
+
+    .section-head h2,
+    .form-panel h2,
+    .social-panel h2 {
+      margin: 0;
+      font-size: clamp(1.65rem, 2.8vw, 2.2rem);
+      line-height: 1.18;
+      color: #18181b;
+    }
+
+    .contact-hero {
+      padding: 4.25rem 0 3.75rem;
+      background: radial-gradient(circle at 85% 20%, rgba(234, 88, 12, 0.1), transparent 42%),
+        radial-gradient(circle at 12% 10%, rgba(91, 33, 182, 0.1), transparent 48%),
+        #ffffff;
+      border-bottom: 1px solid rgba(91, 33, 182, 0.1);
+    }
+
+    .contact-hero-inner {
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: 2.5rem;
+      align-items: center;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      padding: 0.35rem 0.9rem;
+      border-radius: 999px;
+      background: #f5f3ff;
+      color: #5b21b6;
+      border: 1px solid rgba(91, 33, 182, 0.2);
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin-bottom: 1.1rem;
+    }
+
+    .contact-hero h1 {
+      margin: 0;
+      font-size: clamp(2.3rem, 4.6vw, 3.6rem);
+      line-height: 1.08;
+      letter-spacing: -0.02em;
+      color: #111827;
+    }
+
+    .accent-text {
+      color: #5b21b6;
+    }
+
+    .hero-lead {
+      margin: 1.15rem 0 0;
+      max-width: 560px;
+      font-size: 1.08rem;
+      line-height: 1.65;
+      color: #4b5563;
+    }
+
+    .quick-email-card {
+      padding: 2rem;
+      border-radius: 20px;
+      background: linear-gradient(135deg, #3b0764 0%, #5b21b6 100%);
+      color: #ffffff;
+      box-shadow: 0 18px 40px rgba(59, 7, 100, 0.2);
+    }
+
+    .card-kicker {
+      margin: 0 0 0.4rem;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: #fdba74;
+    }
+
+    .email-link {
+      display: inline-block;
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: #ffffff;
+      text-decoration: underline;
+      text-underline-offset: 4px;
+      word-break: break-word;
+    }
+
+    .email-note {
+      margin: 0.85rem 0 1.25rem;
+      font-size: 0.92rem;
+      line-height: 1.55;
+      color: #ede9fe;
+    }
+
+    .copy-btn {
+      padding: 0.65rem 1.15rem;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      background: rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 0.88rem;
+      cursor: pointer;
+    }
+
+    .copy-btn:hover {
+      background: #ea580c;
+      border-color: #ea580c;
+    }
+
+    .copy-status {
+      display: block;
+      margin-top: 0.6rem;
+      min-height: 1.1rem;
+      font-size: 0.85rem;
+      color: #fed7aa;
+    }
+
+    .channel-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.5rem;
+    }
+
+    .channel-card {
+      position: relative;
+      padding: 1.85rem;
+      border-radius: 18px;
+      background: #ffffff;
+      border: 1px solid rgba(91, 33, 182, 0.12);
+      box-shadow: 0 10px 28px rgba(17, 24, 39, 0.04);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .top-bar {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+    }
+
+    .bar-purple {
+      background: #5b21b6;
+    }
+
+    .bar-orange {
+      background: #ea580c;
+    }
+
+    .bar-dark {
+      background: linear-gradient(90deg, #3b0764 0%, #ea580c 100%);
+    }
+
+    .channel-meta {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: #6b7280;
+      margin-bottom: 0.45rem;
+    }
+
+    .channel-card h3 {
+      margin: 0 0 0.6rem;
+      font-size: 1.25rem;
+      color: #111827;
+    }
+
+    .channel-card p {
+      margin: 0 0 1.25rem;
+      font-size: 0.96rem;
+      line-height: 1.6;
+      color: #4b5563;
+      flex: 1;
+    }
+
+    .channel-cta {
+      font-weight: 700;
+      color: #5b21b6;
+      text-decoration: none;
+    }
+
+    .channel-cta:hover {
+      color: #ea580c;
+    }
+
+    .split-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 2.5rem;
+      align-items: start;
+    }
+
+    .form-panel,
+    .social-panel {
+      padding: 2rem;
+      border-radius: 20px;
+      background: #ffffff;
+      border: 1px solid rgba(91, 33, 182, 0.12);
+    }
+
+    .form-panel p,
+    .social-panel > p {
+      margin: 0.85rem 0 0;
+      line-height: 1.65;
+      color: #4b5563;
+    }
+
+    .social-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.9rem;
+      margin-top: 1.35rem;
+    }
+
+    .social-card {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      padding: 1rem 1.15rem;
+      border-radius: 14px;
+      border: 1px solid rgba(91, 33, 182, 0.16);
+      text-decoration: none;
+      color: #111827;
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+
+    .social-card:hover {
+      transform: translateY(-2px);
+      border-color: #5b21b6;
+    }
+
+    .social-card strong {
+      display: block;
+      font-size: 1rem;
+    }
+
+    .social-card span {
+      display: block;
+      font-size: 0.88rem;
+      color: #4b5563;
+    }
+
+    .social-img {
+      width: 48px;
+      height: 48px;
+      object-fit: contain;
+      flex-shrink: 0;
+      display: block;
+      border-radius: 10px;
+    }
+
+    @media (max-width: 900px) {
+      .contact-hero-inner,
+      .channel-grid,
+      .split-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</BaseLayout>
