@@ -181,7 +181,7 @@ Of course, there is no guarantee that every group of 23 people will have a match
 
 That is what makes probability so fascinating. It tells us what is likely to happen, not what must happen.
 
-> Key Takeaway
+> **Key Takeaway:** 
 > The Birthday Paradox teaches us that probability is not always as intuitive as it seems. Even though a year has 365 days, a group of just 23 people has a 50.7% chance of containing at least one pair with the same birthday. The secret lies in the number of possible pairs, which grows much faster than we might expect. Sometimes, a small group can create a surprisingly large number of possibilities!
 
 ## What can we learn from this?
