@@ -218,7 +218,6 @@ const aboutPageSchema = {
       letter-spacing: 0.1em;
       text-transform: uppercase;
       color: #ea580c;
-      white-space: nowrap;
     }
 
     .section-head {
@@ -247,7 +246,6 @@ const aboutPageSchema = {
       font-size: clamp(1.85rem, 3vw, 2.45rem);
       line-height: 1.15;
       color: #18181b;
-      white-space: nowrap;
     }
 
     .section-sub {
@@ -627,6 +625,7 @@ const aboutPageSchema = {
     }
 
     /* Responsive */
+
     @media (max-width: 900px) {
       .about-hero-inner,
       .mission-grid,
@@ -636,12 +635,10 @@ const aboutPageSchema = {
         grid-template-columns: 1fr;
       }
 
-      @media (max-width: 600px) {
-      .section-head-center .section-label,
-      .section-head-center h2 {
+      .section-head h2,
+      .section-label {
         white-space: normal;
       }
-    }
 
       .about-hero-visual {
         display: none;
@@ -655,6 +652,13 @@ const aboutPageSchema = {
 
       .portrait-media {
         height: 320px;
+      }
+    }
+
+      @media (max-width: 600px) {
+      .section-head-center .section-label,
+      .section-head-center h2 {
+        white-space: normal;
       }
     }
   </style>
