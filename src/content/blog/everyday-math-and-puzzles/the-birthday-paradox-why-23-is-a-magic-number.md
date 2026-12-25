@@ -7,8 +7,8 @@ author: "Pradeep Kumar"
 authorRole: "Educator"
 authorImage: "/images/authors/pradeep.jpg"
 # Optional: Uncomment the lines below once you upload an image or short video!
-# heroImage: "/images/blog/technology-and-ai/how-ai-turns-words-into-answers.jpg"
-# heroAlt: "How AI Turns Words Into Answers"
+heroImage: "/images/blog/everyday-math-and-puzzles/the-birthday-mystery.jpg"
+heroAlt: "A group of 23 students discovering that two classmates share the same birthday."
 # youtubeUrl: "https://youtu.be/zwvhzBd_zoM?si=J6Orpv17cFWVV_1t"
 tags: ["Probability", "Mathematical Puzzles", "Number Patterns"]
 ---
@@ -73,6 +73,12 @@ Here is how the number grows:
 Notice something interesting? Adding just a few people creates many more opportunities for birthdays to match.
 
 This is the first big clue behind the paradox.
+
+<!-- 16x9 aspect ratio image -->
+<figure class="blog-feature-figure is-wide">
+  <img src="/images/blog/everyday-math-and-puzzles/the-power-of-253-pairs.jpg" alt="Twenty-three people represented by dots with connecting lines showing 253 possible pairs." />
+  <figcaption>A visual explanation of why 23 people create so many opportunities for matching birthdays.</figcaption>
+</figure>
 
 ### Let's understand the mathematics
 
