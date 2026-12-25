@@ -4,7 +4,6 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 const siteUrl = Astro.site ? Astro.site.toString().replace(/\/$/, '') : 'https://purpletheta.com';
 const pageUrl = `${siteUrl}/about/`;
 
-// Update these image paths once your photos are uploaded to /public/images/
 const team = [
   {
     name: 'Pradeep Kumar',
@@ -50,138 +49,594 @@ const aboutPageSchema = {
 >
   <script type="application/ld+json" set:html={JSON.stringify(aboutPageSchema)} />
 
-  <section class="page-hero">
-    <div class="wrap page-heading">
-      <p class="eyebrow">About PurpleTheta</p>
-      <h1>Learning should make<br />you curious.</h1>
-      <p>
-        PurpleTheta is an independent educational platform built to make mathematics approachable,
-        strengthen analytical thinking, and connect classroom concepts to everyday life.
-      </p>
+  <!-- Hero -->
+  <section class="about-hero">
+    <div class="wrap about-hero-inner">
+      <div class="about-hero-copy">
+        <span class="hero-badge">About PurpleTheta</span>
+        <h1>Learning should make<br /><span class="accent-text">you curious.</span></h1>
+        <p class="hero-lead">
+          PurpleTheta is an independent educational platform built to make mathematics approachable,
+          strengthen analytical thinking, and connect classroom concepts to everyday life.
+        </p>
+      </div>
+      <div class="about-hero-visual" aria-hidden="true">
+        <div class="theta-stage">
+          <div class="theta-ring ring-outer"></div>
+          <div class="theta-ring ring-inner"></div>
+          <span class="theta-mark">θ</span>
+        </div>
+      </div>
     </div>
   </section>
 
-  <section class="section about-body-section">
-    <div class="wrap content-wrap prose">
-      <h2>Our mission</h2>
-      <p>
-        At PurpleTheta, our mission is to make learning more meaningful by encouraging curiosity, analytical thinking, and a deeper understanding of the world around us.
-      </p>
+  <!-- Mission Split -->
+  <section class="about-band">
+    <div class="wrap mission-grid">
+      <div class="mission-main">
+        <p class="section-label">Our Mission</p>
+        <h2>Making learning meaningful, curious, and deeply understood.</h2>
+        <p class="mission-copy">
+          At PurpleTheta, our mission is to make learning more meaningful by encouraging curiosity,
+          analytical thinking, and a deeper understanding of the world around us.
+        </p>
+      </div>
+      <aside class="mission-quote-card">
+        <p class="quote-mark">“</p>
+        <p class="quote-text">
+          Our goal is simple: to help learners move beyond remembering answers and develop the
+          confidence to think, question, explore, and understand.
+        </p>
+        <span class="quote-rule"></span>
+        <p class="quote-meta">PurpleTheta Philosophy</p>
+      </aside>
+    </div>
+  </section>
 
-      <h2>What we offer</h2>
-      <p>We believe learning should go beyond memorising formulas, definitions, and textbook concepts. It should help us ask better questions, recognise patterns, solve problems, and make informed decisions.      
-      </p>
-      <p>
-      While mathematics remains at the heart of PurpleTheta, our approach extends beyond conventional classroom learning. We explore how analytical thinking appears in everyday situations — whether shopping, travelling, managing money, or making practical choices. We also explore subjects such as artificial intelligence, science, technology, economics, taxation, and public services, showing how knowledge connects with real life.
-      </p>
-      <p>
-      PurpleTheta is a growing learning initiative. We continuously add new mathematics lessons, educational videos, articles, and thought-provoking explorations to make learning accessible and enjoyable. In the coming years, we also aim to introduce online classes in mathematics and related subjects, creating more opportunities for students to learn, interact, and strengthen their foundations.
-      </P>
-      <p>
-      Our goal is simple: to help learners move beyond remembering answers and develop the confidence to think, question, explore, and understand.
-      </P>
-      <h2>Meet the team</h2>
-      <p>
-        PurpleTheta is built steadily by a small, dedicated team focused on clarity, patience, and
-        practical understanding.
-      </p>
+  <!-- What We Offer (Bento Grid) -->
+  <section class="about-band band-tinted">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="section-label">What We Offer</p>
+        <h2>Beyond formulas and textbook definitions</h2>
+      </div>
 
-      <div class="team-grid">
+      <div class="offer-grid">
+        <article class="offer-card offer-featured">
+          <div class="offer-accent bar-purple"></div>
+          <span class="offer-num">01</span>
+          <h3>Thinking beyond memorization</h3>
+          <p>
+            We believe learning should go beyond memorising formulas, definitions, and textbook
+            concepts. It should help us ask better questions, recognise patterns, solve problems,
+            and make informed decisions.
+          </p>
+        </article>
+
+        <article class="offer-card">
+          <div class="offer-accent bar-orange"></div>
+          <span class="offer-num">02</span>
+          <h3>Mathematics in the real world</h3>
+          <p>
+            While mathematics remains at the heart of PurpleTheta, our approach extends beyond
+            conventional classroom learning. We explore how analytical thinking appears in everyday
+            situations—whether shopping, travelling, managing money, or making practical choices.
+            We also explore subjects such as artificial intelligence, science, technology,
+            economics, taxation, and public services, showing how knowledge connects with real life.
+          </p>
+        </article>
+
+        <article class="offer-card offer-wide">
+          <div class="offer-accent bar-dark"></div>
+          <div class="offer-wide-body">
+            <div>
+              <span class="offer-num">03</span>
+              <h3>A growing learning initiative</h3>
+            </div>
+            <p>
+              PurpleTheta is a growing learning initiative. We continuously add new mathematics
+              lessons, educational videos, articles, and thought-provoking explorations to make
+              learning accessible and enjoyable. In the coming years, we also aim to introduce
+              online classes in mathematics and related subjects, creating more opportunities for
+              students to learn, interact, and strengthen their foundations.
+            </p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Meet the Team (Large Portrait Cards) -->
+  <section class="about-band">
+    <div class="wrap">
+      <div class="section-head section-head-center">
+        <p class="section-label">The People Behind It</p>
+        <h2>Meet the team</h2>
+        <p class="section-sub">
+          PurpleTheta is built steadily by a small, dedicated team focused on clarity, patience, and
+          practical understanding.
+        </p>
+      </div>
+
+      <div class="team-showcase">
         {team.map((member) => (
-          <article class="team-card">
-            <div class="team-avatar">
+          <article class="portrait-card">
+            <div class="portrait-media">
               <img
                 src={member.image}
                 alt={member.name}
+                loading="lazy"
                 onerror="this.style.display='none'; this.nextElementSibling.style.display='grid';"
               />
-              <span class="team-avatar-fallback" style="display: none;">θ</span>
+              <span class="portrait-fallback" style="display: none;">θ</span>
             </div>
-            <div class="team-info">
-              <h3 class="team-name">{member.name}</h3>
-              <p class="team-role">{member.role}</p>
-              <p class="team-bio">{member.bio}</p>
+            <div class="portrait-body">
+              <span class="portrait-role">{member.role}</span>
+              <h3 class="portrait-name">{member.name}</h3>
+              <p class="portrait-bio">{member.bio}</p>
             </div>
           </article>
         ))}
       </div>
+    </div>
+  </section>
 
-      <p>
-        PurpleTheta continues to grow with new lessons, videos, and articles added over time. Thank you for being part of the PurpleTheta journey. There is always something new to learn, and something interesting to discover.
-      </p>
+  <!-- Closing CTA -->
+  <section class="about-cta-band">
+    <div class="wrap about-cta-card">
+      <div>
+        <h2>Thank you for being part of the PurpleTheta journey.</h2>
+        <p>
+          PurpleTheta continues to grow with new lessons, videos, and articles added over time.
+          There is always something new to learn, and something interesting to discover.
+        </p>
+      </div>
+      <div class="cta-actions">
+        <a href="/math/" class="btn-primary">Explore Math</a>
+        <a href="/blog/" class="btn-secondary">Read the Blog</a>
+      </div>
     </div>
   </section>
 
   <style>
-    .team-grid {
+    /* Base tokens */
+    .about-band {
+      padding: 4.5rem 0;
+    }
+
+    .band-tinted {
+      background: linear-gradient(180deg, #faf8ff 0%, #f5f3ff 100%);
+      border-top: 1px solid rgba(91, 33, 182, 0.08);
+      border-bottom: 1px solid rgba(91, 33, 182, 0.08);
+    }
+
+    .section-label {
+      display: inline-block;
+      margin: 0 0 0.65rem;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #ea580c;
+    }
+
+    .section-head {
+      max-width: 680px;
+      margin-bottom: 2.5rem;
+    }
+
+    .section-head-center {
+      margin-left: auto;
+      margin-right: auto;
+      text-align: center;
+    }
+
+    .section-head h2 {
+      margin: 0;
+      font-size: clamp(1.85rem, 3vw, 2.45rem);
+      line-height: 1.15;
+      color: #18181b;
+    }
+
+    .section-sub {
+      margin: 0.85rem 0 0;
+      font-size: 1.05rem;
+      line-height: 1.65;
+      color: #4b5563;
+    }
+
+    /* Hero */
+    .about-hero {
+      padding: 4.5rem 0 4rem;
+      background: radial-gradient(circle at 85% 20%, rgba(234, 88, 12, 0.1), transparent 42%),
+        radial-gradient(circle at 12% 10%, rgba(91, 33, 182, 0.1), transparent 48%),
+        #ffffff;
+      border-bottom: 1px solid rgba(91, 33, 182, 0.1);
+    }
+
+    .about-hero-inner {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 1.5rem;
-      margin: 1.5rem 0 2rem;
+      grid-template-columns: 1.35fr 0.65fr;
+      gap: 3rem;
+      align-items: center;
     }
 
-    .team-card {
-      display: flex;
-      gap: 1rem;
-      align-items: flex-start;
-      padding: 1.25rem;
-      border-radius: 14px;
-      border: 1px solid rgba(91, 33, 182, 0.14);
-      background: rgba(255, 255, 255, 0.75);
-    }
-
-    .team-avatar {
-      width: 68px;
-      height: 68px;
-      border-radius: 50%;
-      overflow: hidden;
-      flex-shrink: 0;
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.35rem 0.9rem;
+      border-radius: 999px;
       background: #f5f3ff;
-      border: 2px solid #5b21b6;
+      color: #5b21b6;
+      border: 1px solid rgba(91, 33, 182, 0.2);
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin-bottom: 1.25rem;
     }
 
-    .team-avatar img {
+    .about-hero h1 {
+      margin: 0;
+      font-size: clamp(2.5rem, 5vw, 4rem);
+      line-height: 1.05;
+      letter-spacing: -0.025em;
+      color: #111827;
+    }
+
+    .accent-text {
+      color: #5b21b6;
+    }
+
+    .hero-lead {
+      margin: 1.35rem 0 0;
+      max-width: 580px;
+      font-size: 1.15rem;
+      line-height: 1.65;
+      color: #4b5563;
+    }
+
+    .about-hero-visual {
+      display: flex;
+      justify-content: center;
+    }
+
+    .theta-stage {
+      position: relative;
+      width: 240px;
+      height: 240px;
+      display: grid;
+      place-items: center;
+    }
+
+    .theta-ring {
+      position: absolute;
+      border-radius: 50%;
+    }
+
+    .ring-outer {
+      inset: 0;
+      border: 2px dashed rgba(91, 33, 182, 0.28);
+    }
+
+    .ring-inner {
+      inset: 28px;
+      background: linear-gradient(145deg, #5b21b6 0%, #3b0764 100%);
+      box-shadow: 0 24px 50px rgba(91, 33, 182, 0.28);
+    }
+
+    .theta-mark {
+      position: relative;
+      z-index: 1;
+      font-size: 6.5rem;
+      font-weight: 800;
+      line-height: 1;
+      background: linear-gradient(180deg, #fb923c 0%, #f59e0b 48%, #e9d5ff 52%, #ffffff 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      transform: translateY(-4px);
+    }
+
+    /* Mission Split */
+    .mission-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 3rem;
+      align-items: center;
+    }
+
+    .mission-main h2 {
+      margin: 0 0 1rem;
+      font-size: clamp(1.75rem, 2.8vw, 2.3rem);
+      line-height: 1.2;
+      color: #18181b;
+    }
+
+    .mission-copy {
+      margin: 0;
+      font-size: 1.1rem;
+      line-height: 1.7;
+      color: #374151;
+    }
+
+    .mission-quote-card {
+      padding: 2.25rem;
+      border-radius: 20px;
+      background: linear-gradient(135deg, #3b0764 0%, #5b21b6 100%);
+      color: #ffffff;
+      box-shadow: 0 18px 40px rgba(59, 7, 100, 0.22);
+    }
+
+    .quote-mark {
+      margin: 0;
+      font-size: 3.25rem;
+      line-height: 0.7;
+      color: #fb923c;
+      font-family: Georgia, serif;
+    }
+
+    .quote-text {
+      margin: 0.85rem 0 1.25rem;
+      font-size: 1.12rem;
+      line-height: 1.65;
+      color: #f5f3ff;
+    }
+
+    .quote-rule {
+      display: block;
+      width: 48px;
+      height: 3px;
+      border-radius: 99px;
+      background: #ea580c;
+      margin-bottom: 0.6rem;
+    }
+
+    .quote-meta {
+      margin: 0;
+      font-size: 0.82rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #ddd6fe;
+    }
+
+    /* Bento Offer Grid */
+    .offer-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.5rem;
+    }
+
+    .offer-card {
+      position: relative;
+      padding: 2rem;
+      border-radius: 18px;
+      background: #ffffff;
+      border: 1px solid rgba(91, 33, 182, 0.12);
+      box-shadow: 0 10px 30px rgba(17, 24, 39, 0.04);
+      overflow: hidden;
+    }
+
+    .offer-wide {
+      grid-column: 1 / -1;
+    }
+
+    .offer-wide-body {
+      display: grid;
+      grid-template-columns: 0.8fr 1.2fr;
+      gap: 2rem;
+      align-items: center;
+    }
+
+    .offer-accent {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+    }
+
+    .bar-purple {
+      background: #5b21b6;
+    }
+
+    .bar-orange {
+      background: #ea580c;
+    }
+
+    .bar-dark {
+      background: linear-gradient(90deg, #3b0764 0%, #5b21b6 60%, #ea580c 100%);
+    }
+
+    .offer-num {
+      display: inline-block;
+      margin-bottom: 0.6rem;
+      font-size: 0.85rem;
+      font-weight: 800;
+      color: #5b21b6;
+      opacity: 0.7;
+    }
+
+    .offer-card h3 {
+      margin: 0 0 0.75rem;
+      font-size: 1.35rem;
+      line-height: 1.25;
+      color: #18181b;
+    }
+
+    .offer-card p {
+      margin: 0;
+      font-size: 1rem;
+      line-height: 1.7;
+      color: #4b5563;
+    }
+
+    /* Large Team Portrait Cards */
+    .team-showcase {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 2.25rem;
+      max-width: 980px;
+      margin: 0 auto;
+    }
+
+    .portrait-card {
+      border-radius: 22px;
+      background: #ffffff;
+      border: 1px solid rgba(91, 33, 182, 0.14);
+      overflow: hidden;
+      box-shadow: 0 14px 36px rgba(17, 24, 39, 0.06);
+      transition: transform 0.22s ease, box-shadow 0.22s ease;
+    }
+
+    .portrait-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 22px 46px rgba(91, 33, 182, 0.14);
+    }
+
+    .portrait-media {
+      width: 100%;
+      height: 360px;
+      background: linear-gradient(145deg, #f5f3ff 0%, #ede9fe 100%);
+      overflow: hidden;
+      position: relative;
+    }
+
+    .portrait-media img {
       width: 100%;
       height: 100%;
       object-fit: cover;
+      object-position: top center;
       display: block;
     }
 
-    .team-avatar-fallback {
+    .portrait-fallback {
       width: 100%;
       height: 100%;
       display: grid;
       place-items: center;
+      font-size: 5rem;
+      font-weight: 800;
+      color: #5b21b6;
+    }
+
+    .portrait-body {
+      padding: 1.75rem 2rem 2rem;
+    }
+
+    .portrait-role {
+      display: inline-block;
+      margin-bottom: 0.45rem;
+      font-size: 0.8rem;
       font-weight: 700;
-      font-size: 1.5rem;
-      color: #5b21b6;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: #ea580c;
     }
 
-    .team-name {
+    .portrait-name {
+      margin: 0 0 0.85rem;
+      font-size: 1.55rem;
+      color: #111827;
+    }
+
+    .portrait-bio {
       margin: 0;
-      font-size: 1.1rem;
+      font-size: 0.98rem;
+      line-height: 1.68;
+      color: #4b5563;
     }
 
-    .team-role {
-      margin: 0.15rem 0 0.5rem;
-      font-size: 0.875rem;
-      font-weight: 600;
-      color: #5b21b6;
+    /* Closing CTA */
+    .about-cta-band {
+      padding: 0 0 5rem;
     }
 
-    .team-bio {
+    .about-cta-card {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 2rem;
+      padding: 2.75rem 3rem;
+      border-radius: 24px;
+      background: linear-gradient(135deg, #3b0764 0%, #5b21b6 100%);
+      color: #ffffff;
+    }
+
+    .about-cta-card h2 {
+      margin: 0 0 0.6rem;
+      font-size: clamp(1.5rem, 2.5vw, 2rem);
+      color: #ffffff;
+    }
+
+    .about-cta-card p {
       margin: 0;
-      font-size: 0.92rem;
-      line-height: 1.5;
+      max-width: 560px;
+      font-size: 1rem;
+      line-height: 1.6;
+      color: #e9d5ff;
     }
 
-    .about-body-section {
-      padding-top: 1.5rem;
+    .cta-actions {
+      display: flex;
+      gap: 0.85rem;
+      flex-shrink: 0;
     }
 
-    .about-body-section .prose h2:first-child {
-      margin-top: 0;
+    .btn-primary,
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.8rem 1.4rem;
+      border-radius: 999px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      text-decoration: none;
+      transition: transform 0.15s ease, opacity 0.15s ease;
     }
-    
+
+    .btn-primary {
+      background: #ea580c;
+      color: #ffffff;
+    }
+
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+    }
+
+    .btn-primary:hover,
+    .btn-secondary:hover {
+      transform: translateY(-1px);
+      opacity: 0.95;
+    }
+
+    /* Responsive */
+    @media (max-width: 900px) {
+      .about-hero-inner,
+      .mission-grid,
+      .offer-grid,
+      .offer-wide-body,
+      .team-showcase {
+        grid-template-columns: 1fr;
+      }
+
+      .about-hero-visual {
+        display: none;
+      }
+
+      .about-cta-card {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 2rem;
+      }
+
+      .portrait-media {
+        height: 320px;
+      }
+    }
   </style>
 </BaseLayout>
