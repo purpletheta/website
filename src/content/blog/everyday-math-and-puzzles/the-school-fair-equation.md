@@ -131,7 +131,7 @@ First, remove the brackets:
 
 $400 = 25x − 200 − 10x$
 
-Combine the terms containing x:
+Combine the terms containing $x$:
 
 $400 = 15x − 200$
 
@@ -149,7 +149,7 @@ $x = 40$
 
 And there is our answer!
 
-Aarav, Riya and Kabir need to sell **40** glasses of lemonade to achieve their target profit of **$₹400$**.
+Aarav, Riya and Kabir need to sell **40** glasses of lemonade to achieve their target profit of **₹400**.
 
 ## Step 6: Does the Answer Make Sense?
 
@@ -165,7 +165,7 @@ Let's calculate what happens when they sell 40 glasses.
 | Setup cost | Fixed | ₹200
 | Lemonade preparation cost | 40 × ₹10 | ₹400
 | Total cost | ₹200 + ₹400 | ₹600
-| **Final profit** | **₹1,000 − ₹600** | **₹400**
+| **Final profit** | ₹1,000 − ₹600 | **₹400**
 
 Everything matches!
 
@@ -179,11 +179,11 @@ Riya smiled. *"So we don't have to guess how many glasses to sell. We can calcul
 
 **Let's look at what happened:**
 
-* 1. We identified an unknown quantity — the number of glasses to sell.
-* 2. We represented it using a variable (x).
-* 3. We expressed sales and costs mathematically.
-* 4. We used the relationship between sales, costs and profit to form an equation.
-* 5. We solved the equation and checked whether the answer worked in real life.
+1. We identified an unknown quantity — the number of glasses to sell.
+2. We represented it using a variable (x).
+3. We expressed sales and costs mathematically.
+4. We used the relationship between sales, costs and profit to form an equation.
+5. We solved the equation and checked whether the answer worked in real life.
 
 The important point is that we didn't start with an equation and try to find a story for it.
 
