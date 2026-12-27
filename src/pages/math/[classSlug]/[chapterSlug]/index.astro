@@ -20,12 +20,11 @@ function getShortSlug(id: string) {
   return id.split('/').pop() || id;
 }
 
-// Normalize user-entered blog slugs (strips optional leading "blog/" and trailing slashes)
-function normalizeBlogSlug(input?: string) {
-  return input ? input.trim().replace(/^\/?blog\//, '').replace(/\/+$/, '') : '';
-}
-
 export async function getStaticPaths() {
+  // Normalize user-entered blog slugs (strips optional leading "blog/" and trailing slashes)
+   function normalizeBlogSlug(input?: string) {
+  return input ? input.trim().replace(/^\/?blog\//, '').replace(/\/+$/, '') : '';
+   }
   const chapters = await getCollection('mathChapters', ({ data }) => !data.draft);
   const topics = await getCollection('mathTopics', ({ data }) => !data.draft);
   const books = await getCollection('books', ({ data }) => !data.draft);
