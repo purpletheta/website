@@ -15,7 +15,7 @@ youtubeUrl: "https://www.youtube.com/playlist?list=PLkY1ueL7mPSxCCKycxBHfo1m2PnI
 # downloadLabel: "Download Worksheet (PDF)"
 
 # 4. Related Content (Optional - remove # when linking)
-relatedBlogSlug: "/blog/everyday-math-and-puzzles/linear-equations-real-life-school-fair"
+relatedBlogSlug: "/everyday-math-and-puzzles/linear-equations-real-life-school-fair"
 # relatedBookSlug: "book-slug"
 # ebookUrl: ""
 
