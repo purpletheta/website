@@ -18,7 +18,7 @@ youtubeUrl: "https://youtu.be/zwvhzBd_zoM"
 # downloadLabel: "Download Topic Notes (PDF)"
 
 # 4. Related Content (Optional - uncomment when linking)
-# relatedBlogSlug: "blog-post-slug"
+relatedBlogSlug: "everyday-math-and-puzzles/linear-equations-real-life-school-fair"
 
 # 5. Key Concepts Box (Shown above the lesson)
 keyConcepts:
