@@ -91,7 +91,7 @@ Therefore:
 
 **Total Cost = Setup Cost + Preparation Cost**
 
-**Total Cost $= 200 + 10x**$
+**Total Cost $= 200 + 10x$**
 
 <!-- 16x9 aspect ratio image -->
 <figure class="blog-feature-figure is-wide">
