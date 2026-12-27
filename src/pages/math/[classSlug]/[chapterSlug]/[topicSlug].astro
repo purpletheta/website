@@ -8,14 +8,12 @@ import MathFlashcards from '../../../../components/MathFlashcards.astro';
 import StudyNav, { type NavTab } from '../../../../components/StudyNav.astro';
 import { getCollection, render } from 'astro:content';
 
-// Friendly display names for class URL slugs
 const CLASS_LABELS: Record<string, string> = {
   'class-8': 'Class 8',
   'class-9': 'Class 9',
   'class-10': 'Class 10',
 };
 
-// Extract the last segment from Astro's collection entry id
 function getShortSlug(id: string) {
   return id.split('/').pop() || id;
 }
@@ -26,7 +24,6 @@ export async function getStaticPaths() {
   const books = await getCollection('books', ({ data }) => !data.draft);
   const blogs = await getCollection('blog', ({ data }) => !data.draft);
 
-  // Eagerly load all chapter-wise quiz and flashcard JSON files
   const quizModules = import.meta.glob('/src/data/quizzes/**/*.json', { eager: true });
   const flashcardModules = import.meta.glob('/src/data/flashcards/**/*.json', { eager: true });
 
@@ -73,7 +70,6 @@ export async function getStaticPaths() {
         })
       : undefined;
 
-    // Load parent chapter quiz JSON and filter questions down to this topicSlug
     const quizKey = chapter?.data.quizFile || `${classSlug}/${chapterSlug}`;
     const matchedQuizEntry = Object.entries(quizModules).find(([path]) =>
       path.endsWith(`/${quizKey}.json`)
@@ -86,7 +82,6 @@ export async function getStaticPaths() {
       (q: any) => q.topicSlug === topicSlug
     );
 
-    // Load parent chapter flashcard JSON (or topic override) and filter to this topicSlug
     const flashcardKey =
       topic.data.flashcardsFile || chapter?.data.flashcardsFile || `${classSlug}/${chapterSlug}`;
     const matchedFlashcardEntry = Object.entries(flashcardModules).find(([path]) =>
@@ -139,14 +134,12 @@ const { Content } = await render(topic);
 const classLabel = CLASS_LABELS[topic.data.classSlug] || topic.data.classSlug;
 const chapterTitle = chapter?.data.title || chapterSlug;
 
-// Separate E-Book link from Downloads so the Downloads tab only shows real files
 const ebookHref = relatedBook
   ? `/books/${getShortSlug(relatedBook.id)}/`
   : topic.data.ebookUrl || chapter?.data.ebookUrl || '';
 
 const blogHref = relatedBlog ? `/blog/${getShortSlug(relatedBlog.id)}/` : '';
 
-// Normalize downloads: combine new multi-item `downloads` array with legacy single `downloadUrl`
 const downloadItems = [
   ...(topic.data.downloads || []),
   ...(topic.data.downloadUrl
@@ -190,14 +183,12 @@ function getYouTubeEmbedUrl(rawUrl?: string): { embedUrl: string; isShort: boole
 
 const videoInfo = getYouTubeEmbedUrl(topic.data.youtubeUrl);
 
-// Canonical URL and title passed to StudyNav Share dropdown
 const pageUrl = new URL(
   `/math/${topic.data.classSlug}/${chapterSlug}/${topicSlug}/`,
   Astro.site
 ).toString();
 const pageShareTitle = `${topic.data.title} (${classLabel} Math)`;
 
-// Build auto-hiding tabs in your exact order (empty sections are omitted)
 const tabs: NavTab[] = [
   { id: 'tp-panel-lesson', label: 'Overview' },
   ...(topicQuestions.length > 0 ? [{ id: 'tp-panel-quiz', label: 'Quiz' }] : []),
@@ -231,7 +222,6 @@ const ogImagePath =
       <h1 class="post-title">{topic.data.title}</h1>
       <p class="post-lead">{topic.data.description}</p>
 
-      {/* Light-purple band with auto-hiding underline tabs and Share dropdown */}
       <StudyNav
         tabs={tabs}
         shareUrl={pageUrl}
@@ -243,7 +233,6 @@ const ogImagePath =
 
   <section class="section blog-body-section">
     <div class="wrap content-wrap">
-      {/* OVERVIEW PANEL */}
       <div id="tp-panel-lesson" class="segmented-panel is-active" role="tabpanel">
         {topic.data.heroImage && (
           <figure class="glass-media-frame post-cover-box post-banner-cropped">
@@ -272,4 +261,152 @@ const ogImagePath =
 
         <article class="prose blog-prose clearfix">
           {videoInfo.embedUrl && (
-            <figure class="
+            <figure class="glass-media-frame post-video-float">
+              <div class={videoInfo.isShort ? 'responsive-video-wrap is-short-video' : 'responsive-video-wrap'}>
+                <iframe
+                  src={videoInfo.embedUrl}
+                  title={`Video lesson: ${topic.data.title}`}
+                  loading="lazy"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                  allowfullscreen
+                ></iframe>
+              </div>
+              <figcaption class="media-caption">▶ Video lesson</figcaption>
+            </figure>
+          )}
+
+          <Content />
+        </article>
+      </div>
+
+      {topicQuestions.length > 0 && (
+        <div id="tp-panel-quiz" class="segmented-panel" role="tabpanel" hidden>
+          <MathQuiz
+            quizId={`topic-quiz-${topic.data.classSlug}-${chapterSlug}-${topicSlug}`}
+            title={`Practice Quiz: ${topic.data.title}`}
+            subtitle="Answer 5 questions one at a time, then submit to view your results."
+            questions={topicQuestions}
+            mode="topic"
+            maxQuestions={5}
+          />
+        </div>
+      )}
+
+      {topicCards.length > 0 && (
+        <div id="tp-panel-flashcards" class="segmented-panel" role="tabpanel" hidden>
+          <MathFlashcards
+            deckId={`${topic.data.classSlug}-${chapterSlug}-${topicSlug}`}
+            title={`Flashcards: ${topic.data.title}`}
+            cards={topicCards}
+          />
+        </div>
+      )}
+
+      {downloadItems.length > 0 && (
+        <div id="tp-panel-downloads" class="segmented-panel" role="tabpanel" hidden>
+          <div class="math-related-grid" style="margin-top: 0;">
+            {downloadItems.map((item) => (
+              <div class="glass-media-frame math-related-card">
+                <span class="mini-label">Study Download</span>
+                <h3>{item.title}</h3>
+                {item.description && <p>{item.description}</p>}
+                <a
+                  href={item.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="button"
+                  style="width: fit-content;"
+                >
+                  {item.label || 'Download PDF'} ↗
+                </a>
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
+
+      <nav class="prev-next-bar" aria-label="Topic navigation">
+        {prevTopic ? (
+          <a
+            href={`/math/${topic.data.classSlug}/${chapterSlug}/${getShortSlug(prevTopic.id)}/`}
+            class="prev-next-card"
+          >
+            <span class="prev-next-dir">← Previous Topic</span>
+            <strong>{prevTopic.data.title}</strong>
+          </a>
+        ) : (
+          <a href={`/math/${topic.data.classSlug}/${chapterSlug}/`} class="prev-next-card">
+            <span class="prev-next-dir">← Chapter Overview</span>
+            <strong>{chapterTitle}</strong>
+          </a>
+        )}
+
+        {nextTopic ? (
+          <a
+            href={`/math/${topic.data.classSlug}/${chapterSlug}/${getShortSlug(nextTopic.id)}/`}
+            class="prev-next-card is-next"
+          >
+            <span class="prev-next-dir">Next Topic →</span>
+            <strong>{nextTopic.data.title}</strong>
+          </a>
+        ) : (
+          <a href={`/math/${topic.data.classSlug}/${chapterSlug}/`} class="prev-next-card is-next">
+            <span class="prev-next-dir">Finished Topics · Back to Chapter →</span>
+            <strong>{chapterTitle} Overview</strong>
+          </a>
+        )}
+      </nav>
+    </div>
+  </section>
+
+  <section class="section section-soft">
+    <div class="wrap content-wrap">
+      <div class="section-head" style="margin-bottom: 20px;">
+        <div>
+          <h2>More Topics in {chapterTitle}</h2>
+          <p>Jump directly to any lesson in this chapter.</p>
+        </div>
+        <a href={`/math/${topic.data.classSlug}/${chapterSlug}/`} class="text-link">
+          Chapter overview →
+        </a>
+      </div>
+
+      <ul class="chapter-list" style="background: #fff; border-radius: 12px; border: 1px solid var(--line); padding: 4px 16px;">
+        {siblingTopics.map((sib, idx) => {
+          const sibSlug = getShortSlug(sib.id);
+          const isCurrent = sib.id === topic.id;
+          return (
+            <li>
+              <a
+                href={`/math/${topic.data.classSlug}/${chapterSlug}/${sibSlug}/`}
+                style={isCurrent ? 'color: var(--purple); font-weight: 700;' : ''}
+              >
+                {String(idx + 1).padStart(2, '0')}. {sib.data.title}
+                {isCurrent && ' (Current)'}
+              </a>
+              <span>{isCurrent ? 'Reading now' : 'Read lesson →'}</span>
+            </li>
+          );
+        })}
+      </ul>
+
+      {otherChapters.length > 0 && (
+        <div style="margin-top: 32px;">
+          <strong style="display: block; font-family: 'Manrope', sans-serif; margin-bottom: 12px;">
+            Explore Other {classLabel} Chapters
+          </strong>
+          <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+            {otherChapters.map((other) => (
+              <a
+                href={`/math/${topic.data.classSlug}/${getShortSlug(other.id)}/`}
+                class="share-btn"
+              >
+                Chapter {String(other.data.chapterNumber).padStart(2, '0')}: {other.data.title}
+              </a>
+            ))}
+          </div>
+        </div>
+      )}
+    </div>
+  </section>
+</BaseLayout>
