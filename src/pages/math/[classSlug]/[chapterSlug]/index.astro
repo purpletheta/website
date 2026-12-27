@@ -20,6 +20,11 @@ function getShortSlug(id: string) {
   return id.split('/').pop() || id;
 }
 
+// Normalize user-entered blog slugs (strips optional leading "blog/" and trailing slashes)
+function normalizeBlogSlug(input?: string) {
+  return input ? input.trim().replace(/^\/?blog\//, '').replace(/\/+$/, '') : '';
+}
+
 export async function getStaticPaths() {
   const chapters = await getCollection('mathChapters', ({ data }) => !data.draft);
   const topics = await getCollection('mathTopics', ({ data }) => !data.draft);
@@ -47,8 +52,16 @@ export async function getStaticPaths() {
     const relatedBook = chapter.data.relatedBookSlug
       ? books.find((b) => b.id === chapter.data.relatedBookSlug)
       : undefined;
-    const relatedBlog = chapter.data.relatedBlogSlug
-      ? blogs.find((b) => b.id === chapter.data.relatedBlogSlug)
+
+    const rawBlogSlug = normalizeBlogSlug(chapter.data.relatedBlogSlug);
+    const shortBlogSlug = rawBlogSlug ? getShortSlug(rawBlogSlug) : '';
+    const relatedBlog = rawBlogSlug
+      ? blogs.find(
+          (b) =>
+            b.id === rawBlogSlug ||
+            b.id.endsWith(`/${rawBlogSlug}`) ||
+            getShortSlug(b.id) === shortBlogSlug
+        )
       : undefined;
 
     // Load chapter quiz JSON (uses quizFile override if set, otherwise class/chapter)
@@ -114,7 +127,8 @@ const downloadItems = [
     : []),
 ];
 
-const bookHref = relatedBook ? `/books/${relatedBook.id}/` : chapter.data.ebookUrl || '';
+const bookHref = relatedBook ? `/books/${getShortSlug(relatedBook.id)}/` : chapter.data.ebookUrl || '';
+const blogHref = relatedBlog ? `/blog/${getShortSlug(relatedBlog.id)}/` : '';
 
 // Reuse thumbnails from public/images/videos/ first, then heroImage fallback
 const playlistThumb =
@@ -150,9 +164,7 @@ const tabs: NavTab[] = [
   ...(chapterCards.length > 0 ? [{ id: 'ch-panel-flashcards', label: 'Flashcards' }] : []),
   ...(downloadItems.length > 0 ? [{ id: 'ch-panel-downloads', label: 'Downloads' }] : []),
   ...(bookHref ? [{ id: 'ch-link-ebook', label: 'E-Book', href: bookHref }] : []),
-  ...(relatedBlog
-    ? [{ id: 'ch-link-article', label: 'Article', href: `/blog/${relatedBlog.id}/` }]
-    : []),
+  ...(blogHref ? [{ id: 'ch-link-article', label: 'Article', href: blogHref }] : []),
 ];
 
 const ogImagePath =
