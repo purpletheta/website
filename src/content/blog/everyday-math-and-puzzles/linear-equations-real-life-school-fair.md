@@ -1,5 +1,5 @@
 ---
-title: "The School Fair Equation: Can Maths Help You Make a Profit?r"
+title: "The School Fair Equation: Can Maths Help You Make a Profit?"
 description: "Discover how Class 8 students can use linear equations to calculate profit in a school fair lemonade business. A practical, step-by-step maths example."
 category: "Everyday Math & Puzzles"
 pubDate: 2026-12-27
