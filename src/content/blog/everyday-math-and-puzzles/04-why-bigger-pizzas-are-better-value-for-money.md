@@ -35,7 +35,9 @@ Before comparing pizza sizes, let's remember something we learn in mathematics.
 A pizza is approximately circular, and the area of a circle is calculated using this formula:
 
 **Area = π × Radius × Radius**
+
 Or,
+
 **A = πr²**
 
 Here:
@@ -53,7 +55,7 @@ One important thing to notice is that the radius is multiplied by itself. This m
 Let's go back to our two pizzas.
 
 | Particulars | Pizza A | Pizza B |
-| -------- | ------- |
+| -------- | ------- | ------- |
 | Diameter | 10 inches  | 14 inches |
 | Radius | 5 inches | 7 inches |
 | Price | ₹200 | ₹300 |
