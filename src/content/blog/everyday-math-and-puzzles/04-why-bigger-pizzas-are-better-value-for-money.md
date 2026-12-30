@@ -1,201 +1,156 @@
 ---
-title: "The Birthday Paradox: Why 23 Is a Magic Number"
-description: "What if just 23 people in a room could make it more likely than not that two share a birthday? Discover the surprising mathematics behind this famous probability puzzle."
+title: "Why Bigger Pizzas Are Better Value for Money"
+description: "Does a bigger pizza really give you more food for your money? Discover the surprising mathematics of pizza sizes, circles and value for money!"
 category: "Everyday Math & Puzzles"
-pubDate: 2026-12-25
+pubDate: 2026-12-30
 author: "Pradeep Kumar"
 authorRole: "Educator"
 authorImage: "/images/authors/pradeep.jpg"
 # Optional: Uncomment the lines below once you upload an image or short video!
-heroImage: "/images/blog/everyday-math-and-puzzles/the-birthday-mystery.jpg"
-heroAlt: "A group of 23 students discovering that two classmates share the same birthday."
+# heroImage: "/images/blog/everyday-math-and-puzzles/the-birthday-mystery.jpg"
+# heroAlt: "A group of 23 students discovering that two classmates share the same birthday."
 # youtubeUrl: "https://youtu.be/zwvhzBd_zoM?si=J6Orpv17cFWVV_1t"
-tags: ["Probability", "Mathematical Puzzles", "Number Patterns"]
+tags: ["Pizza mathematics", "Area of a circle", "Value for money"]
 ---
 
-## A surprising question
+## Why Does a Bigger Pizza Give You More for Your Money?
 
-Imagine you are sitting in a classroom with 22 other students. There are 23 people in total.
+Imagine you are ordering pizza for your family or friends. You have two choices:
 
-What do you think is the chance that at least two people in the room celebrate their birthday on the same date?
+* A 10-inch pizza costing ₹200
+* A 14-inch pizza costing ₹300.
 
-* 50%?
-* 20%?
-* 35%?
-* More than 50%?
+Which one would you choose?
 
-Most people guess a fairly small number. After all, there are 365 days in a year, so surely we need a much bigger group to find two people with the same birthday!
+At first glance, the smaller pizza looks cheaper. After all, it costs ₹100 less. But what if we told you that the bigger pizza actually gives you considerably more food for every rupee you spend?
 
-But here is the surprise: **The probability is approximately 50.7%.**
+The secret lies in mathematics!
 
-That means you are actually more likely than not to find at least two people with the same birthday in a group of just 23 people.
+Let's understand why a bigger pizza often offers better value for money using a simple concept from geometry: **the area of a circle.**
 
-Welcome to the Birthday Paradox!
+### A Pizza Is a Circle!
 
-### Why is it called a paradox?
+Before comparing pizza sizes, let's remember something we learn in mathematics.
 
-A paradox is something that seems strange or goes against what we normally expect.
+A pizza is approximately circular, and the area of a circle is calculated using this formula:
 
-The Birthday Paradox does exactly that. Our natural instinct tells us that 23 people are too few to have a good chance of sharing a birthday when there are 365 possible dates.
+**Area = π × Radius × Radius**
+Or,
+**A = πr²**
 
-But there is one important detail we often overlook.
+Here:
 
-We are not checking whether everyone has the same birthday. We are checking whether **any two people in the group have the same birthday.**
+* A = Area of the circle
+* π (Pi) = Approximately 3.14
+* r = Radius of the circle
 
-These are two very different things!
+The radius is the distance from the centre of the pizza to its outer edge.
 
-Think about it. With 23 people, we can compare the birthdays of person 1 with person 2, person 1 with person 3, person 2 with person 3, and so on.
+One important thing to notice is that the radius is multiplied by itself. This means that when the radius increases, the area increases much faster than you might expect!
 
-As the group grows, the number of possible pairs increases very quickly.
+### Let's Compare Two Pizzas
 
-### The secret is in the number of pairs
+Let's go back to our two pizzas.
 
-Let's break it down.
-
-* If there are 2 people, there is only 1 possible pair.
-* If there are 3 people, there are 3 possible pairs.
-* If there are 4 people, there are 6 possible pairs.
-* And with 23 people, there are 253 possible pairs!
-
-Here is how the number grows:
-
-| Number of people | Possible pairs |
+| Particulars | Pizza A | Pizza B |
 | -------- | ------- |
-| 2 | 1 |
-| 3 | 3 |
-| 4 | 6 |
-| 5 | 10 |
-| 10 | 45 |
-| 15 | 105 |
-| 20 | 190 |
-| 23 | 253 |
+| Diameter | 10 inches  | 14 inches |
+| Radius | 5 inches | 7 inches |
+| Price | ₹200 | ₹300 |
 
-Notice something interesting? Adding just a few people creates many more opportunities for birthdays to match.
+Now, let's calculate how much pizza we actually get.
 
-This is the first big clue behind the paradox.
+**Pizza A: 10-inch pizza**
 
-<!-- 16x9 aspect ratio image -->
-<figure class="blog-feature-figure is-wide">
-  <img src="/images/blog/everyday-math-and-puzzles/the-power-of-253-pairs.jpg" alt="Twenty-three people represented by dots with connecting lines showing 253 possible pairs." />
-  <figcaption>A visual explanation of why 23 people create so many opportunities for matching birthdays.</figcaption>
-</figure>
+Area = π × 5 × 5
+Area = 3.14 × 25
+Area = **78.5 square inches**
 
-### Let's understand the mathematics
+**Pizza B: 14-inch pizza**
 
-We could try to calculate the probability of finding a matching birthday directly. But that becomes complicated because there are so many possible pairs.
+Area = π × 7 × 7
+Area = 3.14 × 7 × 7
+Area = **153.86 square inches**
 
-There is a much easier way.
+Look at the difference!
 
-Instead of asking, "What is the chance that two people have the same birthday?", let's ask the opposite:
+The 14-inch pizza gives us approximately 154 square inches of pizza, while the 10-inch pizza gives us only 78.5 square inches.
 
-**What is the chance that nobody shares a birthday?**
+Even though the bigger pizza is only 40% wider in diameter, it provides almost 96% more pizza!
 
-We can then subtract that probability from 100%.
+That's quite a difference!
 
-Let's see how it works.
+### Which Pizza Gives You More for Your Money?
 
-**Step 1: The first person**
+Now comes the interesting part. We need to compare the amount of pizza we get for every rupee spent.
 
-The first person can have a birthday on any of the 365 days.
+Let's calculate the area per rupee.
 
-So, the probability is:
+**Pizza A:**
+78.5 ÷ 200 = 0.3925 square inches per rupee.
 
-365 out of 365, or 100%.
+**Pizza B:**
+153.86 ÷ 300 = 0.5129 square inches per rupee.
 
-**Step 2: The second person**
+This means:
 
-For nobody to share a birthday, the second person must have a birthday different from the first person.
+* Pizza A gives approximately 0.39 square inches per rupee.
+* Pizza B gives approximately 0.51 square inches per rupee.
 
-That leaves 364 possible days out of 365.
+The bigger pizza provides approximately **31% more pizza for every rupee spent!**
 
-Probability = 364/365.
+So, although Pizza B costs more, it is actually the better deal.
 
-**Step 3: The third person**
+### Why Does This Happen?
 
-Now two dates are already occupied.
+The answer is hidden in the geometry of circles.
 
-The third person must have a birthday on one of the remaining 363 days.
+When the diameter of a pizza increases, its radius also increases. But because the area formula contains radius multiplied by radius (r²), the area grows much faster than the diameter.
 
-Probability = 363/365.
+For example:
 
-**Step 4: Keep going!**
+* If you double the diameter, you get four times the area.
+* If you triple the diameter, you get nine times the area.
+* If you increase the diameter by 50%, the area increases by 125%.
 
-Every new person must have a birthday different from everyone who came before.
+This is why a slightly bigger pizza can give you significantly more food!
 
-By the time we reach the 23rd person, there are only 343 available dates left.
+### Try This Mathematical Challenge!
 
-To find the probability that all 23 birthdays are different, we multiply all these probabilities:
+Now it's your turn to think like a mathematician.
 
-Probability of no matching birthdays = (365 ÷ 365) × (364 ÷ 365) × (363 ÷ 365) × ... × (343 ÷ 365)
+Imagine a pizza shop offers you these two options:
 
-The answer is approximately 49.27%.
+* **Pizza X:** 8 inches in diameter for ₹160.
+* **Pizza Y:** 12 inches in diameter for ₹240.
 
-But remember, we wanted to find the probability of at least two people sharing a birthday.
+Which pizza gives you better value for money?
 
-Therefore: Probability of at least one matching birthday = 100% − 49.27% = 50.73%
+Pause for a moment and try calculating the area of both pizzas.
 
-And that is how 23 becomes the magic number!
+### Where Else Can We Use This Mathematics?
 
-*Note: We are assuming a 365-day year, ignoring leap years, and treating every birthday as equally likely. These assumptions make the mathematics easier to understand.*
+The interesting thing about mathematics is that it doesn't stay inside textbooks.
 
-**How quickly does the probability grow?**
+The same concept can help us make decisions in everyday life.
 
-The most interesting part is how quickly the probability increases as more people join the group.
+For example:
 
-Look at these numbers:
+* Buying cakes: Comparing the size and price of cakes can help you identify which one offers more for your money.
+* Choosing round tables: Understanding the area of a circle helps when selecting furniture for a particular space.
+* Planning gardens: Calculating circular areas helps estimate how much land is available for planting.
+* Comparing products: Understanding size, quantity and price helps us make better purchasing decisions.
 
-| Number of people | Chance of a shared birthday |
-| -------- | ------- |
-| 10 | 11.7% |
-| 20 | 41.1% |
-| 22 | 47.6% |
-| **23** | **50.7%** |
-| 30 | 70.6% |
-| 40 | 89.1% |
-| 50 | 97.0% |
-
-Just imagine: with 50 people in a room, there is approximately a 97% chance that at least two people share a birthday!
-
-That is quite remarkable when you consider that we have only used a small fraction of the 365 available dates.
-
-### But what if I want someone to share MY birthday?
-
-Here is another interesting twist.
-
-The Birthday Paradox asks whether any two people in a group share a birthday. It does not ask whether someone shares your particular birthday.
-
-If you want to find another person who was born on your birthday, the probability is much lower.
-
-Why?
-
-Because now we are looking for a match with just one specific date rather than comparing every possible pair of people.
-
-This is an important difference, and it explains why the answer to the Birthday Paradox feels so unexpected.
-
-### Try this with your classmates!
-
-You don't have to take our word for it. Try the Birthday Paradox in your own classroom.
-
-Ask 23 classmates to write down their birthdays (day and month only). Compare the dates and see whether you can find a match.
-
-You might be surprised by the result!
-
-Of course, there is no guarantee that every group of 23 people will have a matching birthday. A probability of 50.7% means that if we repeated this experiment many times with different groups of 23 people, approximately 51 out of every 100 groups would have at least one matching pair.
-
-That is what makes probability so fascinating. It tells us what is likely to happen, not what must happen.
+Mathematics helps us look beyond the price tag and understand the actual value of what we are buying.
 
 > **Key Takeaway:** 
-> The Birthday Paradox teaches us that probability is not always as intuitive as it seems. Even though a year has 365 days, a group of just 23 people has a 50.7% chance of containing at least one pair with the same birthday. The secret lies in the number of possible pairs, which grows much faster than we might expect. Sometimes, a small group can create a surprisingly large number of possibilities!
+> Here are five things to remember:
+> 1. The area of a circle is calculated using A = πr².
+> 2. The area of a pizza depends on the square of its radius.
+> 3. A pizza that is 40% bigger in diameter has approximately 96% more area.
+> 4. A higher-priced pizza can offer better value if its area increases proportionately more than its price.
+> 5. Comparing area per rupee is a smarter way to compare the value of different pizza sizes.
 
-## What can we learn from this?
+**Remember:** Bigger doesn't always mean more expensive in terms of value. Sometimes, spending a little more can get you a lot more!
 
-* **Question your intuition:** What seems unlikely at first may become quite probable when we look at the mathematics.
-* **Look for hidden possibilities:** The number of possible pairs matters just as much as the number of people.
-* **Probability is about likelihood:** A 50.7% chance does not guarantee a matching birthday in every group.
-* **Small numbers can create big surprises:** Mathematics often reveals patterns that are difficult to recognise through everyday thinking.
-
----
-
-## Sources & Further Reading
-* [University of Cambridge – Introduction to Probability](https://www.cl.cam.ac.uk/teaching/2324/IntroProb/slides/00-counting.pdf) – A mathematical explanation of the Birthday Paradox.
-* [University of Pittsburgh – The Birthday Problem](https://sites.pitt.edu/~jdnorton/teaching/paradox/chapters/probability_from_independence/probability_from_independence.html#mozTocId614254) – Further exploration of the assumptions and probability calculations.
+*One important mathematical qualification: The conclusion assumes both pizzas have approximately the same thickness, crust proportion and toppings. Actual value can vary depending on these factors and the prices charged.*
