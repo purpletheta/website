@@ -65,13 +65,17 @@ Now, let's calculate how much pizza we actually get.
 **Pizza A: 10-inch pizza**
 
 Area = π × 5 × 5
+
 Area = 3.14 × 25
+
 Area = **78.5 square inches**
 
 **Pizza B: 14-inch pizza**
 
 Area = π × 7 × 7
+
 Area = 3.14 × 7 × 7
+
 Area = **153.86 square inches**
 
 Look at the difference!
