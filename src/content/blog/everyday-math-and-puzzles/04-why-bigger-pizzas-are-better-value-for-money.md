@@ -7,8 +7,8 @@ author: "Pradeep Kumar"
 authorRole: "Educator"
 authorImage: "/images/authors/pradeep.jpg"
 # Optional: Uncomment the lines below once you upload an image or short video!
-# heroImage: "/images/blog/everyday-math-and-puzzles/the-birthday-mystery.jpg"
-# heroAlt: "A group of 23 students discovering that two classmates share the same birthday."
+heroImage: "/images/blog/everyday-math-and-puzzles/04-two-pizzas-of-different-diameters.jpg"
+heroAlt: "Comparing two pizza sizes to show how diameter affects area."
 # youtubeUrl: "https://youtu.be/zwvhzBd_zoM?si=J6Orpv17cFWVV_1t"
 tags: ["Pizza mathematics", "Area of a circle", "Value for money"]
 ---
@@ -85,6 +85,12 @@ The 14-inch pizza gives us approximately 154 square inches of pizza, while the 1
 Even though the bigger pizza is only 40% wider in diameter, it provides almost 96% more pizza!
 
 That's quite a difference!
+
+<!-- 16x9 aspect ratio image -->
+<figure class="blog-feature-figure is-wide">
+  <img src="/images/blog/everyday-math-and-puzzles/04-comparing-the-radius-and-area=of-10-inch-and-14-inch-pizzas.jpg" alt="Comparing the radius and area of 10-inch and 14-inch pizzas." />
+  <figcaption>Illustration showing how pizza area increases with diameter.</figcaption>
+</figure>
 
 ### Which Pizza Gives You More for Your Money?
 
