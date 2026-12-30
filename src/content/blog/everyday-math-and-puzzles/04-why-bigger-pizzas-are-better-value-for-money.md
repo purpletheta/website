@@ -28,7 +28,7 @@ The secret lies in mathematics!
 
 Let's understand why a bigger pizza often offers better value for money using a simple concept from geometry: **the area of a circle.**
 
-### A Pizza Is a Circle!
+### A Pizza is a circle!
 
 Before comparing pizza sizes, let's remember something we learn in mathematics.
 
@@ -48,9 +48,9 @@ Here:
 
 The radius is the distance from the centre of the pizza to its outer edge.
 
-One important thing to notice is that the radius is multiplied by itself. This means that when the radius increases, the area increases much faster than you might expect!
+One important thing to notice is that the radius is multiplied by itself. This means that when the radius increases, the area increases much faster than you might expect.
 
-### Let's Compare Two Pizzas
+### Let's compare two pizzas
 
 Let's go back to our two pizzas.
 
@@ -78,13 +78,13 @@ Area = 3.14 × 7 × 7
 
 Area = **153.86 square inches**
 
-Look at the difference!
+Look at the difference.
 
 The 14-inch pizza gives us approximately 154 square inches of pizza, while the 10-inch pizza gives us only 78.5 square inches.
 
-Even though the bigger pizza is only 40% wider in diameter, it provides almost 96% more pizza!
+Even though the bigger pizza is only 40% wider in diameter, it provides almost 96% more pizza.
 
-That's quite a difference!
+That's quite a difference.
 
 <!-- 16x9 aspect ratio image -->
 <figure class="blog-feature-figure is-wide">
@@ -92,7 +92,7 @@ That's quite a difference!
   <figcaption>Illustration showing how pizza area increases with diameter.</figcaption>
 </figure>
 
-### Which Pizza Gives You More for Your Money?
+### Which pizza gives you more for your money?
 
 Now comes the interesting part. We need to compare the amount of pizza we get for every rupee spent.
 
@@ -109,11 +109,11 @@ This means:
 * Pizza A gives approximately 0.39 square inches per rupee.
 * Pizza B gives approximately 0.51 square inches per rupee.
 
-The bigger pizza provides approximately **31% more pizza for every rupee spent!**
+The bigger pizza provides approximately **31% more pizza for every rupee spent.**
 
 So, although Pizza B costs more, it is actually the better deal.
 
-### Why Does This Happen?
+### Why does this happen?
 
 The answer is hidden in the geometry of circles.
 
@@ -127,7 +127,7 @@ For example:
 
 This is why a slightly bigger pizza can give you significantly more food!
 
-### Try This Mathematical Challenge!
+### Try this mathematical challenge!
 
 Now it's your turn to think like a mathematician.
 
@@ -140,7 +140,7 @@ Which pizza gives you better value for money?
 
 Pause for a moment and try calculating the area of both pizzas.
 
-### Where Else Can We Use This Mathematics?
+### Where else can we use this mathematics?
 
 The interesting thing about mathematics is that it doesn't stay inside textbooks.
 
@@ -163,6 +163,6 @@ Mathematics helps us look beyond the price tag and understand the actual value o
 > 4. A higher-priced pizza can offer better value if its area increases proportionately more than its price.
 > 5. Comparing area per rupee is a smarter way to compare the value of different pizza sizes.
 
-**Remember:** Bigger doesn't always mean more expensive in terms of value. Sometimes, spending a little more can get you a lot more!
+**Remember:** Bigger doesn't always mean more expensive in terms of value. Sometimes, spending a little more can get you a lot more.
 
 *One important mathematical qualification: The conclusion assumes both pizzas have approximately the same thickness, crust proportion and toppings. Actual value can vary depending on these factors and the prices charged.*
