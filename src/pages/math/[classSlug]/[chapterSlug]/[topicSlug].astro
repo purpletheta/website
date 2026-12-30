@@ -8,14 +8,12 @@ import MathFlashcards from '../../../../components/MathFlashcards.astro';
 import StudyNav, { type NavTab } from '../../../../components/StudyNav.astro';
 import { getCollection, render } from 'astro:content';
 
-// Friendly display names for class URL slugs
 const CLASS_LABELS: Record<string, string> = {
   'class-8': 'Class 8',
   'class-9': 'Class 9',
   'class-10': 'Class 10',
 };
 
-// Extract the last segment from Astro's collection entry id
 function getShortSlug(id: string) {
   return id.split('/').pop() || id;
 }
@@ -26,7 +24,6 @@ export async function getStaticPaths() {
   const books = await getCollection('books', ({ data }) => !data.draft);
   const blogs = await getCollection('blog', ({ data }) => !data.draft);
 
-  // Eagerly load all chapter-wise quiz and flashcard JSON files
   const quizModules = import.meta.glob('/src/data/quizzes/**/*.json', { eager: true });
   const flashcardModules = import.meta.glob('/src/data/flashcards/**/*.json', { eager: true });
 
@@ -55,13 +52,24 @@ export async function getStaticPaths() {
       .sort((a, b) => a.data.chapterNumber - b.data.chapterNumber);
 
     const bookSlug = topic.data.relatedBookSlug || chapter?.data.relatedBookSlug;
-    const relatedBook = bookSlug ? books.find((b) => b.id === bookSlug) : undefined;
-
-    const relatedBlog = topic.data.relatedBlogSlug
-      ? blogs.find((b) => b.id === topic.data.relatedBlogSlug)
+    const relatedBook = bookSlug
+      ? books.find((b) => {
+          const bShort = b.id.split('/').pop() || b.id;
+          return b.id === bookSlug || b.id.endsWith(`/${bookSlug}`) || bShort === bookSlug;
+        })
       : undefined;
 
-    // Load parent chapter quiz JSON and filter questions down to this topicSlug
+    const rawBlogSlug = topic.data.relatedBlogSlug
+      ? topic.data.relatedBlogSlug.trim().replace(/^\/?blog\//, '').replace(/\/+$/, '')
+      : '';
+    const shortBlogSlug = rawBlogSlug ? rawBlogSlug.split('/').pop() || rawBlogSlug : '';
+    const relatedBlog = rawBlogSlug
+      ? blogs.find((b) => {
+          const bShort = b.id.split('/').pop() || b.id;
+          return b.id === rawBlogSlug || b.id.endsWith(`/${rawBlogSlug}`) || bShort === shortBlogSlug;
+        })
+      : undefined;
+
     const quizKey = chapter?.data.quizFile || `${classSlug}/${chapterSlug}`;
     const matchedQuizEntry = Object.entries(quizModules).find(([path]) =>
       path.endsWith(`/${quizKey}.json`)
@@ -74,7 +82,6 @@ export async function getStaticPaths() {
       (q: any) => q.topicSlug === topicSlug
     );
 
-    // Load parent chapter flashcard JSON (or topic override) and filter to this topicSlug
     const flashcardKey =
       topic.data.flashcardsFile || chapter?.data.flashcardsFile || `${classSlug}/${chapterSlug}`;
     const matchedFlashcardEntry = Object.entries(flashcardModules).find(([path]) =>
@@ -127,12 +134,12 @@ const { Content } = await render(topic);
 const classLabel = CLASS_LABELS[topic.data.classSlug] || topic.data.classSlug;
 const chapterTitle = chapter?.data.title || chapterSlug;
 
-// Separate E-Book link from Downloads so the Downloads tab only shows real files
 const ebookHref = relatedBook
-  ? `/books/${relatedBook.id}/`
+  ? `/books/${getShortSlug(relatedBook.id)}/`
   : topic.data.ebookUrl || chapter?.data.ebookUrl || '';
 
-// Normalize downloads: combine new multi-item `downloads` array with legacy single `downloadUrl`
+const blogHref = relatedBlog ? `/blog/${getShortSlug(relatedBlog.id)}/` : '';
+
 const downloadItems = [
   ...(topic.data.downloads || []),
   ...(topic.data.downloadUrl
@@ -176,23 +183,19 @@ function getYouTubeEmbedUrl(rawUrl?: string): { embedUrl: string; isShort: boole
 
 const videoInfo = getYouTubeEmbedUrl(topic.data.youtubeUrl);
 
-// Canonical URL and title passed to StudyNav Share dropdown
 const pageUrl = new URL(
   `/math/${topic.data.classSlug}/${chapterSlug}/${topicSlug}/`,
   Astro.site
 ).toString();
 const pageShareTitle = `${topic.data.title} (${classLabel} Math)`;
 
-// Build auto-hiding tabs in your exact order (empty sections are omitted)
 const tabs: NavTab[] = [
   { id: 'tp-panel-lesson', label: 'Overview' },
   ...(topicQuestions.length > 0 ? [{ id: 'tp-panel-quiz', label: 'Quiz' }] : []),
   ...(topicCards.length > 0 ? [{ id: 'tp-panel-flashcards', label: 'Flashcards' }] : []),
   ...(downloadItems.length > 0 ? [{ id: 'tp-panel-downloads', label: 'Downloads' }] : []),
   ...(ebookHref ? [{ id: 'tp-link-ebook', label: 'E-Book', href: ebookHref }] : []),
-  ...(relatedBlog
-    ? [{ id: 'tp-link-article', label: 'Article', href: `/blog/${relatedBlog.id}/` }]
-    : []),
+  ...(blogHref ? [{ id: 'tp-link-article', label: 'Article', href: blogHref }] : []),
 ];
 
 const ogImagePath =
@@ -219,7 +222,6 @@ const ogImagePath =
       <h1 class="post-title">{topic.data.title}</h1>
       <p class="post-lead">{topic.data.description}</p>
 
-      {/* Light-purple band with auto-hiding underline tabs and Share dropdown */}
       <StudyNav
         tabs={tabs}
         shareUrl={pageUrl}
@@ -231,7 +233,6 @@ const ogImagePath =
 
   <section class="section blog-body-section">
     <div class="wrap content-wrap">
-      {/* OVERVIEW PANEL */}
       <div id="tp-panel-lesson" class="segmented-panel is-active" role="tabpanel">
         {topic.data.heroImage && (
           <figure class="glass-media-frame post-cover-box post-banner-cropped">
@@ -261,7 +262,7 @@ const ogImagePath =
         <article class="prose blog-prose clearfix">
           {videoInfo.embedUrl && (
             <figure class="glass-media-frame post-video-float">
-              <div class:list={['responsive-video-wrap', videoInfo.isShort && 'is-short-video']}>
+              <div class={videoInfo.isShort ? 'responsive-video-wrap is-short-video' : 'responsive-video-wrap'}>
                 <iframe
                   src={videoInfo.embedUrl}
                   title={`Video lesson: ${topic.data.title}`}
@@ -278,7 +279,6 @@ const ogImagePath =
         </article>
       </div>
 
-      {/* QUIZ PANEL */}
       {topicQuestions.length > 0 && (
         <div id="tp-panel-quiz" class="segmented-panel" role="tabpanel" hidden>
           <MathQuiz
@@ -292,7 +292,6 @@ const ogImagePath =
         </div>
       )}
 
-      {/* FLASHCARDS PANEL (unique deckId keeps localStorage separate from chapter deck) */}
       {topicCards.length > 0 && (
         <div id="tp-panel-flashcards" class="segmented-panel" role="tabpanel" hidden>
           <MathFlashcards
@@ -303,7 +302,6 @@ const ogImagePath =
         </div>
       )}
 
-      {/* DOWNLOADS PANEL (Google Drive links open cleanly in a new tab) */}
       {downloadItems.length > 0 && (
         <div id="tp-panel-downloads" class="segmented-panel" role="tabpanel" hidden>
           <div class="math-related-grid" style="margin-top: 0;">
