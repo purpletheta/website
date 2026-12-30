@@ -13,7 +13,7 @@ heroAlt: "Comparing two pizza sizes to show how diameter affects area."
 tags: ["Pizza mathematics", "Area of a circle", "Value for money"]
 ---
 
-## Why Does a Bigger Pizza Give You More for Your Money?
+## Why does a bigger pizza give you more for your money?
 
 Imagine you are ordering pizza for your family or friends. You have two choices:
 
